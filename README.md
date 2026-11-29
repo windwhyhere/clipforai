@@ -4,6 +4,7 @@
 
 Clip any webpage or highlighted passage to clean Markdown on click, organize conversations across `claude.ai`, `chatgpt.com`, and `gemini.google.com` in unified local folders, and export full chats to Obsidian-ready Markdown (`.md`) or print-ready PDF—without ever sending your browsing history or chats to a third-party server.
 
+- **Chrome Web Store (1-Click Install)**: [Add ClipForAI to Chrome — Free](https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei)
 - **Website**: [https://clipforai.app](https://clipforai.app/)
 - **Free Online Tool (No Install)**: [HTML to Markdown Converter & Token Estimator](https://clipforai.app/html-to-markdown)
 - **Permission Audit**: [Official Claude Chrome Extension vs. ClipForAI](https://clipforai.app/claude-chrome-extension-privacy)
@@ -36,9 +37,14 @@ Every permission requested by ClipForAI is visible in [`extension/manifest.json`
 
 ---
 
-## Install Locally in Chrome (30 Seconds)
+## Install
 
-While Chrome Web Store review is in progress (or if you prefer running directly from audited source):
+### Option A: Chrome Web Store (Recommended — 1 Click)
+Install directly on Chrome, Arc, Brave, or Edge:
+**[ClipForAI on Chrome Web Store ↗](https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei)**
+
+### Option B: Load Unpacked from Audited Source (30 Seconds)
+If you prefer auditing and running directly from local source:
 
 ```bash
 git clone https://github.com/windwhyhere/clipforai.git

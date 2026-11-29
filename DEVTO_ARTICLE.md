@@ -98,11 +98,12 @@ And when inserting clipped Markdown back into ProseMirror (Claude / ChatGPT) or 
 
 ---
 
-## Try the Converter Without Installing Anything
+## Try ClipForAI (Extension or Standalone Browser Tool)
 
-While the extension finishes Chrome Web Store review, I also published the exact same client-side HTML-to-Markdown engine as a standalone, zero-upload browser tool—useful when you just want to clean up messy docs or rich text and check token counts before pasting into an LLM:
+ClipForAI is live on the Chrome Web Store, and I also published the exact same client-side HTML-to-Markdown engine as a standalone, zero-upload browser tool—useful when you just want to clean up messy docs or rich text and check token counts before pasting into an LLM:
 
-- **Online Tool**: [HTML & Webpage to Markdown Converter (100% In-Browser)](https://clipforai.app/html-to-markdown)
+- **Chrome Web Store (1-Click Install)**: [Add ClipForAI to Chrome — Free](https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei)
+- **Online Tool (No Install)**: [HTML & Webpage to Markdown Converter (100% In-Browser)](https://clipforai.app/html-to-markdown)
 - **Open-Source Repo (MIT)**: [github.com/windwhyhere/clipforai](https://github.com/windwhyhere/clipforai)
 
 If you audit Chrome extensions before installing them—or have hit weird DOM quirks on Claude, ChatGPT, or Gemini—I'd love to hear what edge cases you've run into in the comments.

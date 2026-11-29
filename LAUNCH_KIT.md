@@ -5,6 +5,7 @@ Ready-to-paste assets for publishing **ClipForAI** to the Chrome Web Store, synd
 ---
 
 ## 1. Live URLs
+- **Chrome Web Store (1-Click Install)**: `https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei`
 - **Homepage (SEO Landing Page)**: `https://clipforai.app/`
 - **Free Online Tool (HTML → Markdown)**: `https://clipforai.app/html-to-markdown`
 - **Permission Audit Page**: `https://clipforai.app/claude-chrome-extension-privacy`
@@ -99,10 +100,11 @@ So I built **ClipForAI**, a tiny (~25 KB) open-source MV3 extension with strict 
 - Content script only runs on `claude.ai`, `chatgpt.com`, and `gemini.google.com`
 - Works on Free and Paid Claude plans
 
+Chrome Web Store (Free): https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
 Full permission audit & site: https://clipforai.app/
 Open-source code (MIT, easy to audit manifest.json): https://github.com/windwhyhere/clipforai
 
-(Chrome Web Store review is currently in progress; you can also test the in-browser HTML-to-Markdown tool directly at https://clipforai.app/html-to-markdown without installing anything. Feedback on edge cases or privacy guarantees is super welcome!)
+(You can also test the in-browser HTML-to-Markdown tool directly at https://clipforai.app/html-to-markdown without installing anything. Feedback on edge cases or privacy guarantees is super welcome!)
 ```
 
 ---
@@ -124,6 +126,7 @@ I put together a small open-source Chrome extension (**ClipForAI**) that runs 10
 - Also includes an on-click `activeTab` web-to-Markdown clipper with a token estimator if you want to feed clean articles into an LLM
 - Zero tracking, zero accounts, zero external servers (`activeTab`, `scripting`, `storage` only)
 
+Chrome Web Store (Free): https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
 Open-source repo (MIT): https://github.com/windwhyhere/clipforai
 Site & export guides: https://clipforai.app/export-claude-chat
 
@@ -138,11 +141,14 @@ If anyone wants specific YAML frontmatter fields (like `tags`, `platform`, `sour
 `Show HN: ClipForAI – 25 KB activeTab-only Chrome clipper & local MD exporter for Claude, ChatGPT, Gemini`
 
 **URL**:
-`https://github.com/windwhyhere/clipforai` (or `https://clipforai.app/` once Chrome Web Store link is live)
+`https://clipforai.app/` (or `https://github.com/windwhyhere/clipforai`)
 
 **First Comment**:
 ```text
 Hi HN, I built ClipForAI because I wanted a clean web-to-Markdown clipper and local conversation exporter for Claude, ChatGPT, and Gemini without granting `<all_urls>`, `history`, or sending anything to a third-party backend.
+
+Chrome Web Store: https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
+GitHub (MIT): https://github.com/windwhyhere/clipforai
 
 A few technical notes:
 - Strict MV3 minimal permissions: only `activeTab`, `scripting`, and `storage`. Zero code runs on normal websites until you click the toolbar icon.
@@ -159,7 +165,7 @@ Happy to answer questions about MV3 permission scoping or DOM quirks across the 
 
 ## 7. Directory Submissions (High-DR Initial Backlinks)
 
-Submit once Chrome Web Store link is approved (or right now with the web/GitHub URL where allowed):
+Ready to submit now (both `clipforai.app` and the Chrome Web Store listing are live):
 - **AlternativeTo** (`https://alternativeto.net/`): List **ClipForAI** as a free, open-source, privacy-focused alternative to *Claude in Chrome*, *WebChatGPT*, and *ChatGPT Exporter*. Tags: `Chrome Extension`, `Open Source`, `Privacy`, `Markdown`, `Claude`, `ChatGPT`, `Gemini`.
 - **Dev.to** (`https://dev.to/new`) & **Hashnode**: Paste `./DEVTO_ARTICLE.md` verbatim, keeping `canonical_url: https://clipforai.app/claude-chrome-extension-privacy` so Google credits your main domain while passing discovery & referral traffic.
 - **GitHub Topics** (already set via repo settings): `chrome-extension`, `claude`, `chatgpt`, `gemini`, `markdown`, `privacy`, `manifest-v3`, `obsidian`.
