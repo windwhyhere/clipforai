@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipForAI — Privacy-First Claude Chrome Extension & Local AI Workspace</title>
+  <meta name="description" content="Looking for a privacy-first Claude Chrome extension? ClipForAI clips any webpage to clean Markdown on click with zero browsing history permission, and organizes your Claude, ChatGPT & Gemini chats locally." />
+  <meta property="og:title" content="ClipForAI — Privacy-First Chrome Extension for Claude, ChatGPT & Gemini" />
+  <meta property="og:description" content="No browsing history tracking. No keystroke logging. Clip any page to clean Markdown on click, organize chats in local folders, and export to Markdown or PDF." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="canonical" href="https://clipforai.app/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClipForAI",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Arc, Brave, Edge",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Privacy-first Chrome extension for Claude, ChatGPT, and Gemini. Clip web pages to clean Markdown using activeTab only, organize chats in local folders, and export Markdown or PDF."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is the official Claude Chrome extension safe for privacy-sensitive work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The official Claude in Chrome agent requires broad permissions to observe browsing history, webpage contents, clicks, and keystrokes because it operates as an autonomous browser agent. If you only want to send clean page context to Claude or organize and export chats without granting browser-wide surveillance permissions, ClipForAI uses Chrome's one-click activeTab permission and keeps all data in local storage."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ClipForAI work with free Claude accounts, ChatGPT, and Gemini?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ClipForAI works with free and paid Claude accounts, plus ChatGPT and Google Gemini, with zero API keys or external servers required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export Claude conversations to Markdown or PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ClipForAI adds a minimal local dock on claude.ai, chatgpt.com, and gemini.google.com so you can export any conversation to clean Markdown (.md) or print-ready PDF directly in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#privacy-audit">Permission Audit</a>
+        <a href="#workflows">Prompt Library</a>
+        <a href="/html-to-markdown">HTML→MD Tool</a>
+        <a href="/claude-vs-chatgpt-chrome-extensions">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#install" class="btn btn-ink">Install Extension</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Minimal-permission Claude Chrome Extension · Also works with ChatGPT &amp; Gemini</p>
+          <h1>Use Claude in Chrome <em>without</em> handing over your browsing history.</h1>
+          <p class="lead">
+            ClipForAI clips any article or highlighted passage into clean Markdown only when you click—then organizes, searches, and exports your <strong>Claude, ChatGPT &amp; Gemini</strong> chats 100% locally in your browser.
+          </p>
+          <div class="hero-cta">
+            <a href="#install" class="btn btn-accent">Add to Chrome — Free</a>
+            <a href="#privacy-audit" class="btn btn-outline">Compare Permissions ↓</a>
+          </div>
+          <ul class="trust-strip">
+            <li><strong>0</strong> browsing history access</li>
+            <li><strong>0</strong> keystroke or mouse logging</li>
+            <li><strong>0</strong> external backend servers</li>
+          </ul>
+        </div>
+
+        <aside class="manifest-card reveal delay-1" aria-label="Chrome Manifest V3 Permission Preview">
+          <div class="manifest-head">
+            <span class="mono-pill">extension/manifest.json</span>
+            <span class="verified-tag">MV3 Verified Minimal</span>
+          </div>
+          <pre class="manifest-code"><code>{
+  "manifest_version": 3,
+  "permissions": [
+    <span class="hl-ok">"activeTab"</span>,   <span class="cmt">// reads ONLY the tab you click</span>
+    <span class="hl-ok">"scripting"</span>,   <span class="cmt">// runs clipper on click</span>
+    <span class="hl-ok">"storage"</span>      <span class="cmt">// 100% local folders &amp; prompts</span>
+  ]
+  <span class="cmt">// ✕ No "history"</span>
+  <span class="cmt">// ✕ No "&lt;all_urls&gt;"</span>
+  <span class="cmt">// ✕ No "webRequest" or keystroke hooks</span>
+}</code></pre>
+          <div class="manifest-foot">
+            <span>Works on Chrome, Arc, Brave &amp; Edge</span>
+            <span class="mono-stat">~18 KB · Zero trackers</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PERMISSION COMPARISON TABLE -->
+    <section class="section" id="privacy-audit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Permission Audit</p>
+          <h2>Official Claude Chrome Extension vs. ClipForAI</h2>
+          <p class="section-sub">
+            Autonomous browser agents need deep permissions to click and type across every website. If you mainly want clean page context, repeatable workflows, and local chat organization, you shouldn't have to trade away browser-wide privacy.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Permission / Behavior</th>
+                <th>Official Claude Browser Agent</th>
+                <th class="col-qc">ClipForAI (Privacy-First)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Browsing history</strong></td>
+                <td><span class="tag warn">Disclosed / Accessible</span></td>
+                <td class="col-qc"><span class="tag ok">Never requested</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mouse position &amp; keystroke activity</strong></td>
+                <td><span class="tag warn">Disclosed for agent control</span></td>
+                <td class="col-qc"><span class="tag ok">Zero logging</span></td>
+              </tr>
+              <tr>
+                <td><strong>All websites background access</strong></td>
+                <td><span class="tag warn">Broad host access (58 blocked domains)</span></td>
+                <td class="col-qc"><span class="tag ok">On-click <code>activeTab</code> only</span></td>
+              </tr>
+              <tr>
+                <td><strong>Works with Free Claude plan</strong></td>
+                <td><span class="tag muted">Paid plans required</span></td>
+                <td class="col-qc"><span class="tag ok">Free &amp; Paid Claude</span></td>
+              </tr>
+              <tr>
+                <td><strong>Cross-platform folders &amp; search</strong></td>
+                <td><span class="tag muted">Not included</span></td>
+                <td class="col-qc"><span class="tag ok">Claude + ChatGPT + Gemini</span></td>
+              </tr>
+              <tr>
+                <td><strong>Local Markdown &amp; PDF export</strong></td>
+                <td><span class="tag muted">Not included</span></td>
+                <td class="col-qc"><span class="tag ok">1-click local export</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CLAUDE CHROME WORKFLOW PROMPT LIBRARY -->
+    <section class="section section-alt" id="workflows">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Interactive Library · Included in ClipForAI</p>
+          <h2>Claude Chrome Extension Workflow Prompts</h2>
+          <p class="section-sub">
+            Copy any battle-tested workflow below directly into Claude, ChatGPT, or Gemini—or trigger them in one click on any webpage with ClipForAI.
+          </p>
+        </div>
+
+        <div class="library-controls">
+          <div class="cat-pills" id="prompt-cats" role="tablist" aria-label="Prompt categories"></div>
+          <input type="search" id="site-prompt-search" class="search-box" placeholder="Search prompts (e.g. teardown, summarize, docs, pricing)..." />
+        </div>
+
+        <div class="prompt-grid" id="site-prompt-grid"></div>
+      </div>
+    </section>
+
+    <!-- PRODUCT FEATURES -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Built for Daily Power Users</p>
+          <h2>One lightweight extension. Three daily bottlenecks solved.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>On-Click Privacy Markdown Clipper</h3>
+            <p>
+              Strips navigation bars, cookie banners, ads, and scripts right inside your browser tab. Keeps headings, links, tables, and fenced code blocks intact—with an instant token estimate before you paste.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Unified Claude, ChatGPT &amp; Gemini Folders</h3>
+            <p>
+              Never get locked into one model vendor. File important threads across all three AI web apps into one searchable local workspace with notes, excerpts, and 1-click JSON backup.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>Clean Local Markdown &amp; PDF Export</h3>
+            <p>
+              Save full conversations to Obsidian-ready <code>.md</code> files or clean print-to-PDF transcripts from the unobtrusive bottom-right dock—zero third-party servers ever touch your chats.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL / QUICK START -->
+    <section class="section section-alt" id="install">
+      <div class="wrap install-box">
+        <div>
+          <p class="eyebrow">Ready to Test Now</p>
+          <h2>Install ClipForAI in 30 seconds</h2>
+          <p class="section-sub">
+            Zero account creation, zero API keys, zero telemetry. Everything stays in your browser's local storage.
+          </p>
+        </div>
+        <ol class="steps-list">
+          <li><strong>Chrome Web Store</strong> (review pending) or audit &amp; load unpacked directly from <a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub (MIT Open Source) ↗</a> via <code>chrome://extensions</code> → <em>Developer mode</em> → <em>Load unpacked</em> → <code>extension/</code>.</li>
+          <li>Pin <strong>ClipForAI</strong> to your toolbar and open any article, GitHub repo, or docs page.</li>
+          <li>Click <strong>Clip Active Tab</strong> → pick a workflow prompt → click <strong>Claude ↗</strong>, <strong>ChatGPT ↗</strong>, or <strong>Gemini ↗</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simple Pricing</p>
+          <h2>Free for daily clipping. One-time Pro for power workspaces.</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <div class="tier">Early Access · v0.1</div>
+            <div class="price">$0 <span>all features unlocked</span></div>
+            <p class="price-desc">Everything is 100% free during Early Access—no account, no credit card, zero tracking.</p>
+            <ul>
+              <li>Unlimited on-click Markdown page &amp; selection clipping</li>
+              <li>Send cleanly to Claude, ChatGPT &amp; Gemini</li>
+              <li>Clean local Markdown &amp; PDF chat export</li>
+              <li>Unlimited local folders, custom prompts &amp; JSON backup</li>
+            </ul>
+            <a href="#install" class="btn btn-accent full">Install Free Now</a>
+          </div>
+          <div class="price-card">
+            <div class="tier">Pro · Planned One-Time License</div>
+            <div class="price">$19 <span>once · coming soon</span></div>
+            <p class="price-desc">Optional power-user upgrades we are building next based on early user feedback.</p>
+            <ul>
+              <li>Encrypted optional cross-device sync &amp; Obsidian vault export</li>
+              <li>Batch multi-tab clipping for deep research sessions</li>
+              <li>Scheduled workspace snapshots &amp; Notion sync</li>
+              <li>One-time payment—no recurring subscription lock-in</li>
+            </ul>
+            <a href="#install" class="btn btn-outline full">Start Free in Early Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDES & FREE TOOLS CLUSTER (SEO INTERNAL LINKS) -->
+    <section class="section" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Guides &amp; Free Browser Tools</p>
+          <h2>Explore Claude, ChatGPT &amp; Gemini Deep Dives</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">FREE TOOL</div>
+            <h3><a href="/html-to-markdown" style="color:inherit;text-decoration:none;">HTML &amp; Webpage to Markdown Converter ↗</a></h3>
+            <p>Paste any rich text or webpage HTML and get clean, token-counted Markdown for Claude, ChatGPT &amp; Gemini right in your browser—no install required.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">PRIVACY &amp; COMPARE</div>
+            <h3><a href="/claude-chrome-extension-privacy" style="color:inherit;text-decoration:none;">Is the Official Claude Chrome Extension Safe? ↗</a></h3>
+            <p>Factual audit of disclosed history &amp; keystroke permissions vs. minimal <code>activeTab</code> tools—plus our <a href="/claude-vs-chatgpt-chrome-extensions" style="color:var(--accent);font-weight:600;">2026 Claude extension comparison</a>.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">LOCAL EXPORT GUIDES</div>
+            <h3>Export Chats to Clean Markdown &amp; PDF</h3>
+            <p>Platform-specific local export guides for
+              <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Claude</a>,
+              <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">ChatGPT</a>, and
+              <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Google Gemini</a>—zero public share links, zero server uploads.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions about Claude Chrome extensions</h2>
+        </div>
+        <details open>
+          <summary>Why not just use the official Claude in Chrome extension?</summary>
+          <p>The official extension is great if you specifically want an autonomous agent clicking and typing across websites on your behalf. However, that requires broad browser permissions (history, mouse/keyboard activity, and page contents across sites) and a paid Claude plan. ClipForAI is built for the 90% daily workflow—sending clean page context, running prompts, organizing folders, and exporting chats—using only Chrome's minimal <code>activeTab</code> and <code>storage</code> permissions.</p>
+        </details>
+        <details>
+          <summary>Does ClipForAI send my chats or pages to any server?</summary>
+          <p>No. ClipForAI makes zero network requests to any ClipForAI backend. HTML-to-Markdown conversion, chat export, folder search, and JSON backups all run 100% inside your browser.</p>
+        </details>
+        <details>
+          <summary>What happens if Claude, ChatGPT, or Gemini updates their interface?</summary>
+          <p>Our webpage clipper works on any site completely independently of AI web UIs. On AI chat pages, ClipForAI uses resilient semantic selectors plus automatic clipboard fallback so your clipped Markdown is never lost.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · Privacy Clipper &amp; Local AI Workspace</span>
+      <span><a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:16px;">GitHub (MIT)</a><a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:16px;">Privacy Policy</a>Not affiliated with Anthropic, OpenAI, or Google.</span>
+    </div>
+  </footer>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

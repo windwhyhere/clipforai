@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Export ChatGPT Chats to Markdown &amp; PDF Locally (2026) — ClipForAI</title>
+  <meta name="description" content="Export any ChatGPT conversation to clean Obsidian-ready Markdown (.md) or print-ready PDF directly in your browser—preserving tables and code blocks with zero server uploads." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="canonical" href="https://clipforai.app/export-chatgpt-chat" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Export a ChatGPT Conversation to Markdown or PDF Locally",
+    "step": [
+      { "@type": "HowToStep", "name": "Open your ChatGPT thread", "text": "Open any conversation on chatgpt.com that you want to archive or share privately." },
+      { "@type": "HowToStep", "name": "Click MD or PDF in the ClipForAI dock", "text": "Use the minimal bottom-right ClipForAI pill or toolbar popup to extract every user and assistant turn locally." },
+      { "@type": "HowToStep", "name": "Save clean Markdown or Print PDF", "text": "Download a structured .md file with tables and fenced code blocks intact, or save a clean print-to-PDF without creating a public share link." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why not use ChatGPT's built-in Share link to save a conversation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ChatGPT's Share feature creates a public URL hosted on OpenAI's servers, which is risky for work notes or client research and cannot be imported cleanly into Obsidian or Git repositories. Local Markdown/PDF export keeps your conversation strictly on your own device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ClipForAI preserve Markdown tables and code blocks from ChatGPT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ClipForAI converts ChatGPT DOM turns locally using a multi-layer extractor that preserves Markdown tables, headings, lists, and fenced code blocks while stripping copy buttons and UI chrome."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/html-to-markdown">HTML→MD Tool</a>
+        <a href="/export-claude-chat">Claude Export</a>
+        <a href="/export-gemini-chat">Gemini Export</a>
+      </nav>
+      <a href="/#install" class="btn btn-ink">Get ClipForAI</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="wrap faq-wrap">
+      <p class="eyebrow">ChatGPT Export Guide · Updated November 2026</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">How to Export ChatGPT Chats to Clean Markdown &amp; PDF (Without Public Links)</h1>
+      <p class="lead" style="max-width:100%;">
+        ChatGPT gives you two built-in ways to get data out: creating a <strong>public Share URL</strong> (unsafe for internal work or research) or waiting for a massive <strong>full-account <code>conversations.json</code> ZIP</strong>. Neither gives you a clean, single-thread Markdown note or client-ready PDF. Here is how the four main export methods compare.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Format &amp; Fidelity</th>
+              <th>Privacy / Risk</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ChatGPT Share Link</strong></td>
+              <td>Hosted web page only (no <code>.md</code> / PDF)</td>
+              <td><span class="tag warn">Creates public URL</span></td>
+              <td>Quick public demos</td>
+            </tr>
+            <tr>
+              <td><strong>Settings → Export Data</strong></td>
+              <td>Entire history in raw <code>conversations.json</code></td>
+              <td><span class="tag ok">Official email ZIP</span></td>
+              <td>Quarterly compliance backup</td>
+            </tr>
+            <tr>
+              <td><strong>Browser Print / Copy-Paste</strong></td>
+              <td>Breaks sidebars, tables &amp; long threads</td>
+              <td><span class="tag ok">Local</span></td>
+              <td>Single short paragraph</td>
+            </tr>
+            <tr>
+              <td class="col-qc"><strong>ClipForAI Extension</strong></td>
+              <td class="col-qc"><span class="tag ok">Clean <code>.md</code> + Print PDF</span> (tables &amp; code kept)</td>
+              <td class="col-qc"><span class="tag ok">100% in-browser, zero servers</span></td>
+              <td class="col-qc">Obsidian, Notion, GitHub &amp; client briefs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Why Most ChatGPT Exporter Extensions Break (and How ClipForAI Stays Resilient)</h3>
+        <p>
+          OpenAI updates ChatGPT's DOM classes frequently across Projects, Deep Research, and standard chats. ClipForAI uses a <strong>4-layer local DOM extractor</strong> (explicit author attributes → turn containers → semantic Markdown blocks → clean main-thread fallback) while stripping copy buttons, hidden labels, and input boxes—so your exported <code>.md</code> stays clean even after ChatGPT UI refreshes.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Keep ChatGPT, Claude &amp; Gemini Threads in One Local Workspace</h3>
+        <p>
+          Many people start research in ChatGPT, refine writing in Claude, and analyze long docs in Gemini—leaving important threads scattered across three accounts. ClipForAI lets you click <strong>Save</strong> on any thread across all three platforms, file it into unified local folders, search notes and excerpts instantly, and export your entire workspace as JSON anytime.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:26px;">
+        <h3>Export Guides for Your Other AI Platforms</h3>
+        <p style="margin-bottom:0;">
+          Also working in Claude or Gemini? Read our dedicated guides:
+          <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Export Claude Chats to Markdown &amp; PDF</a> ·
+          <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Export Gemini Chats Beyond Google Docs</a> ·
+          <a href="/claude-chrome-extension-privacy" style="color:var(--accent);font-weight:600;">Chrome Extension Privacy Audit</a>.
+        </p>
+      </div>
+
+      <div class="price-card featured" style="max-width:100%;">
+        <div class="tier">Free in Early Access · Zero Tracking</div>
+        <h3 style="margin:6px 0 8px;">Export your next ChatGPT conversation to Markdown or PDF in 1 click</h3>
+        <p class="price-desc">Only requests <code>activeTab</code>, <code>scripting</code>, and <code>storage</code>. Zero browsing history access, zero external servers.</p>
+        <div class="hero-cta" style="margin-bottom:0;">
+          <a href="/#install" class="btn btn-accent">Install ClipForAI Free</a>
+          <a href="/html-to-markdown" class="btn btn-outline">Try Online HTML → MD Converter</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · Privacy Clipper &amp; Local AI Workspace</span>
+      <span>
+        <a href="/" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Home</a>
+        <a href="/export-claude-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Claude Export</a>
+        <a href="/export-gemini-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Gemini Export</a>
+        <a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

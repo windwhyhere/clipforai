@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "ClipForAI — Privacy Clipper & Workspace for Claude, ChatGPT & Gemini",
+  "short_name": "ClipForAI",
+  "version": "0.1.0",
+  "description": "Zero-tracking Chrome extension for Claude, ChatGPT & Gemini. Clip pages to Markdown on click, organize chats locally, export MD/PDF.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "ClipForAI — Clip page or open local AI workspace",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "lib/prompts.js",
+        "lib/markdown.js",
+        "lib/store.js",
+        "content/ai-bridge.js"
+      ],
+      "css": [
+        "content/ai-dock.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

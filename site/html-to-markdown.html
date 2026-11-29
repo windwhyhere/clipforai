@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free HTML &amp; Webpage to Markdown Converter for Claude, ChatGPT &amp; Gemini — ClipForAI</title>
+  <meta name="description" content="Paste any rich text or HTML to convert it into clean, token-efficient Markdown for Claude, ChatGPT, and Google Gemini—100% locally in your browser with instant token counter." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="canonical" href="https://clipforai.app/html-to-markdown" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+    .tool-pane { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .tool-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tool-pane h2 { font-family: var(--font-body); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .rich-input { min-height: 300px; max-height: 460px; overflow-y: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); font-size: 14px; outline: none; }
+    .rich-input:focus { border-color: var(--accent); background: var(--surface); }
+    .md-output { min-height: 300px; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; background: #181715; color: #f4efe6; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; resize: vertical; }
+    .tool-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    @media (max-width: 860px) { .tool-grid { grid-template-columns: 1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ClipForAI HTML to Markdown Converter",
+    "url": "https://clipforai.app/html-to-markdown",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/claude-chrome-extension-privacy">Privacy Audit</a>
+        <a href="/export-claude-chat">Export Chats</a>
+        <a href="/claude-vs-chatgpt-chrome-extensions">Compare</a>
+      </nav>
+      <a href="/#install" class="btn btn-ink">Install Extension</a>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:44px;">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px;">
+        <p class="eyebrow">100% Browser-Local Tool · Claude, ChatGPT &amp; Gemini Ready</p>
+        <h1 style="font-size:clamp(28px,3.8vw,42px);margin-bottom:10px;">Rich Text &amp; HTML to Clean Markdown for Claude, ChatGPT &amp; Gemini</h1>
+        <p class="section-sub">
+          Copy any webpage section, Notion doc, Google Doc, or raw HTML and paste it on the left—get clean, token-efficient Markdown on the right instantly. Nothing leaves your browser.
+        </p>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool-pane">
+          <div class="tool-pane-head">
+            <h2>1. Paste Rich Text or Raw HTML</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline" id="btn-sample" style="padding:5px 10px;font-size:12px;">Load Sample</button>
+              <button type="button" class="btn btn-outline" id="btn-clear" style="padding:5px 10px;font-size:12px;">Clear</button>
+            </div>
+          </div>
+          <div id="rich-input" class="rich-input" contenteditable="true" spellcheck="false" aria-label="Paste webpage content or HTML here"></div>
+          <div class="tool-bar">
+            <span style="font-size:12.5px;color:var(--muted);">Tip: Copy directly from any webpage (Cmd+C) and paste here (Cmd+V).</span>
+          </div>
+        </div>
+
+        <div class="tool-pane">
+          <div class="tool-pane-head">
+            <h2>2. Clean Markdown Output</h2>
+            <span class="tag ok" id="token-badge">0 tokens</span>
+          </div>
+          <textarea id="md-output" class="md-output" readonly placeholder="Clean Markdown ready for Claude, ChatGPT, or Gemini appears here..."></textarea>
+          <div class="tool-bar">
+            <button type="button" class="btn btn-accent" id="btn-copy-md">Copy Markdown</button>
+            <button type="button" class="btn btn-outline" id="btn-dl-md">Download .md</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-card featured" style="margin-top:32px;max-width:100%;">
+        <div class="tier">Want 1-Click Clipping Without Copy-Pasting?</div>
+        <h3 style="margin:6px 0 8px;">Clip any live tab straight into Claude, ChatGPT, or Gemini with ClipForAI</h3>
+        <p class="price-desc">Same local Markdown engine inside a minimal-permission Chrome extension (only <code>activeTab</code> + <code>storage</code>)—plus unified local folders and Markdown/PDF chat export.</p>
+        <div class="hero-cta" style="margin-bottom:0;">
+          <a href="/#install" class="btn btn-accent">Install ClipForAI Extension</a>
+          <a href="/#workflows" class="btn btn-outline">Browse Claude Prompt Library</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · 100% Local HTML-to-Markdown Converter</span>
+      <span><a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;">Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+  <script src="markdown-engine.js"></script>
+  <script>
+    (function () {
+      const md = window.ClipForAIMarkdown;
+      const inputEl = document.getElementById("rich-input");
+      const outEl = document.getElementById("md-output");
+      const badgeEl = document.getElementById("token-badge");
+      const toastEl = document.getElementById("site-toast");
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function convert() {
+        const rawText = (inputEl.innerText || "").trim();
+        let sourceNode = inputEl;
+        // If user pasted raw HTML code as plain text, parse it safely via DOMParser
+        if (/^<[a-z][\s\S]*>$/i.test(rawText) && inputEl.children.length === 0) {
+          const doc = new DOMParser().parseFromString(rawText, "text/html");
+          sourceNode = doc.body;
+        }
+        const result = md.cleanBlankLines(md.domNodeToMarkdown(sourceNode, { baseUrl: "" }));
+        outEl.value = result;
+        const tokens = md.estimateTokens(result);
+        badgeEl.textContent = `${tokens.toLocaleString()} tokens · ${result.length.toLocaleString()} chars`;
+      }
+
+      inputEl.addEventListener("input", convert);
+      inputEl.addEventListener("paste", () => setTimeout(convert, 10));
+
+      document.getElementById("btn-sample").addEventListener("click", () => {
+        inputEl.innerHTML = `
+          <h2>Why Minimal Permissions Matter</h2>
+          <p>Paste <strong>formatted articles</strong>, lists, and tables directly into <em>Claude</em> without messy HTML bloat.</p>
+          <ul>
+            <li>Strips scripts, navbars, and hidden elements</li>
+            <li>Preserves <code>inline code</code> and fenced blocks</li>
+          </ul>
+          <table>
+            <tr><th>Tool</th><th>Privacy</th><th>Speed</th></tr>
+            <tr><td>ClipForAI</td><td>100% Local</td><td>Instant</td></tr>
+          </table>
+        `;
+        convert();
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        inputEl.innerHTML = "";
+        convert();
+      });
+
+      document.getElementById("btn-copy-md").addEventListener("click", async () => {
+        if (!outEl.value) return;
+        await navigator.clipboard.writeText(outEl.value);
+        toast("Copied clean Markdown");
+      });
+
+      document.getElementById("btn-dl-md").addEventListener("click", () => {
+        if (!outEl.value) return;
+        const blob = new Blob([outEl.value], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "clipforai-converted.md";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("Downloaded clipforai-converted.md");
+      });
+    })();
+  </script>
+</body>
+</html>

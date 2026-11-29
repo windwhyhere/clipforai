@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is the Claude Chrome Extension Safe? Full Permission &amp; Privacy Breakdown (2026)</title>
+  <meta name="description" content="A factual permission audit of the official Claude Chrome extension: web history, mouse position, keystroke logging, and how to use Claude with webpages using only activeTab." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="canonical" href="https://clipforai.app/claude-chrome-extension-privacy" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Is the Claude Chrome Extension Safe? Full Permission & Privacy Breakdown",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": { "@type": "Organization", "name": "ClipForAI" },
+    "publisher": { "@type": "Organization", "name": "ClipForAI" },
+    "mainEntityOfPage": "https://clipforai.app/claude-chrome-extension-privacy"
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/html-to-markdown">HTML→MD Tool</a>
+        <a href="/export-claude-chat">Export Chats</a>
+        <a href="/claude-vs-chatgpt-chrome-extensions">Compare Extensions</a>
+      </nav>
+      <a href="/#install" class="btn btn-ink">Get ClipForAI</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="wrap faq-wrap">
+      <p class="eyebrow">Privacy Guide · Updated November 2026</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Is the Official Claude Chrome Extension Safe? A Practical Permission Audit</h1>
+      <p class="lead" style="max-width:100%;">
+        If you saw the Chrome Web Store privacy disclosures for Anthropic's official <strong>Claude in Chrome</strong> extension—listing web history, website content, clicks, mouse position, and keystroke logging—you might be wondering whether it is spyware or simply how browser agents work. Here is the honest breakdown and how to choose the right permission level for your workflow.
+      </p>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>1. Why the Official Extension Asks for Broad Permissions</h3>
+        <p>
+          Anthropic's official extension is built as an <strong>autonomous browser agent</strong>: it navigates pages, clicks buttons, fills forms, and reads live page state across tabs. Because Chrome's permission model groups those capabilities under broad disclosure categories, the store listing must disclose access to web history, website content, and user activity (mouse, scroll, keystrokes)—and it explicitly blocks 58 sensitive domains (banks, brokerages, Stripe, Reddit) to reduce blast radius.
+        </p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Disclosed Capability</th>
+              <th>Official Claude Agent</th>
+              <th class="col-qc">ClipForAI (Minimal MV3)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Web history access</strong></td>
+              <td><span class="tag warn">Disclosed</span></td>
+              <td class="col-qc"><span class="tag ok">Not requested</span></td>
+            </tr>
+            <tr>
+              <td><strong>Mouse &amp; keystroke activity</strong></td>
+              <td><span class="tag warn">Disclosed</span></td>
+              <td class="col-qc"><span class="tag ok">Never collected</span></td>
+            </tr>
+            <tr>
+              <td><strong>Background reading across all sites</strong></td>
+              <td><span class="tag warn">Broad host access</span></td>
+              <td class="col-qc"><span class="tag ok">On-click <code>activeTab</code> only</span></td>
+            </tr>
+            <tr>
+              <td><strong>Data sent to third-party servers</strong></td>
+              <td><span class="tag muted">Anthropic cloud</span></td>
+              <td class="col-qc"><span class="tag ok">Zero remote servers</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>2. When You Actually Need the Official Agent vs. a Minimal Clipper</h3>
+        <p style="margin-bottom:10px;">Ask yourself one simple question before granting browser-wide permissions:</p>
+        <ul style="margin:0;padding-left:20px;color:var(--ink-soft);font-size:15px;display:flex;flex-direction:column;gap:8px;">
+          <li><strong>Use the official Claude in Chrome agent</strong> only when you want Claude to click buttons, fill multi-step forms, or run automated browser tests—ideally inside a separate Chrome Profile with no banking or work secrets logged in.</li>
+          <li><strong>Use a minimal <code>activeTab</code> extension like ClipForAI</strong> when your real workflow is reading articles, docs, or Reddit threads, converting them cleanly to Markdown for Claude/ChatGPT/Gemini, and organizing or exporting chats locally.</li>
+        </ul>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:26px;">
+        <h3>3. 5-Point Checklist Before Installing Any AI Chrome Extension</h3>
+        <ol style="margin:0;padding-left:20px;color:var(--ink-soft);font-size:15px;display:flex;flex-direction:column;gap:8px;">
+          <li>Check if it asks for <code>&lt;all_urls&gt;</code> when <code>activeTab</code> would suffice.</li>
+          <li>Verify whether it requests <code>history</code> or <code>cookies</code> permissions.</li>
+          <li>Check whether your clipped pages or chat transcripts touch an external backend server.</li>
+          <li>Confirm you can export your saved folders and prompts as plain JSON/Markdown anytime.</li>
+          <li>Test whether it works across Claude, ChatGPT, and Gemini so you are never locked in.</li>
+        </ol>
+      </div>
+
+      <div class="price-card featured" style="max-width:100%;">
+        <div class="tier">Try Zero-History Clipping</div>
+        <h3 style="margin:6px 0 8px;">Want clean page context for Claude with zero background tracking?</h3>
+        <p class="price-desc">ClipForAI uses only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code>. Or try our browser-only HTML-to-Markdown converter right now without installing anything.</p>
+        <div class="hero-cta" style="margin-bottom:0;">
+          <a href="/#install" class="btn btn-accent">Install ClipForAI Free</a>
+          <a href="/html-to-markdown" class="btn btn-outline">Try Online HTML → Markdown Tool</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · Privacy Clipper &amp; Local AI Workspace</span>
+      <span>
+        <a href="/" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Home</a>
+        <a href="/export-claude-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Export Guide</a>
+        <a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

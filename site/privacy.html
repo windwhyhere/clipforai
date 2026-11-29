@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ClipForAI</title>
+  <meta name="description" content="How ClipForAI processes webpage clips and AI chats locally, saves information on your device, and hands clips to the AI service you choose." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <a href="/" class="btn btn-outline">← Back to ClipForAI</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap faq-wrap">
+      <p class="eyebrow">Effective Date: November 28, 2026</p>
+      <h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:16px;">ClipForAI Privacy Policy</h1>
+      <p class="lead" style="max-width:100%;">
+        ClipForAI processes webpage clips and AI conversations in your browser. We do not receive or sell this content, and the extension does not send it to ClipForAI servers or analytics providers.
+      </p>
+
+      <div class="feature-card" style="margin-bottom:18px;">
+        <h3>1. Data ClipForAI Handles</h3>
+        <p>
+          When you clip a page, ClipForAI reads the active page or your selection and creates Markdown in your browser. On Claude, ChatGPT, and Gemini, it reads visible conversation content to preview, save, or export a conversation. When you save a chat, ClipForAI stores its title, link, excerpt, and any note you add in Chrome's local extension storage. Your folders and custom prompts are also stored there. Markdown and PDF exports are generated on your device.
+        </p>
+        <p>
+          When you choose to open a clip in an AI service, ClipForAI temporarily stores the Markdown on your device and inserts it into the selected service's message composer. You decide whether to send it. The AI service's privacy policy applies to content you share with it.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:18px;">
+        <h3>2. Exact Browser Permissions &amp; Why Each Exists</h3>
+        <p style="margin-bottom:10px;">ClipForAI requests only three minimal Manifest V3 permissions:</p>
+        <ul style="margin:0;padding-left:20px;color:var(--ink-soft);font-size:14.5px;display:flex;flex-direction:column;gap:8px;">
+          <li><code>activeTab</code>: Grants temporary access when you open ClipForAI. The extension uses that access to clip the active page or selection when you click "Clip Active Tab".</li>
+          <li><code>scripting</code>: Injects the local Markdown clipper script on demand when you click "Clip Active Tab".</li>
+          <li><code>storage</code>: Stores your folders, saved AI chats, custom prompts, and pending clip handoffs in <code>chrome.storage.local</code> on your device.</li>
+        </ul>
+        <p style="margin-top:10px;">
+          ClipForAI <strong>never</strong> requests <code>history</code>, <code>&lt;all_urls&gt;</code>, <code>cookies</code>, <code>webRequest</code>, or background keystroke/mouse monitoring.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:18px;">
+        <h3>3. Scoped Content Script on AI Chat Hosts</h3>
+        <p>
+          To support local chat bookmarking, Markdown and PDF export, and prompt insertion, ClipForAI loads a bundled script on <code>https://claude.ai/*</code>, <code>https://chatgpt.com/*</code>, and <code>https://gemini.google.com/*</code>.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>4. Data Control &amp; Deletion</h3>
+        <p>
+          You can export your local workspace as JSON or remove a saved chat from ClipForAI's local storage in the extension popup. Uninstalling the extension removes its local data from Chrome. Exported files remain where you saved them.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · Zero-Tracking Local AI Workspace</span>
+      <a href="/" style="color:var(--ink);text-decoration:none;font-weight:600;">Home</a>
+    </div>
+  </footer>
+</body>
+</html>

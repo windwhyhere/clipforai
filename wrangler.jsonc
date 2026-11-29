@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clipforai",
+  "compatibility_date": "2026-11-23",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "site"
+  },
+  "routes": [
+    {
+      "pattern": "clipforai.app",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.clipforai.app",
+      "custom_domain": true
+    }
+  ]
+}

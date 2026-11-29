@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipForAI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">CA</span>
+      <div>
+        <div class="name">ClipForAI</div>
+        <div class="sub" id="active-context">Zero-tracking local workspace</div>
+      </div>
+    </div>
+    <span class="privacy-pill" title="No history permission, no all-sites access, 100% local storage">
+      <span class="dot"></span>Local
+    </span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="clip">Clip</button>
+    <button type="button" class="tab" data-tab="workspace">Workspace</button>
+    <button type="button" class="tab" data-tab="prompts">Prompts</button>
+  </nav>
+
+  <main class="body">
+    <!-- TAB 1: PRIVACY CLIPPER (or AI CHAT QUICK EXPORT) -->
+    <section class="panel active" id="panel-clip">
+      <div class="card" id="ai-chat-card" style="display:none;">
+        <div class="card-head">
+          <span class="pill accent" id="ai-platform-badge">Claude</span>
+          <span class="muted" id="ai-msg-count">0 messages</span>
+        </div>
+        <div class="field">
+          <label for="ai-chat-title">Chat title</label>
+          <input id="ai-chat-title" type="text" placeholder="Conversation title..." />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ai-chat-folder">Folder</label>
+            <select id="ai-chat-folder"></select>
+          </div>
+          <div class="field">
+            <label for="ai-chat-note">Quick note</label>
+            <input id="ai-chat-note" type="text" placeholder="Key takeaway..." />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-save-chat">Save to Folder</button>
+          <button type="button" class="btn" id="btn-export-md">Export .md</button>
+          <button type="button" class="btn" id="btn-export-pdf">PDF</button>
+        </div>
+      </div>
+
+      <div class="card" id="web-clip-card">
+        <div class="card-head">
+          <span class="pill" id="clip-mode-pill">Active Tab</span>
+          <span class="muted" id="clip-meta">Click Clip to extract clean Markdown</span>
+        </div>
+        <div class="field">
+          <label for="clip-prompt-select">Wrap with prompt (optional)</label>
+          <select id="clip-prompt-select">
+            <option value="">Raw clean Markdown only</option>
+          </select>
+        </div>
+        <textarea id="clip-preview" rows="9" placeholder="No background reading happened yet. Click 'Clip Active Tab' to convert the current page or highlighted text into clean Markdown."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="btn-do-clip">Clip Active Tab</button>
+          <button type="button" class="btn" id="btn-copy-clip" disabled>Copy MD</button>
+        </div>
+        <div class="send-bar">
+          <span class="send-label">Send to:</span>
+          <button type="button" class="btn sm" data-send-ai="Claude" disabled>Claude ↗</button>
+          <button type="button" class="btn sm" data-send-ai="ChatGPT" disabled>ChatGPT ↗</button>
+          <button type="button" class="btn sm" data-send-ai="Gemini" disabled>Gemini ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CROSS-PLATFORM WORKSPACE -->
+    <section class="panel" id="panel-workspace">
+      <div class="toolbar">
+        <input id="ws-search" type="search" placeholder="Search saved Claude, ChatGPT & Gemini chats..." />
+        <select id="ws-platform" aria-label="Filter by platform">
+          <option value="all">All AI</option>
+          <option value="Claude">Claude</option>
+          <option value="ChatGPT">ChatGPT</option>
+          <option value="Gemini">Gemini</option>
+        </select>
+      </div>
+
+      <div class="folder-strip" id="folder-strip"></div>
+
+      <form class="inline-form" id="add-folder-form" style="display:none;">
+        <input id="new-folder-name" type="text" placeholder="New folder name..." maxlength="40" required />
+        <button type="submit" class="btn sm primary">Add</button>
+      </form>
+
+      <div class="chat-list" id="chat-list"></div>
+
+      <div class="backup-row">
+        <button type="button" class="btn sm ghost" id="btn-backup-json">Export JSON Backup</button>
+        <label class="btn sm ghost" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="input-import-json" accept="application/json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROMPT TEMPLATES -->
+    <section class="panel" id="panel-prompts">
+      <div class="toolbar">
+        <input id="prompt-search" type="search" placeholder="Filter workflow prompts..." />
+        <button type="button" class="btn sm primary" id="btn-toggle-new-prompt">+ New</button>
+      </div>
+
+      <form class="card" id="new-prompt-form" style="display:none;">
+        <div class="row-2">
+          <div class="field">
+            <label for="np-title">Title</label>
+            <input id="np-title" type="text" placeholder="e.g. Bug Triage" required />
+          </div>
+          <div class="field">
+            <label for="np-cat">Category</label>
+            <input id="np-cat" type="text" placeholder="Product / Coding" value="Custom" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="np-body">Prompt body (use <code>{{content}}</code> for clipped pages)</label>
+          <textarea id="np-body" rows="4" placeholder="Write your reusable prompt..." required></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn sm primary">Save Prompt</button>
+          <button type="button" class="btn sm" id="btn-cancel-prompt">Cancel</button>
+        </div>
+      </form>
+
+      <div class="prompt-list" id="prompt-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Only <code>activeTab</code> + <code>storage</code> · Zero history access</span>
+    <span id="status-msg"></span>
+  </footer>
+
+  <script src="../lib/prompts.js"></script>
+  <script src="../lib/markdown.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
