@@ -166,3 +166,34 @@ test("the converter and privacy audit use extensionless public URLs", () => {
     );
   }
 });
+
+test("worker permanently redirects www.clipforai.app to apex domain", async () => {
+  const { default: worker } = await import("../worker.js");
+  let passedThrough = false;
+  const fakeEnv = {
+    ASSETS: {
+      async fetch(req) {
+        passedThrough = true;
+        return new Response("ok:" + new URL(req.url).pathname, { status: 200 });
+      },
+    },
+  };
+
+  const wwwRes = await worker.fetch(
+    new Request("https://www.clipforai.app/html-to-markdown?ref=test"),
+    fakeEnv
+  );
+  assert.equal(wwwRes.status, 301);
+  assert.equal(
+    wwwRes.headers.get("location"),
+    "https://clipforai.app/html-to-markdown?ref=test"
+  );
+  assert.equal(passedThrough, false);
+
+  const apexRes = await worker.fetch(
+    new Request("https://clipforai.app/html-to-markdown"),
+    fakeEnv
+  );
+  assert.equal(apexRes.status, 200);
+  assert.equal(passedThrough, true);
+});
