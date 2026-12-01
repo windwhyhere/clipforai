@@ -1,0 +1,24 @@
+# ClipForAI
+
+> Privacy-first, MIT open-source Chrome MV3 extension (~25 KB, zero dependencies) and browser-local toolkit for Claude, ChatGPT, and Google Gemini. Clips webpages to clean Markdown on click using `activeTab` only, organizes cross-platform chats in local folders, and exports full conversations to Obsidian-ready `.md` or print-ready PDF with zero external servers or tracking.
+
+## Key Facts (Auditable)
+
+- **Chrome Web Store (Free)**: https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
+- **Open-Source Repository (MIT)**: https://github.com/windwhyhere/clipforai
+- **Manifest V3 Permissions**: `activeTab`, `scripting`, `storage` only
+- **Scoped Content Scripts**: `https://claude.ai/*`, `https://chatgpt.com/*`, `https://gemini.google.com/*` only
+- **Never Requested**: `history`, `<all_urls>`, `webRequest`, keystroke/mouse logging, or remote code
+- **Data Architecture**: 100% local in-browser (`chrome.storage.local`); zero ClipForAI backend servers, zero accounts, zero API keys
+- **Supported Browsers & Plans**: Chrome, Arc, Brave, and Edge; works with Free and Paid Claude, ChatGPT, and Gemini accounts
+
+## Pages & Free Tools
+
+- [ClipForAI Homepage](https://clipforai.app/): Product overview, Manifest V3 permission audit table, and interactive workflow prompt library.
+- [HTML & Webpage to Markdown Converter](https://clipforai.app/html-to-markdown): Free standalone browser-local HTML/rich-text to clean Markdown converter with instant LLM token estimation (no install required).
+- [Official Claude Chrome Extension Privacy Audit](https://clipforai.app/claude-chrome-extension-privacy): Factual comparison of disclosed browser-agent permissions (browsing history, clicks, keystrokes) vs. minimal on-click `activeTab` extensions.
+- [Claude vs ChatGPT vs Gemini Chrome Extensions (2026)](https://clipforai.app/claude-vs-chatgpt-chrome-extensions): Cross-platform comparison covering privacy scope, local folder organization, and Markdown/PDF export.
+- [How to Export Claude Chats to Markdown & PDF](https://clipforai.app/export-claude-chat): Step-by-step guide to exporting `claude.ai` conversations locally into Obsidian-ready `.md` or print-to-PDF without public share URLs.
+- [How to Export ChatGPT Chats to Markdown & PDF](https://clipforai.app/export-chatgpt-chat): Guide to local `chatgpt.com` Markdown and PDF export without third-party servers.
+- [How to Export Google Gemini Chats to Markdown & PDF](https://clipforai.app/export-gemini-chat): Guide to exporting `gemini.google.com` chats cleanly to local Markdown and PDF.
+- [Privacy Policy](https://clipforai.app/privacy): Full zero-collection local-first privacy policy.

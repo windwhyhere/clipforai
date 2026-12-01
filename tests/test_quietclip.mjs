@@ -197,3 +197,12 @@ test("worker permanently redirects www.clipforai.app to apex domain", async () =
   assert.equal(apexRes.status, 200);
   assert.equal(passedThrough, true);
 });
+
+test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {
+  const llms = fs.readFileSync(path.join(ROOT, "site/llms.txt"), "utf8");
+  assert.ok(llms.startsWith("# ClipForAI"));
+  assert.ok(llms.includes("https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei"));
+  assert.ok(llms.includes("https://github.com/windwhyhere/clipforai"));
+  assert.ok(llms.includes("https://clipforai.app/html-to-markdown"));
+  assert.ok(llms.includes("`activeTab`"));
+});
