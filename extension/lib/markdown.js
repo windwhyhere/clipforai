@@ -189,7 +189,12 @@
     ].filter((line, idx, arr) => !(line === "" && idx > 0 && arr[idx - 1] === ""));
 
     for (const msg of messages) {
-      const roleLabel = msg.role === "user" ? "## User" : `## ${platform}`;
+      const roleLabel =
+        msg.role === "user"
+          ? "## User"
+          : msg.role === "note"
+            ? `## ${String(msg.heading || `${platform} Note`).trim()}`
+            : `## ${platform}`;
       const content = cleanBlankLines(msg.content || "");
       if (!content) continue;
       lines.push(roleLabel, "", content, "", "---", "");

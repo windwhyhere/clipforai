@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Export NotebookLM to PDF &amp; Clean Markdown (.md) Locally — ClipForAI</title>
+  <meta name="description" content="Export Google NotebookLM chats, study guides, and Studio notes to clean print-ready PDF or Obsidian Markdown (.md) in one click—skipping broken Ctrl+P layouts with zero tracking." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="canonical" href="https://clipforai.app/export-notebooklm-to-pdf" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Export Google NotebookLM Chats and Notes to Clean PDF or Markdown",
+    "step": [
+      { "@type": "HowToStep", "name": "Open your notebook on notebooklm.google.com", "text": "Open the NotebookLM chat thread or Studio note you want to archive locally." },
+      { "@type": "HowToStep", "name": "Click PDF or MD in the ClipForAI dock", "text": "ClipForAI strips the Sources sidebar and UI chrome, preserves inline citation markers like [1], and formats clean Markdown or a multi-page print-ready PDF directly in Chrome." },
+      { "@type": "HowToStep", "name": "Save to PDF, Obsidian, or local folders", "text": "Save the clean PDF via your browser print dialog, download Obsidian-ready .md, or click Save to organize your NotebookLM notebooks alongside Claude, ChatGPT, and Gemini." }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why not just use Ctrl+P or copy-paste NotebookLM into Google Docs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using browser Print (Ctrl+P) directly on NotebookLM often captures the 3-pane interface, cuts off long scrolling chats, and leaves awkward page breaks. Copy-pasting into Google Docs only moves one note at a time and drops clean Markdown formatting. ClipForAI isolates only your chat turns and open Studio notes, preserves inline citations like [1], and exports clean multi-page PDF or .md locally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export NotebookLM notes to Obsidian Markdown (.md)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click MD in the ClipForAI dock on notebooklm.google.com to download a clean Markdown (.md) file with headings, lists, tables, and preserved citation markers ready for Obsidian, Notion, or GitHub."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ClipForAI upload my NotebookLM sources or notes to any external server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ClipForAI is open-source (MIT) and runs 100% locally inside your browser using only activeTab, scripting, and storage permissions. It makes zero network requests to any ClipForAI server."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">CA</span>
+        <span class="logo-text">ClipForAI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/html-to-markdown">HTML→MD Tool</a>
+        <a href="/export-gemini-chat">Gemini Export</a>
+        <a href="/export-claude-chat">Claude Export</a>
+      </nav>
+      <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Add to Chrome ↗</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <article class="wrap faq-wrap">
+      <p class="eyebrow">NotebookLM Export Chrome Extension · 2026</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Export NotebookLM to Clean PDF &amp; Obsidian Markdown (100% Local)</h1>
+      <p class="lead" style="max-width:100%;">
+        Google NotebookLM is unbeatable for synthesizing research papers and long documents, but getting your work <strong>out</strong> is still frustrating: <code>Ctrl+P</code> prints broken 3-pane sidebars and cuts off long chats, while copy-pasting to Google Docs forces manual cleanup one note at a time. <strong>ClipForAI</strong> exports your NotebookLM chats and open Studio notes straight to clean <strong>multi-page PDF</strong> or <strong>Obsidian-ready Markdown (<code>.md</code>)</strong>—with zero servers and zero tracking.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Export Need</th>
+              <th>Manual Ctrl+P / Copy-Paste</th>
+              <th class="col-qc">ClipForAI Chrome Extension</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Clean multi-page PDF</strong></td>
+              <td><span class="tag muted">Captures 3-pane UI &amp; clips long scroll</span></td>
+              <td class="col-qc"><span class="tag ok">Strips Sources sidebar · clean print layout</span></td>
+            </tr>
+            <tr>
+              <td><strong>Obsidian / Notion Markdown (<code>.md</code>)</strong></td>
+              <td><span class="tag muted">Manual copy one note at a time</span></td>
+              <td class="col-qc"><span class="tag ok">1-click <code>.md</code> with headings, lists &amp; tables</span></td>
+            </tr>
+            <tr>
+              <td><strong>Inline citation markers</strong></td>
+              <td><span class="tag muted">Often stripped or broken</span></td>
+              <td class="col-qc"><span class="tag ok">Preserves inline citations like <code>[1]</code>, <code>[2]</code></span></td>
+            </tr>
+            <tr>
+              <td><strong>Organize notebooks locally</strong></td>
+              <td><span class="tag muted">No folders across AI tools</span></td>
+              <td class="col-qc"><span class="tag ok">Unified folders with Gemini, Claude &amp; ChatGPT</span></td>
+            </tr>
+            <tr>
+              <td><strong>Privacy &amp; permissions</strong></td>
+              <td>—</td>
+              <td class="col-qc"><span class="tag ok">Only <code>activeTab</code> + <code>storage</code> · zero server upload</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Built for Real Research Workflows (PDF + Markdown + Citations)</h3>
+        <p>
+          On <code>notebooklm.google.com</code>, ClipForAI adds a tiny local dock in the bottom-right corner with three buttons: <strong>Save</strong> (bookmark into local cross-platform folders), <strong>MD</strong> (download clean Markdown for Obsidian or GitHub), and <strong>PDF</strong> (open a clean, print-ready document with zero sidebar clutter). Inline numeric citation pills are automatically converted to clean <code>[1]</code> markers instead of disappearing.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>One Minimal-Permission Extension Across All Four AI Workspaces</h3>
+        <p>
+          No need to install a separate single-purpose exporter that asks for <code>&lt;all_urls&gt;</code> or uploads your private PDFs. ClipForAI is MIT open-source (~26 KB), runs 100% locally in Chrome, and covers <code>notebooklm.google.com</code>, <code>gemini.google.com</code>, <code>claude.ai</code>, and <code>chatgpt.com</code> under one unified local workspace with JSON backup.
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:26px;">
+        <h3>Related Guides</h3>
+        <p style="margin-bottom:0;">
+          <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Export Google Gemini Chats to Markdown &amp; PDF</a> ·
+          <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Export Claude Chats Locally</a> ·
+          <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">Export ChatGPT Chats Locally</a> ·
+          <a href="/html-to-markdown" style="color:var(--accent);font-weight:600;">Free Online HTML → Markdown Converter</a>.
+        </p>
+      </div>
+
+      <div class="price-card featured" style="max-width:100%;">
+        <div class="tier">Free · Open-Source (MIT) · Works on Chrome, Arc, Brave &amp; Edge</div>
+        <h3 style="margin:6px 0 8px;">Export your NotebookLM research cleanly in one click</h3>
+        <p class="price-desc">Zero history permission, zero external servers, zero account sign-up.</p>
+        <div class="hero-cta" style="margin-bottom:0;">
+          <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Add ClipForAI to Chrome — Free ↗</a>
+          <a href="/html-to-markdown" class="btn btn-outline">Try Online HTML → MD Tool</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>ClipForAI</strong> · Privacy Clipper &amp; Local AI Workspace</span>
+      <span>
+        <a href="/" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Home</a>
+        <a href="/export-gemini-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Gemini Export</a>
+        <a href="/export-claude-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Claude Export</a>
+        <a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

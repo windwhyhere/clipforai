@@ -19,15 +19,15 @@ Ready-to-paste assets for publishing **ClipForAI** to the Chrome Web Store, synd
 
 ## 2. Chrome Web Store Listing Copy (Ready to Paste)
 
-### Extension Name (≤ 75 chars, trademark-safe)
+### Extension Name (≤ 75 chars, trademark-safe — kept unchanged to protect existing store keywords)
 `ClipForAI — Privacy Clipper & Workspace for Claude, ChatGPT & Gemini`
 
-### Short Description (≤ 132 chars)
-`Zero-tracking Chrome extension for Claude, ChatGPT & Gemini. Clip pages to Markdown on click, organize chats locally, export MD/PDF.`
+### Short Description (≤ 132 chars — preserves all existing keywords + adds folders & NotebookLM)
+`Zero-tracking clipper & folders for Claude, ChatGPT, Gemini & NotebookLM. Clip pages to Markdown, organize locally, export MD/PDF.`
 
 ### Detailed Description
 ```text
-Want to use Claude, ChatGPT, or Gemini with web pages without granting an extension access to your entire browsing history, mouse movements, or keystrokes?
+Want to use Claude, ChatGPT, Gemini, or NotebookLM with web pages without granting an extension access to your entire browsing history, mouse movements, or keystrokes?
 
 ClipForAI is a lightweight, open-source, 100% local-first Chrome extension built for people who care about both speed and privacy.
 
@@ -35,11 +35,11 @@ KEY FEATURES
 • On-Click Privacy Markdown Clipper
   Click ClipForAI on any webpage (or highlight a passage) to extract clean Markdown—stripping navigation bars, ads, cookie banners, and scripts. See token estimates instantly, optionally wrap with a reusable prompt, and send to Claude, ChatGPT, or Gemini in one click.
 
-• Unified Local Workspace (Claude + ChatGPT + Gemini)
-  Organize important conversations from claude.ai, chatgpt.com, and gemini.google.com into local folders, add notes, search across all three platforms instantly, and export/import your workspace as JSON.
+• Unified Local Workspace & Folders (Claude + ChatGPT + Gemini + NotebookLM)
+  Organize important conversations and notebooks from claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com into local folders (including Gemini folders & NotebookLM research collections), add notes, search across all four platforms instantly, and export/import your workspace as JSON.
 
-• Clean Local Markdown & PDF Export
-  Export any full AI conversation into Obsidian-ready Markdown (.md) or clean print-to-PDF directly inside your browser—zero servers ever touch your chats.
+• Clean Local Markdown & PDF Export (Including NotebookLM PDF Export)
+  Export any full AI conversation—plus Google NotebookLM chats, study guides, and open Studio notes—into Obsidian-ready Markdown (.md) or clean multi-page print-to-PDF directly inside your browser. Strips 3-pane sidebars, preserves inline citation markers like [1], and zero servers ever touch your chats or notes.
 
 • Reusable Workflow Prompt Library
   Includes built-in research, product teardown, coding docs, and checklist prompts—plus custom templates with {{content}} injection.
@@ -64,7 +64,7 @@ Note: ClipForAI is an independent tool and is not affiliated with Anthropic, Ope
 
 ### Single Purpose Description
 ```text
-ClipForAI helps users clip the active webpage into clean Markdown on click and locally organize, search, and export their conversations on Claude, ChatGPT, and Gemini.
+ClipForAI helps users clip the active webpage into clean Markdown on click and locally organize, search, and export their conversations and notes on Claude, ChatGPT, Gemini, and NotebookLM.
 ```
 
 ### Permission Justifications
@@ -74,8 +74,8 @@ ClipForAI helps users clip the active webpage into clean Markdown on click and l
   `Used exclusively together with activeTab to inject the local Markdown extraction script (lib/markdown.js and content/clip.js) when the user initiates a manual page clip.`
 - **`storage`**:
   `Used to persist the user's local folders, saved AI conversation bookmarks, custom prompt templates, and temporary clipped Markdown handoffs strictly inside chrome.storage.local on the user's device.`
-- **Host permissions (`content_scripts` on `claude.ai`, `chatgpt.com`, `gemini.google.com`)**:
-  `Scoped strictly to claude.ai, chatgpt.com, and gemini.google.com to render the optional local save/export dock, insert user-selected prompts or clipped Markdown into the chat composer, and extract visible conversation turns locally for Markdown/PDF export.`
+- **Host permissions (`content_scripts` on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `notebooklm.google.com`)**:
+  `Scoped strictly to claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com to render the optional local save/export dock, insert user-selected prompts or clipped Markdown into the chat composer, and extract visible conversation turns or open NotebookLM notes locally for Markdown/PDF export.`
 - **Remote code**: `No, I am not using remote code.`
 - **Data usage certification**: Check all three boxes (does NOT collect/sell/transfer any user data).
 

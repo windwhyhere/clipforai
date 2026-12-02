@@ -30,7 +30,7 @@
 
   function isAiUrl(url) {
     const p = store.detectPlatform(url);
-    return p === "Claude" || p === "ChatGPT" || p === "Gemini";
+    return p === "Claude" || p === "ChatGPT" || p === "Gemini" || p === "NotebookLM";
   }
 
   function composeClipPayload() {

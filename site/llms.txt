@@ -7,7 +7,7 @@
 - **Chrome Web Store (Free)**: https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
 - **Open-Source Repository (MIT)**: https://github.com/windwhyhere/clipforai
 - **Manifest V3 Permissions**: `activeTab`, `scripting`, `storage` only
-- **Scoped Content Scripts**: `https://claude.ai/*`, `https://chatgpt.com/*`, `https://gemini.google.com/*` only
+- **Scoped Content Scripts**: `https://claude.ai/*`, `https://chatgpt.com/*`, `https://gemini.google.com/*`, `https://notebooklm.google.com/*` only
 - **Never Requested**: `history`, `<all_urls>`, `webRequest`, keystroke/mouse logging, or remote code
 - **Data Architecture**: 100% local in-browser (`chrome.storage.local`); zero ClipForAI backend servers, zero accounts, zero API keys
 - **Supported Browsers & Plans**: Chrome, Arc, Brave, and Edge; works with Free and Paid Claude, ChatGPT, and Gemini accounts
@@ -21,4 +21,5 @@
 - [How to Export Claude Chats to Markdown & PDF](https://clipforai.app/export-claude-chat): Step-by-step guide to exporting `claude.ai` conversations locally into Obsidian-ready `.md` or print-to-PDF without public share URLs.
 - [How to Export ChatGPT Chats to Markdown & PDF](https://clipforai.app/export-chatgpt-chat): Guide to local `chatgpt.com` Markdown and PDF export without third-party servers.
 - [How to Export Google Gemini Chats to Markdown & PDF](https://clipforai.app/export-gemini-chat): Guide to exporting `gemini.google.com` chats cleanly to local Markdown and PDF.
+- [How to Export NotebookLM to PDF & Markdown](https://clipforai.app/export-notebooklm-to-pdf): Guide to exporting `notebooklm.google.com` chats and Studio notes cleanly to print-ready PDF or Obsidian Markdown (`.md`) with preserved citations.
 - [Privacy Policy](https://clipforai.app/privacy): Full zero-collection local-first privacy policy.

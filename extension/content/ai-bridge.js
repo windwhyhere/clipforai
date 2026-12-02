@@ -1,4 +1,4 @@
-/* ClipForAI AI Bridge — runs ONLY on claude.ai, chatgpt.com, and gemini.google.com */
+/* ClipForAI AI Bridge — runs ONLY on claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com */
 (function () {
   "use strict";
 
@@ -36,11 +36,19 @@
               'div.ProseMirror[contenteditable="true"]',
               'textarea[data-id="root"]',
             ]
-          : [
-              'rich-textarea div.ql-editor[contenteditable="true"]',
-              'div.ql-editor[contenteditable="true"]',
-              'div[contenteditable="true"][role="textbox"]',
-            ];
+          : platform === "NotebookLM"
+            ? [
+                "textarea.query-box-input",
+                'textarea[aria-label*="Query"]',
+                'textarea[placeholder*="Start typing"]',
+                'textarea[placeholder*="Ask"]',
+                "textarea",
+              ]
+            : [
+                'rich-textarea div.ql-editor[contenteditable="true"]',
+                'div.ql-editor[contenteditable="true"]',
+                'div[contenteditable="true"][role="textbox"]',
+              ];
 
     for (const sel of selectors) {
       const el = document.querySelector(sel);
@@ -86,9 +94,18 @@
   }
 
   function extractConversationTitle() {
+    if (platform === "NotebookLM") {
+      const titleInput = document.querySelector(
+        'input.title-input, input[aria-label*="title" i], .notebook-title, .title-label-inner'
+      );
+      const nbTitle = String(titleInput?.value || titleInput?.textContent || "").trim();
+      if (nbTitle && nbTitle.toLowerCase() !== "notebooklm" && nbTitle.toLowerCase() !== "untitled notebook") {
+        return nbTitle;
+      }
+    }
     const raw = (document.title || "").trim();
     const cleaned = raw
-      .replace(/\s*[-|–—]\s*(Claude|ChatGPT|Google Gemini|Gemini).*$/i, "")
+      .replace(/\s*[-|–—]\s*(Claude|ChatGPT|Google Gemini|Gemini|NotebookLM).*$/i, "")
       .trim();
     if (cleaned && cleaned.toLowerCase() !== platform.toLowerCase()) {
       return cleaned;
@@ -97,12 +114,27 @@
     if (msgs.length) {
       return msgs[0].content.replace(/\s+/g, " ").slice(0, 72);
     }
-    return `${platform} Chat`;
+    return platform === "NotebookLM" ? "NotebookLM Notes" : `${platform} Chat`;
   }
 
   function extractNodeMarkdown(node) {
     if (!node) return "";
     const clone = node.cloneNode(true);
+    if (platform === "NotebookLM") {
+      // Preserve inline numeric citation pills (e.g. [1], [2]) before stripping action buttons
+      clone
+        .querySelectorAll('button, [role="button"], [class*="citation"]')
+        .forEach((el) => {
+          const txt = (el.textContent || "").trim();
+          const cls = String(el.className || "").toLowerCase();
+          if (/^\d{1,3}$/.test(txt) && (cls.includes("citation") || el.tagName === "BUTTON")) {
+            el.replaceWith(document.createTextNode(` [${txt}]`));
+          }
+        });
+      clone
+        .querySelectorAll("mat-icon, .material-icons, .material-symbols-outlined, .feedback-buttons, .message-actions")
+        .forEach((el) => el.remove());
+    }
     clone
       .querySelectorAll(
         "button, [role='button'], form, textarea, [contenteditable='true'], .sr-only, [aria-hidden='true'], #clipforai-dock, #clipforai-toast"
@@ -230,6 +262,62 @@
       if (out.length) return out;
     }
 
+    if (platform === "NotebookLM") {
+      const isSidebarNoise = (node) =>
+        Boolean(
+          node.closest &&
+            node.closest(
+              'mat-sidenav, [class*="source-panel"], [class*="sources-list"], [class*="source-picker"], [class*="sources-panel"]'
+            )
+        );
+
+      // Strategy A: Capture any open Studio Note / Study Guide / Briefing Doc cleanly
+      const noteNodes = dedupeRoots(
+        document.querySelectorAll(
+          'note-editor, .note-editor, .artifact-viewer, [class*="note-content"], [class*="studio-note-viewer"]'
+        )
+      ).filter((n) => !isSidebarNoise(n));
+      for (const node of noteNodes) {
+        const headingEl = node.querySelector('input[type="text"], h1, h2, .note-title');
+        const heading = String(headingEl?.value || headingEl?.textContent || "").trim();
+        const bodyEl =
+          node.querySelector(".ql-editor, labs-tailwind-doc-viewer, .note-body, [class*='markdown']") ||
+          node;
+        const content = extractNodeMarkdown(bodyEl);
+        if (content && content.length >= 10) {
+          out.push({
+            role: "note",
+            heading: heading || "NotebookLM Note",
+            content,
+          });
+        }
+      }
+
+      // Strategy B: Capture visible NotebookLM chat turns (excluding Sources sidebar)
+      const chatNodes = dedupeRoots(
+        document.querySelectorAll(
+          "chat-message, .from-user-container, .to-user-container, [class*='chat-message-content'], labs-tailwind-doc-viewer"
+        )
+      ).filter((n) => !isSidebarNoise(n) && !noteNodes.some((note) => note.contains(n)));
+      for (let i = 0; i < chatNodes.length; i++) {
+        const node = chatNodes[i];
+        const cls = String(node.className || "").toLowerCase();
+        const role =
+          cls.includes("from-user") ||
+          cls.includes("user-message") ||
+          Boolean(node.closest && node.closest(".from-user-container"))
+            ? "user"
+            : cls.includes("to-user") || cls.includes("model")
+              ? "assistant"
+              : inferRoleFromNode(node, i);
+        const content = extractNodeMarkdown(node);
+        if (content && content.length >= 2) {
+          out.push({ role, content });
+        }
+      }
+      if (out.length) return out;
+    }
+
     // Strategy 3: Resilient generic conversation block detector (survives AI frontend redesigns)
     const genericBlocks = dedupeRoots(
       scope.querySelectorAll(
@@ -294,12 +382,18 @@
   function openPrintPdf(payload) {
     const messages = extractMessages();
     const blocks = messages
-      .map(
-        (m) => `<section class="turn ${m.role}">
-          <div class="role">${m.role === "user" ? "User" : escapeHtml(platform)}</div>
+      .map((m) => {
+        const label =
+          m.role === "user"
+            ? "User"
+            : m.role === "note"
+              ? escapeHtml(m.heading || `${platform} Note`)
+              : escapeHtml(platform);
+        return `<section class="turn ${escapeHtml(m.role)}">
+          <div class="role">${label}</div>
           <pre class="body">${escapeHtml(m.content)}</pre>
-        </section>`
-      )
+        </section>`;
+      })
       .join("");
     const win = window.open("", "_blank");
     if (!win) {
@@ -312,9 +406,10 @@
   body { font-family: Georgia, "Times New Roman", serif; max-width: 760px; margin: 36px auto; padding: 0 24px; color: #171614; line-height: 1.65; }
   h1 { font-size: 24px; margin-bottom: 6px; }
   .meta { font-family: system-ui, sans-serif; font-size: 12px; color: #5e5a53; margin-bottom: 24px; border-bottom: 1px solid #e6dfd3; padding-bottom: 12px; }
-  .turn { margin-bottom: 20px; padding: 14px 16px; border-radius: 8px; border: 1px solid #e6dfd3; page-break-inside: avoid; }
+  .turn { margin-bottom: 20px; padding: 14px 16px; border-radius: 8px; border: 1px solid #e6dfd3; break-inside: auto; }
   .turn.user { background: #faf7f2; }
-  .role { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #c85a32; margin-bottom: 6px; }
+  .turn.note { background: #f4f7f5; border-color: #d6e2db; }
+  .role { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #c85a32; margin-bottom: 6px; break-after: avoid; }
   .body { white-space: pre-wrap; word-wrap: break-word; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; margin: 0; }
   @media print { body { margin: 0; } }
 </style></head><body>

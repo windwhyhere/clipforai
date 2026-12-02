@@ -5,6 +5,7 @@ const AI_TARGETS = {
   Claude: "https://claude.ai/new",
   ChatGPT: "https://chatgpt.com/",
   Gemini: "https://gemini.google.com/app",
+  NotebookLM: "https://notebooklm.google.com/",
 };
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {

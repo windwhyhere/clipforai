@@ -36,14 +36,19 @@ test("manifest.json enforces strict minimal-privacy permissions", () => {
     "https://claude.ai/*",
     "https://chatgpt.com/*",
     "https://gemini.google.com/*",
+    "https://notebooklm.google.com/*",
   ]);
 });
 
-test("manifest description fits Chrome Web Store's 132-character limit", () => {
+test("manifest name & description preserve core keywords and fit Chrome Web Store limits", () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(ROOT, "extension/manifest.json"), "utf8")
   );
+  assert.ok(manifest.name.length > 0 && manifest.name.length <= 75);
+  assert.match(manifest.name, /Claude.*ChatGPT.*Gemini/);
   assert.ok(manifest.description.length > 0 && manifest.description.length <= 132);
+  assert.match(manifest.description, /Claude.*ChatGPT.*Gemini.*NotebookLM/);
+  assert.match(manifest.description, /folders/i);
 });
 
 test("markdown formatter builds clean clipped pages, transcripts and filenames", () => {
@@ -72,6 +77,20 @@ test("markdown formatter builds clean clipped pages, transcripts and filenames",
   assert.match(transcript, /## User\n\nCompare permissions\./);
   assert.match(transcript, /## Claude\n\nUse activeTab only\./);
 
+  const nbTranscript = md.formatChatTranscript({
+    title: "Paper Synthesis",
+    platform: "NotebookLM",
+    url: "https://notebooklm.google.com/notebook/abc",
+    exportedAt: "2026-12-02 00:10",
+    messages: [
+      { role: "note", heading: "Study Guide", content: "Key finding [1]." },
+      { role: "user", content: "Summarize section 2." },
+      { role: "assistant", content: "Section 2 shows zero tracking [2]." },
+    ],
+  });
+  assert.match(nbTranscript, /## Study Guide\n\nKey finding \[1\]\./);
+  assert.match(nbTranscript, /## NotebookLM\n\nSection 2 shows zero tracking \[2\]\./);
+
   assert.equal(md.slugifyFilename("Hello, Claude / World!", "md"), "hello-claude-world.md");
   assert.ok(md.estimateTokens("Hello world from ClipForAI") >= 5);
 });
@@ -93,6 +112,7 @@ test("workspace store supports cross-platform folders, search, CRUD and safe del
   assert.equal(store.detectPlatform("https://claude.ai/chat/abc"), "Claude");
   assert.equal(store.detectPlatform("https://chatgpt.com/c/123"), "ChatGPT");
   assert.equal(store.detectPlatform("https://gemini.google.com/app/xyz"), "Gemini");
+  assert.equal(store.detectPlatform("https://notebooklm.google.com/notebook/n1"), "NotebookLM");
 
   const added = store.addFolder(ws, "SEO Research");
   ws = added.workspace;
@@ -149,6 +169,7 @@ test("the converter and privacy audit use extensionless public URLs", () => {
     "export-claude-chat",
     "export-chatgpt-chat",
     "export-gemini-chat",
+    "export-notebooklm-to-pdf",
   ]) {
     const url = `https://clipforai.app/${slug}`;
     const page = fs.readFileSync(path.join(site, `${slug}.html`), "utf8");
@@ -161,7 +182,7 @@ test("the converter and privacy audit use extensionless public URLs", () => {
     const content = fs.readFileSync(path.join(site, file), "utf8");
     assert.doesNotMatch(
       content,
-      /\/(html-to-markdown|claude-chrome-extension-privacy|export-claude-chat|export-chatgpt-chat|export-gemini-chat)\.html\b/,
+      /\/(html-to-markdown|claude-chrome-extension-privacy|export-claude-chat|export-chatgpt-chat|export-gemini-chat|export-notebooklm-to-pdf)\.html\b/,
       file
     );
   }
