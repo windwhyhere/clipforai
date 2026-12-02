@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ClipForAI — Privacy Clipper & Workspace for Claude, ChatGPT & Gemini",
   "short_name": "ClipForAI",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-tracking clipper & folders for Claude, ChatGPT, Gemini & NotebookLM. Clip pages to Markdown, organize locally, export MD/PDF.",
   "permissions": [
     "activeTab",
@@ -32,6 +32,7 @@
         "https://claude.ai/*",
         "https://chatgpt.com/*",
         "https://gemini.google.com/*",
+        "https://notebook.google.com/*",
         "https://notebooklm.google.com/*"
       ],
       "js": [

@@ -69,7 +69,7 @@
     if (u.includes("claude.ai")) return "Claude";
     if (u.includes("chatgpt.com") || u.includes("chat.openai.com")) return "ChatGPT";
     if (u.includes("gemini.google.com")) return "Gemini";
-    if (u.includes("notebooklm.google.com")) return "NotebookLM";
+    if (u.includes("notebook.google.com") || u.includes("notebooklm.google.com")) return "NotebookLM";
     return "Web";
   }
 

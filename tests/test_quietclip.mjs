@@ -36,6 +36,7 @@ test("manifest.json enforces strict minimal-privacy permissions", () => {
     "https://claude.ai/*",
     "https://chatgpt.com/*",
     "https://gemini.google.com/*",
+    "https://notebook.google.com/*",
     "https://notebooklm.google.com/*",
   ]);
 });
@@ -112,6 +113,7 @@ test("workspace store supports cross-platform folders, search, CRUD and safe del
   assert.equal(store.detectPlatform("https://claude.ai/chat/abc"), "Claude");
   assert.equal(store.detectPlatform("https://chatgpt.com/c/123"), "ChatGPT");
   assert.equal(store.detectPlatform("https://gemini.google.com/app/xyz"), "Gemini");
+  assert.equal(store.detectPlatform("https://notebook.google.com/notebook/n1"), "NotebookLM");
   assert.equal(store.detectPlatform("https://notebooklm.google.com/notebook/n1"), "NotebookLM");
 
   const added = store.addFolder(ws, "SEO Research");

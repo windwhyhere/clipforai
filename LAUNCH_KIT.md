@@ -36,10 +36,10 @@ KEY FEATURES
   Click ClipForAI on any webpage (or highlight a passage) to extract clean Markdown—stripping navigation bars, ads, cookie banners, and scripts. See token estimates instantly, optionally wrap with a reusable prompt, and send to Claude, ChatGPT, or Gemini in one click.
 
 • Unified Local Workspace & Folders (Claude + ChatGPT + Gemini + NotebookLM)
-  Organize important conversations and notebooks from claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com into local folders (including Gemini folders & NotebookLM research collections), add notes, search across all four platforms instantly, and export/import your workspace as JSON.
+  Organize important conversations and notebooks from claude.ai, chatgpt.com, gemini.google.com, and notebook.google.com (NotebookLM / Gemini Notebook) into local folders (including Gemini folders & NotebookLM research collections), add notes, search across all four platforms instantly, and export/import your workspace as JSON.
 
 • Clean Local Markdown & PDF Export (Including NotebookLM PDF Export)
-  Export any full AI conversation—plus Google NotebookLM chats, study guides, and open Studio notes—into Obsidian-ready Markdown (.md) or clean multi-page print-to-PDF directly inside your browser. Strips 3-pane sidebars, preserves inline citation markers like [1], and zero servers ever touch your chats or notes.
+  Export any full AI conversation—plus Google NotebookLM / Gemini Notebook chats and open Studio notes—into Obsidian-ready Markdown (.md) or clean multi-page print-to-PDF directly inside your browser. Strips 3-pane sidebars, preserves inline citation numbers like [1], [2], and zero servers ever touch your chats or notes.
 
 • Reusable Workflow Prompt Library
   Includes built-in research, product teardown, coding docs, and checklist prompts—plus custom templates with {{content}} injection.
@@ -74,8 +74,8 @@ ClipForAI helps users clip the active webpage into clean Markdown on click and l
   `Used exclusively together with activeTab to inject the local Markdown extraction script (lib/markdown.js and content/clip.js) when the user initiates a manual page clip.`
 - **`storage`**:
   `Used to persist the user's local folders, saved AI conversation bookmarks, custom prompt templates, and temporary clipped Markdown handoffs strictly inside chrome.storage.local on the user's device.`
-- **Host permissions (`content_scripts` on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `notebooklm.google.com`)**:
-  `Scoped strictly to claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com to render the optional local save/export dock, insert user-selected prompts or clipped Markdown into the chat composer, and extract visible conversation turns or open NotebookLM notes locally for Markdown/PDF export.`
+- **Host permissions (`content_scripts` on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `notebook.google.com`, `notebooklm.google.com`)**:
+  `Scoped strictly to claude.ai, chatgpt.com, gemini.google.com, notebook.google.com, and notebooklm.google.com to render the optional local save/export dock, insert user-selected prompts or clipped Markdown into the chat composer, and extract visible conversation turns or open NotebookLM / Gemini Notebook notes locally for Markdown/PDF export.`
 - **Remote code**: `No, I am not using remote code.`
 - **Data usage certification**: Check all three boxes (does NOT collect/sell/transfer any user data).
 

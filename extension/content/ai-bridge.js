@@ -1,4 +1,4 @@
-/* ClipForAI AI Bridge — runs ONLY on claude.ai, chatgpt.com, gemini.google.com, and notebooklm.google.com */
+/* ClipForAI AI Bridge — runs ONLY on claude.ai, chatgpt.com, gemini.google.com, notebook.google.com, and notebooklm.google.com */
 (function () {
   "use strict";
 
@@ -96,18 +96,20 @@
   function extractConversationTitle() {
     if (platform === "NotebookLM") {
       const titleInput = document.querySelector(
-        'input.title-input, input[aria-label*="title" i], .notebook-title, .title-label-inner'
+        'notebook-header input.title-input, notebook-header input[type="text"], notebook-header .title-label-inner, .notebook-title'
       );
       const nbTitle = String(titleInput?.value || titleInput?.textContent || "").trim();
-      if (nbTitle && nbTitle.toLowerCase() !== "notebooklm" && nbTitle.toLowerCase() !== "untitled notebook") {
+      const nbLow = nbTitle.toLowerCase();
+      if (nbTitle && nbLow !== "notebooklm" && nbLow !== "gemini notebook" && nbLow !== "untitled notebook") {
         return nbTitle;
       }
     }
     const raw = (document.title || "").trim();
     const cleaned = raw
-      .replace(/\s*[-|–—]\s*(Claude|ChatGPT|Google Gemini|Gemini|NotebookLM).*$/i, "")
+      .replace(/\s*[-|–—]\s*(Claude|ChatGPT|Gemini Notebook|Google Gemini|Gemini|NotebookLM).*$/i, "")
       .trim();
-    if (cleaned && cleaned.toLowerCase() !== platform.toLowerCase()) {
+    const cleanedLow = cleaned.toLowerCase();
+    if (cleaned && cleanedLow !== platform.toLowerCase() && cleanedLow !== "gemini notebook") {
       return cleaned;
     }
     const msgs = extractMessages();
@@ -121,9 +123,15 @@
     if (!node) return "";
     const clone = node.cloneNode(true);
     if (platform === "NotebookLM") {
-      // Preserve inline numeric citation pills (e.g. [1], [2]) before stripping action buttons
+      // Remove reasoning/thinking traces and UI chrome before extracting answer text
       clone
-        .querySelectorAll('button, [role="button"], [class*="citation"]')
+        .querySelectorAll(
+          "thinking-chain-view, thinking-animation, mat-icon, .material-icons, .material-symbols-outlined, .google-symbols, .feedback-buttons, .message-actions, .artifact-header, .artifact-footer, .source-attribution-button, .feedback-button"
+        )
+        .forEach((el) => el.remove());
+      // Preserve inline numeric citation numbers (e.g. [1], [2]) before stripping action buttons
+      clone
+        .querySelectorAll('button.citation-marker, button, [role="button"], [class*="citation"]')
         .forEach((el) => {
           const txt = (el.textContent || "").trim();
           const cls = String(el.className || "").toLowerCase();
@@ -131,9 +139,6 @@
             el.replaceWith(document.createTextNode(` [${txt}]`));
           }
         });
-      clone
-        .querySelectorAll("mat-icon, .material-icons, .material-symbols-outlined, .feedback-buttons, .message-actions")
-        .forEach((el) => el.remove());
     }
     clone
       .querySelectorAll(
@@ -267,22 +272,25 @@
         Boolean(
           node.closest &&
             node.closest(
-              'mat-sidenav, [class*="source-panel"], [class*="sources-list"], [class*="source-picker"], [class*="sources-panel"]'
+              'mat-sidenav, source-picker, .source-panel, [class*="source-panel"], [class*="sources-list"], [class*="source-picker"], [class*="sources-panel"]'
             )
         );
 
       // Strategy A: Capture any open Studio Note / Study Guide / Briefing Doc cleanly
       const noteNodes = dedupeRoots(
         document.querySelectorAll(
-          'note-editor, .note-editor, .artifact-viewer, [class*="note-content"], [class*="studio-note-viewer"]'
+          'artifact-viewer, .artifact-viewer, note-editor, .note-editor, [class*="note-content"], [class*="studio-note-viewer"]'
         )
       ).filter((n) => !isSidebarNoise(n));
       for (const node of noteNodes) {
-        const headingEl = node.querySelector('input[type="text"], h1, h2, .note-title');
+        const headingEl = node.querySelector(
+          'form.artifact-title-form input, .artifact-header input, input[type="text"], .artifact-title, .note-title, h1, h2'
+        );
         const heading = String(headingEl?.value || headingEl?.textContent || "").trim();
         const bodyEl =
-          node.querySelector(".ql-editor, labs-tailwind-doc-viewer, .note-body, [class*='markdown']") ||
-          node;
+          node.querySelector(
+            ".artifact-content, .ql-editor, labs-tailwind-doc-viewer, .note-body, [class*='markdown']"
+          ) || node;
         const content = extractNodeMarkdown(bodyEl);
         if (content && content.length >= 10) {
           out.push({
@@ -293,12 +301,18 @@
         }
       }
 
-      // Strategy B: Capture visible NotebookLM chat turns (excluding Sources sidebar)
-      const chatNodes = dedupeRoots(
-        document.querySelectorAll(
-          "chat-message, .from-user-container, .to-user-container, [class*='chat-message-content'], labs-tailwind-doc-viewer"
-        )
+      // Strategy B: Capture visible NotebookLM / Gemini Notebook chat turns (excluding Sources sidebar)
+      const chatScope = document.querySelector("chat-panel") || document;
+      let chatNodes = dedupeRoots(
+        chatScope.querySelectorAll(".from-user-container, .to-user-container")
       ).filter((n) => !isSidebarNoise(n) && !noteNodes.some((note) => note.contains(n)));
+      if (!chatNodes.length) {
+        chatNodes = dedupeRoots(
+          chatScope.querySelectorAll(
+            "chat-message, [class*='chat-message-content'], labs-tailwind-doc-viewer"
+          )
+        ).filter((n) => !isSidebarNoise(n) && !noteNodes.some((note) => note.contains(n)));
+      }
       for (let i = 0; i < chatNodes.length; i++) {
         const node = chatNodes[i];
         const cls = String(node.className || "").toLowerCase();
@@ -310,9 +324,21 @@
             : cls.includes("to-user") || cls.includes("model")
               ? "assistant"
               : inferRoleFromNode(node, i);
-        const content = extractNodeMarkdown(node);
+        const inner = node.querySelector(
+          '[data-testid="chat-message-text"], .message-text-content, labs-tailwind-doc-viewer'
+        );
+        const content = (inner && extractNodeMarkdown(inner)) || extractNodeMarkdown(node);
         if (content && content.length >= 2) {
           out.push({ role, content });
+        }
+      }
+
+      // Strategy C: If no chat turns or open notes yet, capture the visible Notebook summary
+      if (!out.length) {
+        const summaryEl = chatScope.querySelector(".summary-content, .notebook-summary");
+        const summaryMd = summaryEl ? extractNodeMarkdown(summaryEl) : "";
+        if (summaryMd && summaryMd.length >= 20) {
+          out.push({ role: "note", heading: "Notebook Summary", content: summaryMd });
         }
       }
       if (out.length) return out;
