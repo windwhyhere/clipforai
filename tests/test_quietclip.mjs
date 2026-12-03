@@ -160,19 +160,23 @@ test("SEO landing page contains required structured data and privacy table", () 
   assert.match(html, /activeTab/);
 });
 
-test("the converter and privacy audit use extensionless public URLs", () => {
+test("all sitemap pages use extensionless public URLs and matching canonical tags", () => {
   const site = path.join(ROOT, "site");
   const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
   const homepage = fs.readFileSync(path.join(site, "index.html"), "utf8");
 
-  for (const slug of [
+  const slugs = [
     "html-to-markdown",
     "claude-chrome-extension-privacy",
+    "claude-vs-chatgpt-chrome-extensions",
     "export-claude-chat",
     "export-chatgpt-chat",
     "export-gemini-chat",
     "export-notebooklm-to-pdf",
-  ]) {
+    "privacy",
+  ];
+
+  for (const slug of slugs) {
     const url = `https://clipforai.app/${slug}`;
     const page = fs.readFileSync(path.join(site, `${slug}.html`), "utf8");
     assert.ok(page.includes(`rel="canonical" href="${url}"`), `${slug} canonical`);
@@ -184,41 +188,68 @@ test("the converter and privacy audit use extensionless public URLs", () => {
     const content = fs.readFileSync(path.join(site, file), "utf8");
     assert.doesNotMatch(
       content,
-      /\/(html-to-markdown|claude-chrome-extension-privacy|export-claude-chat|export-chatgpt-chat|export-gemini-chat|export-notebooklm-to-pdf)\.html\b/,
+      /\/(index|privacy|html-to-markdown|claude-chrome-extension-privacy|claude-vs-chatgpt-chrome-extensions|export-claude-chat|export-chatgpt-chat|export-gemini-chat|export-notebooklm-to-pdf)\.html\b/,
       file
     );
   }
 });
 
-test("worker permanently redirects www.clipforai.app to apex domain", async () => {
+test("worker permanently redirects www, .html suffixes, /index.html, and trailing slashes with 301", async () => {
   const { default: worker } = await import("../worker.js");
-  let passedThrough = false;
+  let passedThrough = 0;
   const fakeEnv = {
     ASSETS: {
       async fetch(req) {
-        passedThrough = true;
+        passedThrough += 1;
         return new Response("ok:" + new URL(req.url).pathname, { status: 200 });
       },
     },
   };
 
-  const wwwRes = await worker.fetch(
-    new Request("https://www.clipforai.app/html-to-markdown?ref=test"),
-    fakeEnv
-  );
-  assert.equal(wwwRes.status, 301);
-  assert.equal(
-    wwwRes.headers.get("location"),
-    "https://clipforai.app/html-to-markdown?ref=test"
-  );
-  assert.equal(passedThrough, false);
+  const cases = [
+    [
+      "https://www.clipforai.app/html-to-markdown?ref=test",
+      "https://clipforai.app/html-to-markdown?ref=test",
+    ],
+    [
+      "https://clipforai.app/privacy.html",
+      "https://clipforai.app/privacy",
+    ],
+    [
+      "https://clipforai.app/claude-vs-chatgpt-chrome-extensions.html?utm=1",
+      "https://clipforai.app/claude-vs-chatgpt-chrome-extensions?utm=1",
+    ],
+    [
+      "https://clipforai.app/index.html",
+      "https://clipforai.app/",
+    ],
+    [
+      "https://clipforai.app/export-gemini-chat/",
+      "https://clipforai.app/export-gemini-chat",
+    ],
+    [
+      "https://www.clipforai.app/privacy.html?from=gsc",
+      "https://clipforai.app/privacy?from=gsc",
+    ],
+  ];
 
-  const apexRes = await worker.fetch(
-    new Request("https://clipforai.app/html-to-markdown"),
-    fakeEnv
-  );
-  assert.equal(apexRes.status, 200);
-  assert.equal(passedThrough, true);
+  for (const [input, expected] of cases) {
+    const res = await worker.fetch(new Request(input), fakeEnv);
+    assert.equal(res.status, 301, `expected 301 for ${input}`);
+    assert.equal(res.headers.get("location"), expected, `location for ${input}`);
+  }
+  assert.equal(passedThrough, 0);
+
+  for (const cleanUrl of [
+    "https://clipforai.app/",
+    "https://clipforai.app/html-to-markdown",
+    "https://clipforai.app/privacy",
+    "https://clipforai.app/sitemap.xml",
+  ]) {
+    const res = await worker.fetch(new Request(cleanUrl), fakeEnv);
+    assert.equal(res.status, 200, `expected 200 for ${cleanUrl}`);
+  }
+  assert.equal(passedThrough, 4);
 });
 
 test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {
