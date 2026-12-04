@@ -75,9 +75,9 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#privacy-audit">Permission Audit</a>
         <a href="#workflows">Prompt Library</a>
+        <a href="#guides">Export Guides</a>
         <a href="/html-to-markdown">HTML→MD Tool</a>
         <a href="/claude-vs-chatgpt-chrome-extensions">Compare</a>
-        <a href="#faq">FAQ</a>
       </nav>
       <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Add to Chrome ↗</a>
     </div>
@@ -233,6 +233,9 @@
             <h3>Clean Local Markdown &amp; PDF Export</h3>
             <p>
               Save full conversations to Obsidian-ready <code>.md</code> files or clean print-to-PDF transcripts from the unobtrusive bottom-right dock—zero third-party servers ever touch your chats.
+              See guides: <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">ChatGPT to PDF &amp; MD</a> ·
+              <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Gemini to PDF Saver</a> ·
+              <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Claude to Markdown</a>.
             </p>
           </article>
         </div>
@@ -298,12 +301,35 @@
     <section class="section" id="guides">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Guides &amp; Free Browser Tools</p>
-          <h2>Explore Claude, ChatGPT &amp; Gemini Deep Dives</h2>
+          <p class="eyebrow">Export Guides &amp; Free Browser Tools</p>
+          <h2>Export ChatGPT, Gemini, Claude &amp; NotebookLM Locally</h2>
+          <p class="section-sub">
+            Dedicated step-by-step guides to exporting full AI conversations to Obsidian Markdown (<code>.md</code>) or clean PDF without public share links, plus our browser-local privacy audit and converter.
+          </p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
-            <div class="feature-num">FREE TOOL</div>
+            <div class="feature-num">CHATGPT EXTRACTOR</div>
+            <h3><a href="/export-chatgpt-chat" style="color:inherit;text-decoration:none;">Export ChatGPT Chats to PDF &amp; Markdown (.md) ↗</a></h3>
+            <p>Local ChatGPT extractor Chrome extension—export full threads to clean PDF or Obsidian Markdown without creating a public ChatGPT share link, plus bulk JSON workspace backup.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">GEMINI TO PDF SAVER</div>
+            <h3><a href="/export-gemini-chat" style="color:inherit;text-decoration:none;">Gemini Exporter: Save Gemini Chats to PDF &amp; Markdown ↗</a></h3>
+            <p>Skip one-reply-at-a-time Google Docs exports and public share-link converters. Save full multi-turn Google Gemini chats to PDF, <code>.md</code>, or local bulk backups in one click.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">CLAUDE MARKDOWN EXPORT</div>
+            <h3><a href="/export-claude-chat" style="color:inherit;text-decoration:none;">Export Claude Chats as Clean Markdown &amp; PDF ↗</a></h3>
+            <p>Turn any Free or Paid <code>claude.ai</code> thread into Obsidian-ready Markdown (<code>.md</code>) or print-ready PDF with tables and fenced code blocks preserved locally.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">NOTEBOOKLM EXPORT</div>
+            <h3><a href="/export-notebooklm-to-pdf" style="color:inherit;text-decoration:none;">Export NotebookLM Chats &amp; Notes to PDF &amp; Markdown ↗</a></h3>
+            <p>Strip the 3-pane Sources sidebar on <code>notebook.google.com</code> / <code>notebooklm.google.com</code> and export multi-page PDFs or Markdown while preserving inline citations like <code>[1]</code>.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">FREE BROWSER TOOL</div>
             <h3><a href="/html-to-markdown" style="color:inherit;text-decoration:none;">HTML &amp; Webpage to Markdown Converter ↗</a></h3>
             <p>Paste any rich text or webpage HTML and get clean, token-counted Markdown for Claude, ChatGPT &amp; Gemini right in your browser—no install required.</p>
           </article>
@@ -311,16 +337,6 @@
             <div class="feature-num">PRIVACY &amp; COMPARE</div>
             <h3><a href="/claude-chrome-extension-privacy" style="color:inherit;text-decoration:none;">Is the Official Claude Chrome Extension Safe? ↗</a></h3>
             <p>Factual audit of disclosed history &amp; keystroke permissions vs. minimal <code>activeTab</code> tools—plus our <a href="/claude-vs-chatgpt-chrome-extensions" style="color:var(--accent);font-weight:600;">2026 Claude extension comparison</a>.</p>
-          </article>
-          <article class="feature-card">
-            <div class="feature-num">LOCAL EXPORT GUIDES</div>
-            <h3>Export Chats to Clean Markdown &amp; PDF</h3>
-            <p>Platform-specific local export guides for
-              <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Claude</a>,
-              <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">ChatGPT</a>,
-              <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Google Gemini</a>, and
-              <a href="/export-notebooklm-to-pdf" style="color:var(--accent);font-weight:600;">NotebookLM</a>—zero public share links, zero server uploads.
-            </p>
           </article>
         </div>
       </div>
@@ -352,7 +368,15 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span><strong>ClipForAI</strong> · Privacy Clipper &amp; Local AI Workspace</span>
-      <span><a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:16px;">GitHub (MIT)</a><a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:16px;">Privacy Policy</a>Not affiliated with Anthropic, OpenAI, or Google.</span>
+      <span>
+        <a href="/export-chatgpt-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">ChatGPT Export</a>
+        <a href="/export-gemini-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Gemini Export</a>
+        <a href="/export-claude-chat" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Claude Export</a>
+        <a href="/export-notebooklm-to-pdf" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">NotebookLM Export</a>
+        <a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">GitHub (MIT)</a>
+        <a href="/privacy" style="color:var(--ink);font-weight:600;text-decoration:none;margin-right:14px;">Privacy Policy</a>
+        Not affiliated with Anthropic, OpenAI, or Google.
+      </span>
     </div>
   </footer>
 

@@ -231,6 +231,10 @@ test("worker permanently redirects www, .html suffixes, /index.html, and trailin
       "https://www.clipforai.app/privacy.html?from=gsc",
       "https://clipforai.app/privacy?from=gsc",
     ],
+    [
+      "https://clipforai.app/privacy.HTML",
+      "https://clipforai.app/privacy",
+    ],
   ];
 
   for (const [input, expected] of cases) {
@@ -250,6 +254,27 @@ test("worker permanently redirects www, .html suffixes, /index.html, and trailin
     assert.equal(res.status, 200, `expected 200 for ${cleanUrl}`);
   }
   assert.equal(passedThrough, 4);
+});
+
+test("core export landing pages include visible FAQ, FAQPage schema, and target SEO semantics", () => {
+  const site = path.join(ROOT, "site");
+  const checks = [
+    ["export-chatgpt-chat.html", /chatgpt extractor/i, /pdf/i, /markdown/i, /bulk/i],
+    ["export-gemini-chat.html", /gemini to pdf/i, /pdf/i, /markdown/i, /bulk/i],
+    ["export-claude-chat.html", /export.*claude chat.*markdown/i, /pdf/i, /markdown/i, /bulk/i],
+  ];
+  for (const [file, ...patterns] of checks) {
+    const html = fs.readFileSync(path.join(site, file), "utf8");
+    assert.match(html, /"@type":\s*"FAQPage"/, `${file} FAQPage schema`);
+    assert.match(html, /<section id="faq"/, `${file} visible FAQ section`);
+    for (const re of patterns) {
+      assert.match(html, re, `${file} should match ${re}`);
+    }
+  }
+  const homepage = fs.readFileSync(path.join(site, "index.html"), "utf8");
+  assert.match(homepage, /href="\/export-chatgpt-chat"[^>]*>Export ChatGPT Chats to PDF &amp; Markdown/i);
+  assert.match(homepage, /href="\/export-gemini-chat"[^>]*>Gemini Exporter: Save Gemini Chats to PDF &amp; Markdown/i);
+  assert.match(homepage, /href="\/export-claude-chat"[^>]*>Export Claude Chats as Clean Markdown &amp; PDF/i);
 });
 
 test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {
