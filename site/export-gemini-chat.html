@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemini Exporter: Save Gemini Chat to PDF &amp; Markdown (.md) | ClipForAI</title>
-  <meta name="description" content="Simple Gemini to PDF saver &amp; Markdown Chrome extension. Export full Google Gemini chats to PDF, Obsidian .md, or bulk JSON backup locally—no share link or tracking." />
-  <meta property="og:title" content="Gemini Exporter: Save Gemini Chat to PDF &amp; Markdown (.md) | ClipForAI" />
-  <meta property="og:description" content="Simple Gemini to PDF &amp; Markdown Chrome extension. Export full Google Gemini chats locally with no public share link, no Google Docs detour, and zero tracking." />
+  <title>Gemini Exporter: Gemini to PDF &amp; Markdown — 26 KB activeTab-Only</title>
+  <meta name="description" content="26 KB activeTab-only Gemini exporter &amp; PDF saver extension. Export Google Gemini chats to PDF, Markdown (.md), or bulk JSON backup—no all-sites permission." />
+  <meta property="og:title" content="Gemini Exporter: Save Gemini Chat to PDF &amp; Markdown — 26 KB activeTab-Only | ClipForAI" />
+  <meta property="og:description" content="26 KB activeTab-only Gemini to PDF saver &amp; Markdown Chrome extension. Export full Google Gemini chats locally—no share links, no Google Docs detour, and no all-websites permission." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://clipforai.app/export-gemini-chat" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -18,12 +18,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClipForAI — Gemini to PDF & Markdown Exporter",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Arc, Brave, Edge",
+    "softwareVersion": "0.1.2",
+    "fileSize": "26 KB",
+    "url": "https://clipforai.app/export-gemini-chat",
+    "downloadUrl": "https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei",
+    "codeRepository": "https://github.com/windwhyhere/clipforai",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A ~26 KB, MIT open-source, activeTab-only Chrome extension that exports full Google Gemini chats to clean PDF, Obsidian/Notion Markdown (.md), or bulk JSON backups 100% locally without <all_urls> permissions or public share links."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to Export a Google Gemini Chat to PDF or Markdown Locally",
     "step": [
-      { "@type": "HowToStep", "name": "Open your conversation on gemini.google.com", "text": "Navigate to any Free or Paid Google Gemini chat thread you want to save—no need to generate a public share link." },
-      { "@type": "HowToStep", "name": "Click PDF or MD in the ClipForAI dock", "text": "Extract every visible user prompt and Gemini response directly inside Chrome with zero cloud upload, skipping Google Docs and broken Ctrl+P sidebars." },
-      { "@type": "HowToStep", "name": "Save to PDF, Obsidian, Notion, or bulk JSON backup", "text": "Print to a clean multi-page PDF, download Markdown (.md) for Obsidian, Notion, or Word, or click Save to organize chats in local folders and export a full JSON workspace backup anytime." }
+      { "@type": "HowToStep", "name": "Open your conversation on gemini.google.com", "text": "Open any Free or Paid Google Gemini chat thread you want to save—no need to generate a public Gemini share link." },
+      { "@type": "HowToStep", "name": "Click PDF or MD in the ClipForAI dock", "text": "Extract every visible prompt and Gemini response locally inside your active Chrome tab using activeTab-only permissions, preserving headings, tables, and fenced code blocks without Google Docs or broken Ctrl+P sidebars." },
+      { "@type": "HowToStep", "name": "Save to PDF, Markdown (.md), or bulk JSON backup", "text": "Print to a clean multi-page PDF, download Markdown (.md) for Obsidian, Notion, Google Docs, or Word, or click Save to organize Gemini chat history in local folders and bulk-export your workspace as JSON." }
     ]
   }
   </script>
@@ -53,15 +74,23 @@
         "name": "How can I bulk export or back up my Gemini chat history?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For clean per-thread archives, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (.md) in one click, lets you bookmark and organize threads into folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity."
+          "text": "For clean per-thread archives, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (.md) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity."
         }
       },
       {
         "@type": "Question",
-        "name": "Does ClipForAI work with Free Gemini accounts and respect browser privacy?",
+        "name": "Why do most Gemini exporter Chrome extensions ask for 'Read and change all your data on all websites'—and how is ClipForAI different?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. ClipForAI works on both Free and Paid Google Gemini plans with no API key or account sign-up. It is MIT open-source (~26 KB) and requests only minimal Manifest V3 permissions (activeTab, scripting, and storage)—never browsing history, <all_urls>, or background tracking."
+          "text": "Many Chrome exporters request broad <all_urls> host permissions, tabs, or browsing history so they can inject scripts globally or run analytics. ClipForAI is MIT open-source (~26 KB, zero dependencies) and declares only activeTab, scripting, and storage in Manifest V3—plus content scripts strictly scoped to Gemini, NotebookLM, Claude, and ChatGPT. It never requests <all_urls>, never reads unrelated tabs, and sends zero data to external servers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ClipForAI work with Free Gemini accounts without an API key or sign-up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ClipForAI works out of the box on both Free and Paid Google Gemini plans with no API key, no account sign-up, and no subscription paywall. Everything runs locally inside Chrome, Arc, Brave, or Edge."
         }
       }
     ]
@@ -88,18 +117,31 @@
 
   <main class="section">
     <article class="wrap faq-wrap">
-      <p class="eyebrow">Gemini Exporter Chrome Extension · PDF &amp; Markdown · 2026</p>
-      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Gemini to PDF &amp; Markdown Exporter: Save Full Google Gemini Chats Locally</h1>
-      <p class="lead" style="max-width:100%;">
-        Google Gemini's native export sends only <strong>one response at a time to Google Docs</strong>, while online "Gemini share link to PDF" converters force you to publish private chats to a public URL. <strong>ClipForAI</strong> is a simple, 100% local <strong>Gemini to PDF saver &amp; Markdown Chrome extension</strong> that exports full multi-turn conversations in one click—ready for clean printing, Obsidian, Notion, Google Docs, Word, or bulk JSON backups, with zero tracking.
+      <p class="eyebrow">Gemini Exporter Chrome Extension · ~26 KB · activeTab-Only · Zero All-Sites Access</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Gemini Exporter: Save Gemini Chats to PDF &amp; Markdown — Without All-Sites Permissions</h1>
+      <p class="lead" style="max-width:100%;margin-bottom:20px;">
+        Native Gemini exports only <strong>one reply at a time to Google Docs</strong>, online "Gemini share link to PDF" converters force you to publish a <strong>public URL</strong>, and bloated exporters demand <code>&lt;all_urls&gt;</code> access to every website you visit. <strong>ClipForAI</strong> is a <strong>~26 KB, MIT open-source, <code>activeTab</code>-only Gemini to PDF saver &amp; Markdown Chrome extension</strong> that exports full Google Gemini chats to clean <strong>PDF</strong>, <strong>Obsidian/Notion/Word Markdown (<code>.md</code>)</strong>, or <strong>bulk JSON backups</strong> 100% locally.
       </p>
 
-      <div class="table-wrap" style="margin-bottom:24px;">
+      <div class="hero-cta" style="margin-bottom:18px;">
+        <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Add Gemini Exporter to Chrome — Free ↗</a>
+        <a href="#permissions" class="btn btn-outline">Inspect Manifest Permissions ↓</a>
+        <a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Audit MIT Source ↗</a>
+      </div>
+
+      <ul class="trust-strip" style="margin-bottom:30px;">
+        <li><strong>~26 KB</strong> zero-dependency MV3 extension</li>
+        <li><strong>activeTab-only</strong> no <code>&lt;all_urls&gt;</code> or history</li>
+        <li><strong>0</strong> public Gemini share links needed</li>
+        <li><strong>1-click</strong> PDF, <code>.md</code> &amp; bulk JSON backup</li>
+      </ul>
+
+      <div id="comparison" class="table-wrap" style="margin-bottom:24px;">
         <table class="audit-table">
           <thead>
             <tr>
               <th>Workflow</th>
-              <th>Native Gemini / Online Link Converters</th>
+              <th>Native Gemini / Other Exporters</th>
               <th class="col-qc">ClipForAI Gemini Exporter</th>
             </tr>
           </thead>
@@ -112,25 +154,34 @@
             <tr>
               <td><strong>Export full multi-turn chat to Markdown</strong></td>
               <td><span class="tag muted">One reply at a time to Google Docs</span></td>
-              <td class="col-qc"><span class="tag ok">Full thread → <code>.md</code> for Obsidian, Notion &amp; Word</span></td>
+              <td class="col-qc"><span class="tag ok">Full thread → <code>.md</code> for Obsidian, Notion, Docs &amp; Word</span></td>
             </tr>
             <tr>
-              <td><strong>Chat history backup &amp; bulk export</strong></td>
+              <td><strong>Bulk export &amp; Gemini chat history backup</strong></td>
               <td><span class="tag muted">Flat pinned list or raw Google Takeout dump</span></td>
-              <td class="col-qc"><span class="tag ok">Local folders + 1-click JSON bulk workspace backup</span></td>
+              <td class="col-qc"><span class="tag ok">Local folders + 1-click bulk JSON workspace backup</span></td>
+            </tr>
+            <tr>
+              <td><strong>Extension size &amp; Chrome permissions</strong></td>
+              <td><span class="tag warn">1–5 MB+ bundles asking for <code>&lt;all_urls&gt;</code> or login</span></td>
+              <td class="col-qc"><span class="tag ok">~26 KB MIT open-source · <code>activeTab</code> + <code>scripting</code> + <code>storage</code></span></td>
             </tr>
             <tr>
               <td><strong>Clip webpage into Gemini</strong></td>
               <td><span class="tag muted">Manual copy-paste or noisy raw HTML</span></td>
               <td class="col-qc"><span class="tag ok">1-click clean Markdown + LLM token count</span></td>
             </tr>
-            <tr>
-              <td><strong>Plan &amp; privacy permissions</strong></td>
-              <td><span class="tag muted">Many exporters request <code>&lt;all_urls&gt;</code> or login</span></td>
-              <td class="col-qc"><span class="tag ok">Free &amp; Paid Gemini · only <code>activeTab</code> + <code>storage</code></span></td>
-            </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>How to Export a Google Gemini Chat to PDF or Markdown in 3 Steps</h3>
+        <ol class="steps-list" style="margin-top:12px;">
+          <li><strong>Open your conversation on <code>gemini.google.com</code></strong> — Works on any Free or Paid Google Gemini thread without generating a public share link.</li>
+          <li><strong>Click <code>PDF</code> or <code>MD</code> in the bottom-right ClipForAI dock</strong> — Extracts every visible prompt and Gemini response locally inside your active Chrome tab, keeping headings, tables, and fenced code blocks intact.</li>
+          <li><strong>Save to PDF, Markdown (<code>.md</code>), or bulk JSON backup</strong> — Print a sidebar-free multi-page PDF, download <code>.md</code> for Obsidian, Notion, Google Docs, or Word, or click <code>Save</code> to organize Gemini chat history in local folders and bulk-export JSON anytime.</li>
+        </ol>
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
@@ -141,23 +192,43 @@
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Export Gemini Chat History, Organize Folders &amp; Bulk Back Up Locally</h3>
+        <h3>Bulk Export Gemini Chat History &amp; Organize Local Folders</h3>
         <p>
-          Need a lightweight way to archive and bulk-manage your Gemini research without wrestling with raw Google Takeout folders? Click <strong>MD</strong> to download clean Markdown (<code>.md</code>) for Obsidian, Notion, Google Docs, or Word, or click <strong>Save</strong> to organize threads into custom local folders alongside Claude, ChatGPT, and NotebookLM. Whenever you want a bulk backup, export your entire saved workspace as a single portable JSON file in one click.
+          Need a simple exporter for Gemini that helps you archive and bulk-manage research without wrestling with raw Google Takeout folders? Click <strong>MD</strong> to download clean Markdown (<code>.md</code>) for Obsidian, Notion, Google Docs, or Word, or click <strong>Save</strong> to organize threads into custom local folders alongside Claude, ChatGPT, and NotebookLM. Whenever you want a bulk export of your Gemini chat history, export your entire saved workspace as a single portable JSON file in one click.
         </p>
       </div>
 
-      <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Feed Cleaner Context into Gemini's Long Context Window</h3>
-        <p>
-          Pasting raw webpages into Gemini brings along navigation menus, footer links, and cookie banners that waste tokens and distract synthesis. ClipForAI's on-click clipper strips page noise locally inside your active tab, preserves tables and code blocks, optionally wraps the clip with your custom research prompt, and hands it straight into <code>gemini.google.com/app</code>.
+      <section id="permissions" class="feature-card" style="margin-bottom:20px;">
+        <h3>Why ~26 KB &amp; <code>activeTab</code>-Only Matters (No "All Websites" Permission)</h3>
+        <p style="margin-bottom:16px;">
+          When you install a typical Gemini exporter Chrome extension, Chrome often warns that it can <em>"Read and change all your data on all websites."</em> ClipForAI removes that attack surface completely: the entire MIT open-source package is <strong>~26 KB</strong> with zero third-party SDKs, zero analytics, and zero broad host permissions.
         </p>
-      </div>
+        <div class="manifest-card" aria-label="ClipForAI Manifest V3 minimal permissions">
+          <div class="manifest-head">
+            <span class="mono-pill">extension/manifest.json</span>
+            <span class="verified-tag">MV3 Minimal · ~26 KB</span>
+          </div>
+          <pre class="manifest-code"><code>{
+  "manifest_version": 3,
+  "permissions": [
+    <span class="hl-ok">"activeTab"</span>,   <span class="cmt">// clips ONLY the tab you click</span>
+    <span class="hl-ok">"scripting"</span>,   <span class="cmt">// runs local Markdown/PDF extractor on demand</span>
+    <span class="hl-ok">"storage"</span>      <span class="cmt">// 100% local folders &amp; bulk JSON workspace</span>
+  ]
+  <span class="cmt">// ✕ No "&lt;all_urls&gt;" or host_permissions</span>
+  <span class="cmt">// ✕ No "history", "tabs", "cookies", or remote backend</span>
+}</code></pre>
+          <div class="manifest-foot">
+            <span>Scoped strictly to Gemini, NotebookLM, Claude &amp; ChatGPT</span>
+            <span class="mono-stat">MIT Open Source</span>
+          </div>
+        </div>
+      </section>
 
       <div class="feature-card" style="margin-bottom:24px;">
-        <h3>One 26 KB Local Extension Across Gemini, NotebookLM, Claude &amp; ChatGPT</h3>
+        <h3>Feed Cleaner Context into Gemini — Plus NotebookLM, Claude &amp; ChatGPT</h3>
         <p>
-          Instead of installing four separate single-purpose exporters with overlapping permissions, ClipForAI is MIT open-source and covers <code>gemini.google.com</code>, <code>notebook.google.com</code> (<code>notebooklm.google.com</code>), <code>claude.ai</code>, and <code>chatgpt.com</code> in one local-first extension—working on both Free and Paid plans with zero external servers.
+          Pasting raw webpages into Gemini brings along navigation menus, footer links, and cookie banners that waste tokens and distract synthesis. ClipForAI's on-click clipper strips page noise locally inside your active tab, preserves tables and code blocks, optionally wraps the clip with your custom research prompt, and hands it straight into <code>gemini.google.com/app</code>. Instead of installing four overlapping exporters, one ~26 KB local extension covers <code>gemini.google.com</code>, <code>notebook.google.com</code> (<code>notebooklm.google.com</code>), <code>claude.ai</code>, and <code>chatgpt.com</code>.
         </p>
       </div>
 
@@ -173,11 +244,15 @@
         </details>
         <details>
           <summary>How can I bulk export or back up my Gemini chat history?</summary>
-          <p>For clean per-thread archives, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (<code>.md</code>) in one click, lets you bookmark and organize threads into folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity.</p>
+          <p>For clean per-thread archives, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (<code>.md</code>) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity.</p>
         </details>
         <details>
-          <summary>Does ClipForAI work with Free Gemini accounts and respect browser privacy?</summary>
-          <p>Yes. ClipForAI works on both Free and Paid Google Gemini plans with no API key or account sign-up. It is MIT open-source (~26 KB) and requests only minimal Manifest V3 permissions (<code>activeTab</code>, <code>scripting</code>, and <code>storage</code>)—never browsing history, <code>&lt;all_urls&gt;</code>, or background tracking.</p>
+          <summary>Why do most Gemini exporter Chrome extensions ask for "Read and change all your data on all websites"—and how is ClipForAI different?</summary>
+          <p>Many Chrome exporters request broad <code>&lt;all_urls&gt;</code> host permissions, <code>tabs</code>, or browsing history so they can inject scripts globally or run analytics. ClipForAI is MIT open-source (~26 KB, zero dependencies) and declares only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> in Manifest V3—plus content scripts strictly scoped to Gemini, NotebookLM, Claude, and ChatGPT. It never requests <code>&lt;all_urls&gt;</code>, never reads unrelated tabs, and sends zero data to external servers.</p>
+        </details>
+        <details>
+          <summary>Does ClipForAI work with Free Gemini accounts without an API key or sign-up?</summary>
+          <p>Yes. ClipForAI works out of the box on both Free and Paid Google Gemini plans with no API key, no account sign-up, and no subscription paywall. Everything runs locally inside Chrome, Arc, Brave, or Edge.</p>
         </details>
       </section>
 
@@ -187,14 +262,15 @@
           <a href="/export-notebooklm-to-pdf" style="color:var(--accent);font-weight:600;">Export NotebookLM to PDF &amp; Markdown</a> ·
           <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Export Claude Chats to Markdown &amp; PDF</a> ·
           <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">Export ChatGPT Chats Without Public Share Links</a> ·
+          <a href="/claude-chrome-extension-privacy" style="color:var(--accent);font-weight:600;">AI Extension Permission Audit</a> ·
           <a href="/html-to-markdown" style="color:var(--accent);font-weight:600;">Online HTML → Markdown Converter</a>.
         </p>
       </div>
 
       <div class="price-card featured" style="max-width:100%;">
-        <div class="tier">Free · Open-Source (MIT) · Works on Chrome, Arc, Brave &amp; Edge</div>
+        <div class="tier">Free · ~26 KB · MIT Open-Source · Chrome, Arc, Brave &amp; Edge</div>
         <h3 style="margin:6px 0 8px;">Export your Google Gemini chats to PDF &amp; Markdown locally</h3>
-        <p class="price-desc">Works on Free &amp; Paid Gemini · Zero share links, zero history permission, zero external servers.</p>
+        <p class="price-desc">Works on Free &amp; Paid Gemini · activeTab-only permissions, zero share links, zero external servers.</p>
         <div class="hero-cta" style="margin-bottom:0;">
           <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Add ClipForAI to Chrome — Free ↗</a>
           <a href="/html-to-markdown" class="btn btn-outline">Try Online HTML → MD Tool</a>

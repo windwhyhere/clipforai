@@ -275,6 +275,17 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.match(homepage, /href="\/export-chatgpt-chat"[^>]*>Export ChatGPT Chats to PDF &amp; Markdown/i);
   assert.match(homepage, /href="\/export-gemini-chat"[^>]*>Gemini Exporter: Save Gemini Chats to PDF &amp; Markdown/i);
   assert.match(homepage, /href="\/export-claude-chat"[^>]*>Export Claude Chats as Clean Markdown &amp; PDF/i);
+
+  const geminiHtml = fs.readFileSync(path.join(site, "export-gemini-chat.html"), "utf8");
+  const jsonLdBlocks = [...geminiHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(jsonLdBlocks.length, 3, "export-gemini-chat should have SoftwareApplication, HowTo, and FAQPage schemas");
+  const schemaTypes = jsonLdBlocks.map((m) => JSON.parse(m[1])["@type"]);
+  assert.deepEqual(schemaTypes, ["SoftwareApplication", "HowTo", "FAQPage"]);
+  assert.match(geminiHtml, /<title>[^<]*Gemini Exporter[^<]*activeTab-Only<\/title>/i);
+  assert.match(geminiHtml, /class="hero-cta"[\s\S]*?Add Gemini Exporter to Chrome/i);
+  assert.match(geminiHtml, /class="trust-strip"/);
+  assert.match(geminiHtml, /26 KB/i);
+  assert.match(geminiHtml, /bulk export/i);
 });
 
 test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {
