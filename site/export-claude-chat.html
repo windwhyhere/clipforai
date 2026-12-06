@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Export Claude Chat as Markdown (.md) &amp; PDF Locally (2026) | ClipForAI</title>
-  <meta name="description" content="Export any Claude chat as clean Obsidian-ready Markdown (.md) or print-ready PDF directly in Chrome—preserving code blocks, tables, and local folder backups with zero tracking." />
-  <meta property="og:title" content="Export Claude Chat as Markdown (.md) &amp; PDF Locally | ClipForAI" />
-  <meta property="og:description" content="One-click local Claude chat exporter for Markdown (.md) and clean PDF—works on Free &amp; Paid Claude accounts with zero third-party servers." />
+  <title>Export Claude Chat as Markdown (.md) &amp; PDF — 26 KB activeTab-Only</title>
+  <meta name="description" content="26 KB activeTab-only Claude chat exporter &amp; backup Chrome extension. Export any Claude chat as Obsidian Markdown (.md), clean PDF, or bulk JSON—no all-sites permission." />
+  <meta property="og:title" content="Export Claude Chat as Markdown (.md) &amp; PDF — 26 KB activeTab-Only | ClipForAI" />
+  <meta property="og:description" content="One-click local Claude chat exporter &amp; backup Chrome extension for Obsidian Markdown (.md) and clean PDF—works on Free &amp; Paid claude.ai with zero tracking." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://clipforai.app/export-claude-chat" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -18,12 +18,33 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClipForAI — Claude Chat to Markdown & PDF Exporter",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Arc, Brave, Edge",
+    "softwareVersion": "0.1.2",
+    "fileSize": "26 KB",
+    "url": "https://clipforai.app/export-claude-chat",
+    "downloadUrl": "https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei",
+    "codeRepository": "https://github.com/windwhyhere/clipforai",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A ~26 KB, MIT open-source, activeTab-only Chrome extension that exports full claude.ai conversations to Obsidian/Notion Markdown (.md), clean print-ready PDF, or bulk local JSON backups without <all_urls> permissions or remote servers."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Export a Claude Chat as Markdown or PDF Locally",
+    "name": "How to Export a Claude Chat as Markdown (.md) or PDF Locally",
     "step": [
-      { "@type": "HowToStep", "name": "Open your Claude conversation", "text": "Navigate to any active thread on claude.ai (works on Free and Paid Claude plans)." },
-      { "@type": "HowToStep", "name": "Click MD or PDF in the ClipForAI dock", "text": "Use the unobtrusive bottom-right ClipForAI dock or toolbar popup to extract every visible user and assistant turn locally." },
-      { "@type": "HowToStep", "name": "Save directly to Obsidian, Notion, PDF, or bulk JSON backup", "text": "Your browser downloads a clean .md file with preserved headings, tables, and code blocks, opens a print-ready PDF view, or saves the thread to local folders." }
+      { "@type": "HowToStep", "name": "Open your conversation on claude.ai", "text": "Open any Free or Paid Claude chat thread you want to archive—no waiting for an emailed account ZIP and no public share links." },
+      { "@type": "HowToStep", "name": "Click MD or PDF in the ClipForAI dock", "text": "Extract every visible user prompt and Claude response locally inside your active Chrome tab using activeTab-only permissions, preserving Markdown tables, headings, and fenced code blocks without UI chrome." },
+      { "@type": "HowToStep", "name": "Save to Obsidian Markdown, print-ready PDF, or bulk JSON backup", "text": "Download an Obsidian/Notion-ready .md file, print a sidebar-free multi-page PDF, or click Save to organize your Claude chat history in local folders and bulk-export JSON anytime." }
     ]
   }
   </script>
@@ -34,10 +55,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How do I export a Claude chat as Markdown (.md) or PDF?",
+        "name": "How do I export a Claude chat as Markdown (.md) or PDF without waiting for the official JSON email?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Install ClipForAI in Chrome, open any conversation on claude.ai, and click MD or PDF in the bottom-right dock. ClipForAI extracts every visible user prompt and Claude reply locally in your browser into an Obsidian-ready Markdown (.md) file or a clean print-to-PDF layout."
+          "text": "Claude's official Settings export sends a raw full-account JSON zip by email later, which requires parsing scripts for a single thread. With the ClipForAI Claude chat exporter Chrome extension installed, open any conversation on claude.ai and click MD or PDF in the bottom-right dock to save the entire multi-turn thread immediately as Obsidian-ready Markdown (.md) or a clean print-to-PDF document."
         }
       },
       {
@@ -45,15 +66,31 @@
         "name": "Does ClipForAI preserve Markdown tables, headings, and fenced code blocks from Claude?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. ClipForAI converts Claude conversation turns locally inside Chrome while keeping Markdown tables, headings, lists, and fenced code blocks intact—and strips UI chrome and copy buttons automatically."
+          "text": "Yes. ClipForAI converts Claude conversation turns locally inside Chrome while preserving headings, lists, Markdown tables, and fenced code blocks—and automatically strips UI buttons, copy controls, and sidebars."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I bulk back up saved Claude chats alongside ChatGPT and Gemini?",
+        "name": "Do I need a public Claude share link or third-party server to convert a Claude chat to PDF or Markdown?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Click Save on any thread across claude.ai, chatgpt.com, gemini.google.com, or NotebookLM to file it into unified local folders and export your entire saved workspace in bulk as one portable JSON backup anytime."
+          "text": "No. ClipForAI runs 100% locally inside your active Chrome tab on claude.ai. You never need to generate a public share link, log into a third-party SaaS account, or upload private conversations to an external server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I back up or bulk export my Claude chat history into local folders or JSON?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click Save on any conversation across claude.ai, chatgpt.com, gemini.google.com, or NotebookLM to organize threads into unified local folders with full-text search, and export your entire saved workspace in bulk as a single portable JSON backup stored in chrome.storage.local."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do most Claude Chrome extensions ask for broad permissions—and how is ClipForAI different?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many Claude extensions request <all_urls>, browsing history, tabs, or keystroke/mouse access. ClipForAI is MIT open-source (~26 KB, zero dependencies) and declares only activeTab, scripting, and storage in Manifest V3—with content scripts strictly scoped to Claude, ChatGPT, Gemini, and NotebookLM and zero telemetry."
         }
       }
     ]
@@ -70,8 +107,8 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/html-to-markdown">HTML→MD Tool</a>
-        <a href="/export-chatgpt-chat">ChatGPT Export</a>
         <a href="/export-gemini-chat">Gemini Export</a>
+        <a href="/export-chatgpt-chat">ChatGPT Export</a>
         <a href="/claude-chrome-extension-privacy">Privacy Audit</a>
       </nav>
       <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Add to Chrome ↗</a>
@@ -80,11 +117,24 @@
 
   <main class="section">
     <article class="wrap faq-wrap">
-      <p class="eyebrow">Claude Markdown &amp; PDF Exporter · 2026 Guide</p>
-      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">How to Export a Claude Chat as Clean Markdown (.md) &amp; PDF (100% Local)</h1>
-      <p class="lead" style="max-width:100%;">
-        Claude's native account export emails you a raw JSON archive of every conversation you've ever had—great for compliance backups, terrible when you just want to <strong>export one Claude chat as Markdown</strong> for Obsidian, GitHub, or a client PDF. Here are the 3 fastest ways to export a single Claude thread locally.
+      <p class="eyebrow">Claude Chat Exporter &amp; Backup Chrome Extension · ~26 KB · activeTab-Only</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Export Claude Chat as Markdown (.md) &amp; PDF — Without Broad Permissions</h1>
+      <p class="lead" style="max-width:100%;margin-bottom:20px;">
+        Claude's native account export emails a <strong>raw full-account JSON ZIP</strong>, manual copy-paste breaks tables and multi-turn structure, and many Claude Chrome extensions demand <code>&lt;all_urls&gt;</code> or browsing history. <strong>ClipForAI</strong> is a <strong>~26 KB, MIT open-source, <code>activeTab</code>-only Claude chat exporter &amp; backup Chrome extension</strong> that saves any <code>claude.ai</code> thread to clean <strong>Obsidian/Notion Markdown (<code>.md</code>)</strong>, <strong>print-ready PDF</strong>, or <strong>bulk local JSON backups</strong> 100% in-browser.
       </p>
+
+      <div class="hero-cta" style="margin-bottom:18px;">
+        <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Add Claude Exporter to Chrome — Free ↗</a>
+        <a href="#permissions" class="btn btn-outline">Inspect Manifest Permissions ↓</a>
+        <a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Audit MIT Source ↗</a>
+      </div>
+
+      <ul class="trust-strip" style="margin-bottom:30px;">
+        <li><strong>~26 KB</strong> zero-dependency MV3 extension</li>
+        <li><strong>activeTab-only</strong> no <code>&lt;all_urls&gt;</code> or history</li>
+        <li><strong>0</strong> public share links or remote servers</li>
+        <li><strong>1-click</strong> <code>.md</code>, PDF &amp; bulk JSON backup</li>
+      </ul>
 
       <div class="table-wrap" style="margin-bottom:24px;">
         <table class="audit-table">
@@ -93,39 +143,54 @@
               <th>Method</th>
               <th>Output Format</th>
               <th>Preserves Code &amp; Tables</th>
-              <th>Privacy</th>
+              <th>Privacy / Permissions</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Official Claude Data Export</strong></td>
-              <td>Full-account raw JSON zip (emailed later)</td>
+              <td>Full-account raw JSON ZIP (emailed later)</td>
               <td><span class="tag muted">Needs custom script</span></td>
               <td><span class="tag ok">Official</span></td>
             </tr>
             <tr>
-              <td><strong>Manual copy-paste</strong></td>
-              <td>Plain text / broken formatting</td>
-              <td><span class="tag warn">Loses multi-turn structure</span></td>
+              <td><strong>Manual copy-paste / Ctrl+P</strong></td>
+              <td>Plain text or clipped sidebar PDF</td>
+              <td><span class="tag warn">Breaks tables &amp; multi-turn structure</span></td>
               <td><span class="tag ok">Local</span></td>
             </tr>
             <tr>
-              <td class="col-qc"><strong>ClipForAI Chrome Extension</strong></td>
-              <td class="col-qc">Clean <code>.md</code> + Print-ready PDF</td>
+              <td><strong>Typical Claude Exporter Extensions</strong></td>
+              <td><code>.md</code> / PDF / cloud sync</td>
+              <td><span class="tag muted">Varies; often breaks on UI updates</span></td>
+              <td><span class="tag warn">Often requests <code>&lt;all_urls&gt;</code> or account</span></td>
+            </tr>
+            <tr>
+              <td class="col-qc"><strong>ClipForAI Claude Exporter</strong></td>
+              <td class="col-qc">Clean <code>.md</code> + Print-ready PDF + JSON</td>
               <td class="col-qc"><span class="tag ok">1-click headings, tables &amp; code</span></td>
-              <td class="col-qc"><span class="tag ok">100% in-browser</span></td>
+              <td class="col-qc"><span class="tag ok">~26 KB · <code>activeTab</code>-only · 100% local</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>What a ClipForAI Exported Markdown File Looks Like</h3>
+        <h3>How to Export a Claude Chat as Markdown or PDF in 3 Steps</h3>
+        <ol class="steps-list" style="margin-top:12px;">
+          <li><strong>Open your conversation on <code>claude.ai</code></strong> — Works on Free, Pro, and Team Claude threads without creating a public share link or waiting for an emailed JSON dump.</li>
+          <li><strong>Click <code>MD</code> or <code>PDF</code> in the bottom-right ClipForAI dock</strong> — Runs locally inside your active Chrome tab, keeping headings, Markdown tables, and fenced code blocks while stripping sidebars and copy buttons.</li>
+          <li><strong>Save to Obsidian, Notion, PDF, or bulk JSON backup</strong> — Drop the <code>.md</code> file straight into Obsidian or GitHub, print a clean multi-page PDF, or click <code>Save</code> to organize Claude chat history in local folders and export your workspace in bulk as JSON.</li>
+        </ol>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>What a ClipForAI Exported Claude Markdown File Looks Like</h3>
         <pre class="manifest-code" style="background:#181715;color:#f4efe6;border-radius:10px;margin-top:12px;"><code># Product Positioning &amp; SEO Plan
 
 - **Platform**: Claude
 - **URL**: https://claude.ai/chat/example
-- **Exported**: 2026-11-28 22:00
+- **Exported**: 2026-12-06 21:00
 - **Messages**: 8
 
 ---
@@ -142,34 +207,78 @@ Compare minimal-permission MV3 extensions vs autonomous browser agents.
 | Browser Agent | Broad | Automated clicking &amp; form filling |</code></pre>
       </div>
 
-      <div class="feature-card" style="margin-bottom:24px;">
-        <h3>Bonus: Organize &amp; Bulk Back Up Across Claude, ChatGPT, Gemini &amp; NotebookLM</h3>
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Claude Chat History Backup &amp; Unified Local Folders (Claude + Gemini + ChatGPT)</h3>
         <p>
-          In addition to exporting individual chats to Markdown or PDF, ClipForAI lets you click <strong>Save</strong> on any conversation across <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, and NotebookLM to file it into local folders—with instant cross-platform full-text search and 1-click bulk JSON workspace backup. Also see our dedicated guides for
-          <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">exporting ChatGPT chats to PDF &amp; Markdown</a>,
-          <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">saving Google Gemini chats to PDF &amp; Markdown</a>, and
-          <a href="/export-notebooklm-to-pdf" style="color:var(--accent);font-weight:600;">exporting NotebookLM to PDF</a>.
+          Need a reliable <strong>Claude backup extension</strong> instead of letting key research disappear in a long sidebar? Click <strong>Save</strong> on any conversation across <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, and NotebookLM to file it into custom local folders—with instant cross-platform search and 1-click bulk JSON workspace backup stored strictly in <code>chrome.storage.local</code>.
         </p>
       </div>
+
+      <section id="permissions" class="feature-card" style="margin-bottom:24px;">
+        <h3>Why ~26 KB &amp; <code>activeTab</code>-Only Matters for Claude Users</h3>
+        <p style="margin-bottom:16px;">
+          Autonomous browser extensions and many AI exporters request <code>&lt;all_urls&gt;</code>, browsing history, or keystroke access. ClipForAI removes that surface area: the entire MIT open-source package is <strong>~26 KB</strong> with zero third-party SDKs, zero analytics, and zero broad host permissions.
+        </p>
+        <div class="manifest-card" aria-label="ClipForAI Manifest V3 minimal permissions">
+          <div class="manifest-head">
+            <span class="mono-pill">extension/manifest.json</span>
+            <span class="verified-tag">MV3 Minimal · ~26 KB</span>
+          </div>
+          <pre class="manifest-code"><code>{
+  "manifest_version": 3,
+  "permissions": [
+    <span class="hl-ok">"activeTab"</span>,   <span class="cmt">// clips ONLY the tab you click</span>
+    <span class="hl-ok">"scripting"</span>,   <span class="cmt">// runs local Markdown/PDF extractor on demand</span>
+    <span class="hl-ok">"storage"</span>      <span class="cmt">// 100% local folders &amp; bulk JSON workspace</span>
+  ]
+  <span class="cmt">// ✕ No "&lt;all_urls&gt;" or host_permissions</span>
+  <span class="cmt">// ✕ No "history", "tabs", "cookies", or remote backend</span>
+}</code></pre>
+          <div class="manifest-foot">
+            <span>Scoped strictly to Claude, ChatGPT, Gemini &amp; NotebookLM</span>
+            <span class="mono-stat">MIT Open Source</span>
+          </div>
+        </div>
+      </section>
 
       <section id="faq" style="margin-bottom:26px;">
         <h2 style="font-size:clamp(22px,2.8vw,28px);margin-bottom:14px;">Claude Export FAQ</h2>
         <details open>
-          <summary>How do I export a Claude chat as Markdown (.md) or PDF?</summary>
-          <p>Install ClipForAI in Chrome, open any conversation on <code>claude.ai</code>, and click <strong>MD</strong> or <strong>PDF</strong> in the bottom-right dock. ClipForAI extracts every visible user prompt and Claude reply locally in your browser into an Obsidian-ready Markdown (<code>.md</code>) file or a clean print-to-PDF layout.</p>
+          <summary>How do I export a Claude chat as Markdown (.md) or PDF without waiting for the official JSON email?</summary>
+          <p>Claude's official Settings export sends a raw full-account JSON zip by email later, which requires parsing scripts for a single thread. With the ClipForAI <strong>Claude chat exporter Chrome extension</strong> installed, open any conversation on <code>claude.ai</code> and click <strong>MD</strong> or <strong>PDF</strong> in the bottom-right dock to save the entire multi-turn thread immediately as Obsidian-ready Markdown (<code>.md</code>) or a clean print-to-PDF document.</p>
         </details>
         <details>
           <summary>Does ClipForAI preserve Markdown tables, headings, and fenced code blocks from Claude?</summary>
-          <p>Yes. ClipForAI converts Claude conversation turns locally inside Chrome while keeping Markdown tables, headings, lists, and fenced code blocks intact—and strips UI chrome and copy buttons automatically.</p>
+          <p>Yes. ClipForAI converts Claude conversation turns locally inside Chrome while preserving headings, lists, Markdown tables, and fenced code blocks—and automatically strips UI buttons, copy controls, and sidebars.</p>
         </details>
         <details>
-          <summary>Can I bulk back up saved Claude chats alongside ChatGPT and Gemini?</summary>
-          <p>Yes. Click <strong>Save</strong> on any thread across <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, or NotebookLM to file it into unified local folders and export your entire saved workspace in bulk as one portable JSON backup anytime.</p>
+          <summary>Do I need a public Claude share link or third-party server to convert a Claude chat to PDF or Markdown?</summary>
+          <p>No. ClipForAI runs 100% locally inside your active Chrome tab on <code>claude.ai</code>. You never need to generate a public share link, log into a third-party SaaS account, or upload private conversations to an external server.</p>
+        </details>
+        <details>
+          <summary>How can I back up or bulk export my Claude chat history into local folders or JSON?</summary>
+          <p>Click <strong>Save</strong> on any conversation across <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, or NotebookLM to organize threads into unified local folders with full-text search, and export your entire saved workspace in bulk as a single portable JSON backup stored in <code>chrome.storage.local</code>.</p>
+        </details>
+        <details>
+          <summary>Why do most Claude Chrome extensions ask for broad permissions—and how is ClipForAI different?</summary>
+          <p>Many Claude extensions request <code>&lt;all_urls&gt;</code>, browsing history, <code>tabs</code>, or keystroke/mouse access. ClipForAI is MIT open-source (~26 KB, zero dependencies) and declares only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> in Manifest V3—with content scripts strictly scoped to Claude, ChatGPT, Gemini, and NotebookLM and zero telemetry.</p>
         </details>
       </section>
 
+      <div class="feature-card" style="margin-bottom:26px;">
+        <h3>Related Guides</h3>
+        <p style="margin-bottom:0;">
+          <a href="/export-gemini-chat" style="color:var(--accent);font-weight:600;">Gemini Exporter: Save Gemini Chats to PDF &amp; Markdown</a> ·
+          <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">Export ChatGPT Chats to PDF &amp; Markdown</a> ·
+          <a href="/export-notebooklm-to-pdf" style="color:var(--accent);font-weight:600;">Export NotebookLM to PDF &amp; Markdown</a> ·
+          <a href="/claude-chrome-extension-privacy" style="color:var(--accent);font-weight:600;">Official Claude Chrome Extension Privacy Audit</a> ·
+          <a href="/claude-vs-chatgpt-chrome-extensions" style="color:var(--accent);font-weight:600;">Best Claude Chrome Extensions Compared</a> ·
+          <a href="/html-to-markdown" style="color:var(--accent);font-weight:600;">Online HTML → Markdown Converter</a>.
+        </p>
+      </div>
+
       <div class="price-card featured" style="max-width:100%;">
-        <div class="tier">Free · Open-Source (MIT) · Works on Free &amp; Paid Claude</div>
+        <div class="tier">Free · ~26 KB · MIT Open-Source · Works on Free &amp; Paid Claude</div>
         <h3 style="margin:6px 0 8px;">Export your next Claude chat as Markdown or PDF in one click</h3>
         <p class="price-desc">No login, no remote server, no browsing history permission. Works locally inside Chrome, Arc, Brave, and Edge.</p>
         <div class="hero-cta" style="margin-bottom:0;">

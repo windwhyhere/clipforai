@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -180,9 +181,11 @@ test("all sitemap pages use extensionless public URLs and matching canonical tag
     const url = `https://clipforai.app/${slug}`;
     const page = fs.readFileSync(path.join(site, `${slug}.html`), "utf8");
     assert.ok(page.includes(`rel="canonical" href="${url}"`), `${slug} canonical`);
+    assert.ok(page.includes(`property="og:url" content="${url}"`), `${slug} og:url`);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), `${slug} sitemap entry`);
     assert.ok(homepage.includes(`href="/${slug}"`), `${slug} homepage link`);
   }
+  assert.ok(homepage.includes(`property="og:url" content="https://clipforai.app/"`), "homepage og:url");
 
   for (const file of fs.readdirSync(site).filter((name) => /\.(html|js|xml)$/.test(name))) {
     const content = fs.readFileSync(path.join(site, file), "utf8");
@@ -201,7 +204,12 @@ test("worker permanently redirects www, .html suffixes, /index.html, and trailin
     ASSETS: {
       async fetch(req) {
         passedThrough += 1;
-        return new Response("ok:" + new URL(req.url).pathname, { status: 200 });
+        const pathname = new URL(req.url).pathname;
+        const isXml = pathname.endsWith(".xml");
+        return new Response("ok:" + pathname, {
+          status: 200,
+          headers: { "content-type": isXml ? "application/xml" : "text/html; charset=utf-8" },
+        });
       },
     },
   };
@@ -244,14 +252,15 @@ test("worker permanently redirects www, .html suffixes, /index.html, and trailin
   }
   assert.equal(passedThrough, 0);
 
-  for (const cleanUrl of [
-    "https://clipforai.app/",
-    "https://clipforai.app/html-to-markdown",
-    "https://clipforai.app/privacy",
-    "https://clipforai.app/sitemap.xml",
+  for (const [cleanUrl, expectedLink] of [
+    ["https://clipforai.app/", "<https://clipforai.app/>; rel=\"canonical\""],
+    ["https://clipforai.app/html-to-markdown?utm=1", "<https://clipforai.app/html-to-markdown>; rel=\"canonical\""],
+    ["https://clipforai.app/privacy", "<https://clipforai.app/privacy>; rel=\"canonical\""],
+    ["https://clipforai.app/sitemap.xml", null],
   ]) {
     const res = await worker.fetch(new Request(cleanUrl), fakeEnv);
     assert.equal(res.status, 200, `expected 200 for ${cleanUrl}`);
+    assert.equal(res.headers.get("link"), expectedLink, `canonical Link header for ${cleanUrl}`);
   }
   assert.equal(passedThrough, 4);
 });
@@ -286,6 +295,18 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.match(geminiHtml, /class="trust-strip"/);
   assert.match(geminiHtml, /26 KB/i);
   assert.match(geminiHtml, /bulk export/i);
+  assert.match(geminiHtml, /gemini backup extension/i);
+  assert.match(geminiHtml, /gemini chat exporter/i);
+
+  const claudeHtml = fs.readFileSync(path.join(site, "export-claude-chat.html"), "utf8");
+  const claudeJsonLd = [...claudeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(claudeJsonLd.length, 3, "export-claude-chat should have SoftwareApplication, HowTo, and FAQPage schemas");
+  assert.deepEqual(claudeJsonLd.map((m) => JSON.parse(m[1])["@type"]), ["SoftwareApplication", "HowTo", "FAQPage"]);
+  assert.match(claudeHtml, /<title>[^<]*Export Claude Chat as Markdown[^<]*activeTab-Only<\/title>/i);
+  assert.match(claudeHtml, /class="hero-cta"[\s\S]*?Add Claude Exporter to Chrome/i);
+  assert.match(claudeHtml, /class="trust-strip"/);
+  assert.match(claudeHtml, /id="permissions"/);
+  assert.match(claudeHtml, /claude backup extension/i);
 });
 
 test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {
@@ -295,4 +316,35 @@ test("llms.txt exists and documents canonical URLs, store link, and minimal perm
   assert.ok(llms.includes("https://github.com/windwhyhere/clipforai"));
   assert.ok(llms.includes("https://clipforai.app/html-to-markdown"));
   assert.ok(llms.includes("`activeTab`"));
+});
+
+test("daily_metrics.py parses both multi-span and legacy Chrome Web Store HTML without related-card bleed", (t) => {
+  if (!fs.existsSync(path.join(ROOT, "scripts/daily_metrics.py"))) {
+    t.skip("local ops script not tracked in public repo");
+    return;
+  }
+  const py = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(ROOT, "scripts"))})
+import daily_metrics
+span_html = (
+  '<div class="x5MnV"><span class="MH16jb">6</span><span class="OPaHCf">users</span></div>'
+  '<span class="GlMWqe">0 out of 5</span>'
+  + ("x" * 700)
+  + '<span aria-label="Average rating 4.9 out of 5 stars.">4.9 out of 5</span>'
+)
+legacy_html = '<div>1,200+ users</div><span>4.9 out of 5</span><span>18 ratings</span>'
+print(json.dumps([
+  daily_metrics.parse_cws_public_html(span_html),
+  daily_metrics.parse_cws_public_html(legacy_html),
+]))
+`;
+  const out = execFileSync("python3", ["-c", py], { encoding: "utf8" });
+  const [spanRes, legacyRes] = JSON.parse(out);
+  assert.deepEqual(spanRes, { users: "6 users", users_count: 6, ratings: ["0 out of 5"] });
+  assert.deepEqual(legacyRes, {
+    users: "1,200+ users",
+    users_count: 1200,
+    ratings: ["4.9 out of 5", "18 ratings"],
+  });
 });

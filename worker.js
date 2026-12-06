@@ -33,6 +33,23 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    const contentType = response.headers.get("content-type") || "";
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      response.status === 200 &&
+      contentType.toLowerCase().includes("text/html")
+    ) {
+      const headers = new Headers(response.headers);
+      const canonical = `https://clipforai.app${url.pathname}`;
+      headers.set("Link", `<${canonical}>; rel="canonical"`);
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
+
+    return response;
   },
 };

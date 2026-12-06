@@ -168,4 +168,46 @@ Happy to answer questions about MV3 permission scoping or DOM quirks across the 
 Ready to submit now (both `clipforai.app` and the Chrome Web Store listing are live):
 - **AlternativeTo** (`https://alternativeto.net/`): List **ClipForAI** as a free, open-source, privacy-focused alternative to *Claude in Chrome*, *WebChatGPT*, and *ChatGPT Exporter*. Tags: `Chrome Extension`, `Open Source`, `Privacy`, `Markdown`, `Claude`, `ChatGPT`, `Gemini`.
 - **Dev.to** (`https://dev.to/new`) & **Hashnode**: Paste `./DEVTO_ARTICLE.md` verbatim, keeping `canonical_url: https://clipforai.app/claude-chrome-extension-privacy` so Google credits your main domain while passing discovery & referral traffic.
+- **Dev.to Article #2 (Gemini & Claude Local Export Teardown)**: `./DEVTO_ARTICLE_2.md` (`canonical_url: https://clipforai.app/export-gemini-chat`).
 - **GitHub Topics** (already set via repo settings): `chrome-extension`, `claude`, `chatgpt`, `gemini`, `markdown`, `privacy`, `manifest-v3`, `obsidian`.
+
+---
+
+## 8. Cold-Start Follow-Up Copy (Filter-Safe — Zero/Minimal Links)
+
+### Reddit Post / Comment (`r/GeminiAI` or `r/ClaudeAI` — Rich-Text Friendly, Max 1 GitHub Link)
+**Title**:
+`How I export full Gemini and Claude threads to clean Obsidian Markdown / PDF locally without share links or <all_urls> extensions`
+
+**Body** (paste as plain text into Reddit Rich Text Editor; leave main body link-free or keep only the GitHub link, and share store/site links only when asked in replies):
+```text
+I got tired of two things when archiving long Gemini and Claude research threads:
+
+1. Gemini only exports one reply at a time to Google Docs, and Ctrl+P drags the sidebar into the PDF and slices code blocks across pages.
+2. Online "share link to PDF" converters force you to publish private chats as public URLs, while many Chrome exporters ask for "Read and change all your data on all websites".
+
+So I built a tiny (~26 KB, zero-dependency) Manifest V3 extension that runs 100% locally in the browser:
+- Permissions are strictly activeTab, scripting, and storage (no all-sites permission, no browsing history, no remote backend).
+- Content script only loads on Gemini, Claude, ChatGPT, and NotebookLM.
+- One click exports the full conversation to clean Markdown (.md) with tables and fenced code blocks preserved, or opens a clean print-to-PDF layout with no sidebars.
+- Also lets you group chats across all four platforms into local folders and bulk-export your workspace as JSON.
+
+The source is MIT open-source if anyone wants to audit manifest.json or the DOM extractor: https://github.com/windwhyhere/clipforai
+
+Happy to add support for any Gemini/Claude formatting edge cases (like specific Canvas/Artifact layouts or Obsidian frontmatter fields) if you run into them.
+```
+
+### X / Twitter Post (≤ 280 chars, No Link in Main Post; Attach 16:9 Screenshot)
+**Main Post** (249 chars):
+```text
+Exporting a full Google Gemini or Claude chat shouldn't require public share links, Google Docs detours, or extensions asking for <all_urls>.
+
+I built a 26 KB, MIT open-source, activeTab-only Chrome exporter for clean Markdown (.md), PDF & local JSON backups.
+```
+
+**Reply #1 (Put Links Here)**:
+```text
+Chrome Web Store (free): https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei
+Gemini export guide: https://clipforai.app/export-gemini-chat
+MIT source: https://github.com/windwhyhere/clipforai
+```
