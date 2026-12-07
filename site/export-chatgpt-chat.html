@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatGPT Extractor &amp; Exporter: ChatGPT to PDF &amp; Markdown | ClipForAI</title>
-  <meta name="description" content="Local ChatGPT extractor Chrome extension. Export any ChatGPT chat to PDF or Obsidian Markdown (.md) with no share link—keeping tables, code &amp; local backups." />
-  <meta property="og:title" content="ChatGPT Extractor &amp; Exporter: Export ChatGPT to PDF &amp; Markdown | ClipForAI" />
-  <meta property="og:description" content="Export full ChatGPT conversations to clean PDF or Markdown (.md) locally in Chrome—no public share link, no cloud upload, plus local folders &amp; bulk JSON backup." />
+  <title>ChatGPT to Markdown &amp; PDF — 26 KB activeTab-Only ChatGPT Extractor</title>
+  <meta name="description" content="26 KB activeTab-only ChatGPT to Markdown &amp; PDF Chrome extension (ChatGPT extractor). Export ChatGPT chats to Obsidian .md, clean PDF, or HTML—no share link." />
+  <meta property="og:title" content="ChatGPT to Markdown &amp; PDF — 26 KB activeTab-Only ChatGPT Extractor | ClipForAI" />
+  <meta property="og:description" content="26 KB activeTab-only ChatGPT extractor Chrome extension. Export full ChatGPT conversations to clean Markdown (.md), print-ready PDF, or bulk JSON locally—no public share link." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://clipforai.app/export-chatgpt-chat" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -18,8 +18,29 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClipForAI — ChatGPT to Markdown & PDF Extractor",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Arc, Brave, Edge",
+    "softwareVersion": "0.1.3",
+    "fileSize": "26 KB",
+    "url": "https://clipforai.app/export-chatgpt-chat",
+    "downloadUrl": "https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei",
+    "codeRepository": "https://github.com/windwhyhere/clipforai",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A ~26 KB, MIT open-source, activeTab-only ChatGPT extractor Chrome extension that exports full chatgpt.com conversations to Obsidian/Notion Markdown (.md), clean print-ready PDF, or bulk local JSON backups without <all_urls> permissions or public share links."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Export a ChatGPT Chat to PDF or Markdown (.md) Locally",
+    "name": "How to Export ChatGPT to Markdown (.md) or PDF Locally",
     "step": [
       { "@type": "HowToStep", "name": "Open your conversation on chatgpt.com", "text": "Open any ChatGPT conversation, Project thread, or Deep Research chat you want to extract—no public share link needed." },
       { "@type": "HowToStep", "name": "Click MD or PDF in the ClipForAI dock", "text": "Use the minimal bottom-right ClipForAI dock or toolbar popup to run the local ChatGPT extractor across every visible user and assistant turn." },
@@ -88,11 +109,24 @@
 
   <main class="section">
     <article class="wrap faq-wrap">
-      <p class="eyebrow">ChatGPT Extractor &amp; Exporter Chrome Extension · PDF &amp; Markdown · 2026</p>
-      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Export ChatGPT Chats to PDF &amp; Clean Markdown (.md) — Local ChatGPT Extractor</h1>
-      <p class="lead" style="max-width:100%;">
-        ChatGPT's native options force an awkward tradeoff: publish a <strong>public Share URL</strong> for online "ChatGPT link to MD" converters (risky for internal work), or wait for a raw <strong>full-account <code>conversations.json</code> ZIP</strong>. <strong>ClipForAI</strong> is a lightweight, 100% local <strong>ChatGPT extractor Chrome extension</strong> that exports any ChatGPT conversation to clean <strong>Markdown (<code>.md</code>)</strong> or <strong>print-ready PDF</strong> in one click—with zero share links and zero server uploads.
+      <p class="eyebrow">ChatGPT to Markdown &amp; PDF Chrome Extension · ~26 KB · activeTab-Only · ChatGPT Extractor</p>
+      <h1 style="font-size:clamp(32px,4.2vw,46px);margin-bottom:16px;">Export ChatGPT to Markdown (.md) &amp; PDF — Local ChatGPT Extractor Without All-Sites Permissions</h1>
+      <p class="lead" style="max-width:100%;margin-bottom:20px;">
+        ChatGPT's native options force an awkward tradeoff: publish a <strong>public Share URL</strong> for online "ChatGPT link to MD" or "ChatGPT to HTML/PDF" converters (risky for internal work), or wait for a raw <strong>full-account <code>conversations.json</code> ZIP</strong>. <strong>ClipForAI</strong> is a <strong>~26 KB, MIT open-source, <code>activeTab</code>-only ChatGPT extractor Chrome extension</strong> that converts any ChatGPT chat to clean <strong>Markdown (<code>.md</code>)</strong>, <strong>print-ready PDF</strong>, or <strong>bulk JSON backups</strong> in one click—with zero share links and zero server uploads.
       </p>
+
+      <div class="hero-cta" style="margin-bottom:18px;">
+        <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Add ChatGPT Exporter to Chrome — Free ↗</a>
+        <a href="#permissions" class="btn btn-outline">Inspect Manifest Permissions ↓</a>
+        <a href="https://github.com/windwhyhere/clipforai" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Audit MIT Source ↗</a>
+      </div>
+
+      <ul class="trust-strip" style="margin-bottom:30px;">
+        <li><strong>~26 KB</strong> zero-dependency MV3 extension</li>
+        <li><strong>activeTab-only</strong> no <code>&lt;all_urls&gt;</code> or history</li>
+        <li><strong>0</strong> public ChatGPT share links needed</li>
+        <li><strong>1-click</strong> <code>.md</code>, PDF &amp; bulk JSON backup</li>
+      </ul>
 
       <div class="table-wrap" style="margin-bottom:24px;">
         <table class="audit-table">
@@ -134,9 +168,18 @@
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Export ChatGPT to MD or PDF Without Creating a Public Share Link</h3>
+        <h3>How to Export ChatGPT to Markdown or PDF in 3 Steps</h3>
+        <ol class="steps-list" style="margin-top:12px;">
+          <li><strong>Open your conversation on <code>chatgpt.com</code></strong> — Works on Free, Plus, Projects, and Deep Research threads without generating a public share link.</li>
+          <li><strong>Click <code>MD</code> or <code>PDF</code> in the bottom-right ClipForAI dock</strong> — Runs our local <strong>ChatGPT extractor</strong> inside your active Chrome tab, converting DOM turns into clean Obsidian Markdown (<code>.md</code>) or a clean standalone HTML print view for Chrome's Save as PDF.</li>
+          <li><strong>Save Markdown, Print PDF, or bulk JSON backup</strong> — Drop the <code>.md</code> file straight into Obsidian, Notion, or GitHub, save a sidebar-free PDF, or click <code>Save</code> to organize threads in local folders and bulk-export JSON anytime.</li>
+        </ol>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Export ChatGPT to Markdown, Clean HTML Print View, or PDF Without Share Links</h3>
         <p>
-          Many web-based "ChatGPT link to MD" and "export ChatGPT to PDF" tools require generating a public <code>chatgpt.com/share/...</code> URL and sending it to an external server. ClipForAI runs directly inside your active Chrome tab on <code>chatgpt.com</code>: click <strong>MD</strong> to download a structured Markdown (<code>.md</code>) file for Obsidian, Notion, or GitHub, or click <strong>PDF</strong> for a clean, sidebar-free print layout ready for Chrome's Save as PDF dialog.
+          Many web-based "ChatGPT to Markdown", "ChatGPT to HTML", and "export ChatGPT to PDF" tools require generating a public <code>chatgpt.com/share/...</code> URL and sending it to an external server. ClipForAI runs directly inside your active Chrome tab on <code>chatgpt.com</code>: click <strong>MD</strong> to download a structured Markdown (<code>.md</code>) file for Obsidian, Notion, or GitHub, or click <strong>PDF</strong> to open a clean, sidebar-free HTML document ready for Chrome's Save as PDF dialog on your own device.
         </p>
       </div>
 
@@ -153,6 +196,33 @@
           Need a clean way to organize and bulk back up important threads instead of digging through massive raw JSON exports? Click <strong>Save</strong> on any thread across ChatGPT, Claude, Gemini, or NotebookLM to file it into local folders, search notes and excerpts instantly, and bulk-export your entire saved workspace as one portable JSON file anytime—all inside <code>chrome.storage.local</code> with zero tracking.
         </p>
       </div>
+
+      <section id="permissions" class="feature-card" style="margin-bottom:24px;">
+        <h3>Why ~26 KB &amp; <code>activeTab</code>-Only Matters for ChatGPT Exporters</h3>
+        <p style="margin-bottom:16px;">
+          Many ChatGPT exporter extensions ask Chrome for <em>"Read and change all your data on all websites"</em> (<code>&lt;all_urls&gt;</code>) or send conversations to a remote SaaS backend. ClipForAI is MIT open-source (<strong>~26 KB</strong>, zero dependencies) and declares only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> in Manifest V3.
+        </p>
+        <div class="manifest-card" aria-label="ClipForAI Manifest V3 minimal permissions">
+          <div class="manifest-head">
+            <span class="mono-pill">extension/manifest.json</span>
+            <span class="verified-tag">MV3 Minimal · ~26 KB</span>
+          </div>
+          <pre class="manifest-code"><code>{
+  "manifest_version": 3,
+  "permissions": [
+    <span class="hl-ok">"activeTab"</span>,   <span class="cmt">// clips ONLY the tab you click</span>
+    <span class="hl-ok">"scripting"</span>,   <span class="cmt">// runs local Markdown/PDF extractor on demand</span>
+    <span class="hl-ok">"storage"</span>      <span class="cmt">// 100% local folders &amp; bulk JSON workspace</span>
+  ]
+  <span class="cmt">// ✕ No "&lt;all_urls&gt;" or host_permissions</span>
+  <span class="cmt">// ✕ No "history", "tabs", "cookies", or remote backend</span>
+}</code></pre>
+          <div class="manifest-foot">
+            <span>Scoped strictly to ChatGPT, Claude, Gemini &amp; NotebookLM</span>
+            <span class="mono-stat">MIT Open Source</span>
+          </div>
+        </div>
+      </section>
 
       <section id="faq" style="margin-bottom:26px;">
         <h2 style="font-size:clamp(22px,2.8vw,28px);margin-bottom:14px;">ChatGPT Export &amp; Extractor FAQ</h2>

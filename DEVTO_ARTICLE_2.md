@@ -13,7 +13,7 @@ If you use Google Gemini or Claude for architecture notes, debugging, or technic
 - **Web-based "Gemini share link to PDF" converters** ask you to turn a private thread into a public URL and send it to a third-party server.
 - **Many Chrome exporter extensions** bundle 2–5 MB of scripts and request `<all_urls>` (*"Read and change all your data on all websites"*).
 
-When building **[ClipForAI](https://clipforai.app/export-gemini-chat)** (~26 KB zipped, MIT open-source, `activeTab`-only), I wanted full-thread Markdown (`.md`) and clean PDF exports to run **100% locally in the browser** with zero dependencies and zero backend servers.
+When building **[ClipForAI](https://clipforai.app/)** (~26 KB zipped, MIT open-source, `activeTab`-only), I wanted full-thread Markdown (`.md`) and clean PDF exports for [Google Gemini](https://clipforai.app/export-gemini-chat), [Claude](https://clipforai.app/export-claude-chat), and [ChatGPT](https://clipforai.app/export-chatgpt-chat) to run **100% locally in the browser** with zero dependencies and zero backend servers.
 
 Here are the three vanilla JavaScript patterns that actually made local Gemini and Claude exports reliable.
 
@@ -137,8 +137,9 @@ Content scripts are scoped strictly to `gemini.google.com`, `claude.ai`, `chatgp
 
 ## Try It or Inspect the Code
 
-- **Gemini Export Guide (PDF, Markdown & Bulk JSON Backup)**: [clipforai.app/export-gemini-chat](https://clipforai.app/export-gemini-chat)
-- **Claude Markdown & PDF Export Guide**: [clipforai.app/export-claude-chat](https://clipforai.app/export-claude-chat)
+- **Gemini Exporter (Save Gemini Chats to PDF & Markdown)**: [Gemini to PDF & Markdown Export Guide](https://clipforai.app/export-gemini-chat)
+- **Export Claude Chats as Clean Markdown (.md) & PDF**: [Claude Markdown & PDF Export Guide](https://clipforai.app/export-claude-chat)
+- **ChatGPT to Markdown & PDF Extractor (No Share Links)**: [Export ChatGPT Chats to Markdown & PDF Guide](https://clipforai.app/export-chatgpt-chat)
 - **Chrome Web Store (Free, ~26 KB)**: [Install ClipForAI](https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei)
 - **MIT Open-Source Repo**: [github.com/windwhyhere/clipforai](https://github.com/windwhyhere/clipforai)
 

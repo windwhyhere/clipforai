@@ -397,6 +397,61 @@ textarea {
   border-top: 1px solid var(--border);
 }
 
+.rating-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.rating-nudge[hidden] {
+  display: none;
+}
+
+.rating-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rate-link {
+  appearance: none;
+  border: none;
+  background: rgba(200, 90, 50, 0.12);
+  color: var(--accent-dark);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rate-link:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.rate-dismiss {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.rate-dismiss:hover {
+  color: var(--ink);
+}
+
 .foot {
   display: flex;
   align-items: center;
@@ -411,6 +466,22 @@ textarea {
 .foot code {
   font-size: 10.5px;
   color: var(--ink);
+}
+
+.foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foot-rate {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.foot-rate:hover {
+  color: var(--accent);
 }
 
 #status-msg {

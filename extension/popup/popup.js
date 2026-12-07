@@ -15,10 +15,22 @@
       .replace(/"/g, "&quot;");
 
   let workspace = store.createEmptyWorkspace();
+  let ratingState = store.normalizeRatingState(null);
   let activeTab = null;
   let activeAiState = null;
   let clippedResult = null;
   let selectedFolder = "all";
+
+  function syncRatingNudge() {
+    const bar = $("#rating-nudge");
+    if (!bar) return;
+    bar.hidden = !store.shouldShowRatingPrompt(ratingState);
+  }
+
+  async function noteSuccessfulExport() {
+    ratingState = await store.incrementExportCount().catch(() => ratingState);
+    syncRatingNudge();
+  }
 
   function setStatus(msg) {
     const el = $("#status-msg");
@@ -241,6 +253,7 @@
       const text = $("#clip-preview").value;
       if (!text) return;
       await navigator.clipboard.writeText(text);
+      await noteSuccessfulExport();
       setStatus("Copied Markdown");
     });
 
@@ -250,6 +263,7 @@
         if (!text) return;
         const targetPlatform = btn.dataset.sendAi;
         await store.setPendingClip({ text, targetPlatform });
+        await noteSuccessfulExport();
         await chrome.runtime.sendMessage({
           type: "OPEN_AI_TARGET",
           platform: targetPlatform,
@@ -279,6 +293,10 @@
         type: "EXPORT_AI_CHAT",
         mode: "download",
       });
+      if (res?.messageCount) {
+        ratingState = await store.loadRatingState().catch(() => ratingState);
+        syncRatingNudge();
+      }
       setStatus(res?.messageCount ? `Exported ${res.messageCount} msgs` : "No messages found");
     });
 
@@ -288,7 +306,27 @@
         type: "EXPORT_AI_CHAT",
         mode: "pdf",
       });
+      ratingState = await store.loadRatingState().catch(() => ratingState);
+      syncRatingNudge();
       setStatus("Opened print PDF view");
+    });
+
+    $("#btn-rate-now").addEventListener("click", async () => {
+      ratingState = await store.markRated().catch(() => ratingState);
+      syncRatingNudge();
+      chrome.tabs.create({ url: store.CWS_REVIEW_URL });
+    });
+
+    $("#btn-rate-dismiss").addEventListener("click", async () => {
+      ratingState = await store.dismissRatingPrompt().catch(() => ratingState);
+      syncRatingNudge();
+    });
+
+    $("#link-foot-rate").addEventListener("click", () => {
+      store.markRated().then((next) => {
+        ratingState = next;
+        syncRatingNudge();
+      }).catch(() => {});
     });
 
     $("#ws-search").addEventListener("input", renderWorkspace);
@@ -422,11 +460,13 @@
 
   async function boot() {
     workspace = await store.loadWorkspace();
+    ratingState = await store.loadRatingState();
     renderPromptOptions();
     renderFolderSelects();
     await initActiveTab();
     renderWorkspace();
     renderPromptsList();
+    syncRatingNudge();
     bindEvents();
   }
 

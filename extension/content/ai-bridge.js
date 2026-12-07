@@ -8,17 +8,49 @@
 
   const platform = store.detectPlatform(location.href);
 
-  function showToast(text) {
+  function showToast(text, opts) {
     let el = document.getElementById("clipforai-toast");
     if (!el) {
       el = document.createElement("div");
       el.id = "clipforai-toast";
       document.body.appendChild(el);
     }
-    el.textContent = text;
+    el.textContent = "";
+    const msg = document.createElement("span");
+    msg.textContent = text;
+    el.appendChild(msg);
+
+    const hasRate = Boolean(opts && opts.showRate);
+    el.classList.toggle("qc-interactive", hasRate);
+    if (hasRate) {
+      const rateLink = document.createElement("a");
+      rateLink.className = "qc-toast-rate";
+      rateLink.href = store.CWS_REVIEW_URL;
+      rateLink.target = "_blank";
+      rateLink.rel = "noopener noreferrer";
+      rateLink.textContent = "Rate ★";
+      rateLink.addEventListener("click", () => {
+        store.markRated().catch(() => {});
+        el.classList.remove("qc-show");
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "qc-toast-close";
+      closeBtn.setAttribute("aria-label", "Dismiss rating prompt");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", () => {
+        store.dismissRatingPrompt().catch(() => {});
+        el.classList.remove("qc-show");
+      });
+
+      el.appendChild(rateLink);
+      el.appendChild(closeBtn);
+    }
+
     el.classList.add("qc-show");
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("qc-show"), 2800);
+    el._timer = setTimeout(() => el.classList.remove("qc-show"), hasRate ? 6500 : 2800);
   }
 
   function findComposer() {
@@ -437,11 +469,17 @@
   .turn.note { background: #f4f7f5; border-color: #d6e2db; }
   .role { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #c85a32; margin-bottom: 6px; break-after: avoid; }
   .body { white-space: pre-wrap; word-wrap: break-word; font-family: system-ui, -apple-system, sans-serif; font-size: 13.5px; margin: 0; }
-  @media print { body { margin: 0; } }
+  @media print { body { margin: 0; } .no-print { display: none; } }
+  .no-print { font-family: system-ui, sans-serif; font-size: 12px; color: #5e5a53; margin-top: 28px; padding-top: 12px; border-top: 1px dashed #e6dfd3; display: flex; justify-content: space-between; align-items: center; }
+  .no-print a { color: #c85a32; font-weight: 600; text-decoration: none; }
 </style></head><body>
   <h1>${escapeHtml(payload.title)}</h1>
   <div class="meta">${escapeHtml(platform)} · ${escapeHtml(payload.url)} · Exported via ClipForAI (100% local)</div>
   ${blocks || "<p>No visible messages detected in this view.</p>"}
+  <div class="no-print">
+    <span>Clean PDF ready — this bar is hidden when printing.</span>
+    <a href="${escapeHtml(store.CWS_REVIEW_URL)}" target="_blank" rel="noopener noreferrer">Enjoying ClipForAI? Leave a quick rating ★</a>
+  </div>
 </body></html>`);
     win.document.close();
     setTimeout(() => win.print(), 250);
@@ -514,22 +552,26 @@
       showToast("Saved to local ClipForAI workspace");
     });
 
-    dock.querySelector('[data-qc="export-md"]').addEventListener("click", () => {
+    dock.querySelector('[data-qc="export-md"]').addEventListener("click", async () => {
       const payload = buildExportPayload();
       if (!payload.messageCount) {
         showToast("Open a conversation with messages first");
         return;
       }
       downloadFile(payload.filename, payload.markdown, "text/markdown;charset=utf-8");
-      showToast(`Exported ${payload.messageCount} messages to Markdown`);
+      const ratingState = await store.incrementExportCount().catch(() => null);
+      showToast(`Exported ${payload.messageCount} messages to Markdown`, {
+        showRate: store.shouldShowRatingPrompt(ratingState),
+      });
     });
 
-    dock.querySelector('[data-qc="export-pdf"]').addEventListener("click", () => {
+    dock.querySelector('[data-qc="export-pdf"]').addEventListener("click", async () => {
       const payload = buildExportPayload();
       if (!payload.messageCount) {
         showToast("Open a conversation with messages first");
         return;
       }
+      await store.incrementExportCount().catch(() => {});
       openPrintPdf(payload);
     });
 
@@ -565,8 +607,10 @@
     if (message.type === "EXPORT_AI_CHAT") {
       const payload = buildExportPayload();
       if (message.mode === "pdf") {
+        if (payload.messageCount) store.incrementExportCount().catch(() => {});
         openPrintPdf(payload);
       } else if (message.mode === "download") {
+        if (payload.messageCount) store.incrementExportCount().catch(() => {});
         downloadFile(payload.filename, payload.markdown, "text/markdown;charset=utf-8");
       }
       sendResponse(Object.assign({ ok: true }, payload));

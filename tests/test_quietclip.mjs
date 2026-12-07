@@ -307,6 +307,37 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.match(claudeHtml, /class="trust-strip"/);
   assert.match(claudeHtml, /id="permissions"/);
   assert.match(claudeHtml, /claude backup extension/i);
+
+  const chatgptHtml = fs.readFileSync(path.join(site, "export-chatgpt-chat.html"), "utf8");
+  const chatgptJsonLd = [...chatgptHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(chatgptJsonLd.length, 3, "export-chatgpt-chat should have SoftwareApplication, HowTo, and FAQPage schemas");
+  assert.deepEqual(chatgptJsonLd.map((m) => JSON.parse(m[1])["@type"]), ["SoftwareApplication", "HowTo", "FAQPage"]);
+  assert.match(chatgptHtml, /<title>[^<]*ChatGPT to Markdown[^<]*activeTab-Only[^<]*<\/title>/i);
+  assert.match(chatgptHtml, /class="hero-cta"[\s\S]*?Add ChatGPT Exporter to Chrome/i);
+  assert.match(chatgptHtml, /class="trust-strip"/);
+  assert.match(chatgptHtml, /id="permissions"/);
+  assert.match(chatgptHtml, /chatgpt to html/i);
+});
+
+test("subtle CWS rating prompt stays gated behind successful exports and respects dismiss/rated states", () => {
+  let state = store.normalizeRatingState(null);
+  assert.equal(store.shouldShowRatingPrompt(state), false);
+
+  state = store.recordSuccessfulExport(state);
+  assert.equal(state.exportCount, 1);
+  assert.equal(store.shouldShowRatingPrompt(state), false);
+
+  state = store.recordSuccessfulExport(state);
+  assert.equal(state.exportCount, 2);
+  assert.equal(store.shouldShowRatingPrompt(state), true);
+
+  assert.equal(store.shouldShowRatingPrompt({ ...state, dismissed: true }), false);
+  assert.equal(store.shouldShowRatingPrompt({ ...state, rated: true }), false);
+  assert.match(store.CWS_REVIEW_URL, /^https:\/\/chromewebstore\.google\.com\/detail\/egagdpdjhdcgpmkbmchgeaadeildojei\/reviews$/);
+
+  const popupHtml = fs.readFileSync(path.join(ROOT, "extension/popup/popup.html"), "utf8");
+  assert.ok(popupHtml.includes('id="rating-nudge"'));
+  assert.ok(popupHtml.includes(store.CWS_REVIEW_URL));
 });
 
 test("llms.txt exists and documents canonical URLs, store link, and minimal permissions", () => {

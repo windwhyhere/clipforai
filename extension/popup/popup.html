@@ -143,9 +143,20 @@
     </section>
   </main>
 
+  <div class="rating-nudge" id="rating-nudge" hidden>
+    <span>Enjoying ClipForAI?</span>
+    <div class="rating-actions">
+      <button type="button" class="rate-link" id="btn-rate-now">Rate ★</button>
+      <button type="button" class="rate-dismiss" id="btn-rate-dismiss" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
   <footer class="foot">
-    <span>Only <code>activeTab</code> + <code>storage</code> · Zero history access</span>
-    <span id="status-msg"></span>
+    <span>Only <code>activeTab</code> + <code>storage</code></span>
+    <span class="foot-right">
+      <span id="status-msg"></span>
+      <a class="foot-rate" id="link-foot-rate" href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei/reviews" target="_blank" rel="noopener noreferrer" title="Rate ClipForAI on Chrome Web Store">Rate ★</a>
+    </span>
   </footer>
 
   <script src="../lib/prompts.js"></script>

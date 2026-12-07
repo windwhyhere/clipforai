@@ -4,6 +4,10 @@
 
   const STORAGE_KEY = "clipforai_workspace_v1";
   const PENDING_CLIP_KEY = "clipforai_pending_clip_v1";
+  const RATING_STATE_KEY = "clipforai_rating_v1";
+  const CWS_REVIEW_URL =
+    "https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei/reviews";
+  const RATING_PROMPT_THRESHOLD = 2;
 
   const DEFAULT_FOLDERS = [
     { id: "inbox", name: "Inbox", color: "#C85A32" },
@@ -209,9 +213,64 @@
     return clip;
   }
 
+  function normalizeRatingState(raw) {
+    if (!raw || typeof raw !== "object") {
+      return { exportCount: 0, dismissed: false, rated: false };
+    }
+    return {
+      exportCount: Math.max(0, Number.parseInt(raw.exportCount, 10) || 0),
+      dismissed: Boolean(raw.dismissed),
+      rated: Boolean(raw.rated),
+    };
+  }
+
+  function shouldShowRatingPrompt(state) {
+    const s = normalizeRatingState(state);
+    return !s.dismissed && !s.rated && s.exportCount >= RATING_PROMPT_THRESHOLD;
+  }
+
+  function recordSuccessfulExport(state) {
+    const s = normalizeRatingState(state);
+    return Object.assign({}, s, { exportCount: s.exportCount + 1 });
+  }
+
+  async function loadRatingState() {
+    if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+      const data = await chrome.storage.local.get(RATING_STATE_KEY);
+      return normalizeRatingState(data[RATING_STATE_KEY]);
+    }
+    return normalizeRatingState(null);
+  }
+
+  async function saveRatingState(state) {
+    const clean = normalizeRatingState(state);
+    if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+      await chrome.storage.local.set({ [RATING_STATE_KEY]: clean });
+    }
+    return clean;
+  }
+
+  async function incrementExportCount() {
+    const next = recordSuccessfulExport(await loadRatingState());
+    return saveRatingState(next);
+  }
+
+  async function dismissRatingPrompt() {
+    const current = await loadRatingState();
+    return saveRatingState(Object.assign({}, current, { dismissed: true }));
+  }
+
+  async function markRated() {
+    const current = await loadRatingState();
+    return saveRatingState(Object.assign({}, current, { rated: true }));
+  }
+
   const api = {
     STORAGE_KEY,
     PENDING_CLIP_KEY,
+    RATING_STATE_KEY,
+    CWS_REVIEW_URL,
+    RATING_PROMPT_THRESHOLD,
     DEFAULT_FOLDERS,
     createEmptyWorkspace,
     normalizeWorkspace,
@@ -227,6 +286,14 @@
     saveWorkspace,
     setPendingClip,
     consumePendingClip,
+    normalizeRatingState,
+    shouldShowRatingPrompt,
+    recordSuccessfulExport,
+    loadRatingState,
+    saveRatingState,
+    incrementExportCount,
+    dismissRatingPrompt,
+    markRated,
   };
   root.ClipForAIStore = api;
   if (typeof module !== "undefined" && module.exports) {
