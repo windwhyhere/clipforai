@@ -7,10 +7,18 @@ export default {
       url.hostname = "clipforai.app";
       url.protocol = "https:";
       needsRedirect = true;
+    } else if (url.hostname === "clipforai.app" && url.protocol === "http:") {
+      url.protocol = "https:";
+      needsRedirect = true;
     }
 
     if (request.method === "GET" || request.method === "HEAD") {
-      let pathname = url.pathname;
+      let pathname = url.pathname.replace(/\/{2,}/g, "/");
+
+      if (pathname.length > 1 && pathname.endsWith("/")) {
+        pathname = pathname.replace(/\/+$/, "") || "/";
+      }
+
       if (/^\/index\.html$/i.test(pathname)) {
         pathname = "/";
       } else if (/\/index\.html$/i.test(pathname)) {

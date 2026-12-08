@@ -6,6 +6,8 @@ Clip any webpage or highlighted passage to clean Markdown on click, organize con
 
 - **Chrome Web Store (1-Click Install)**: [Add ClipForAI to Chrome — Free](https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei)
 - **Website**: [https://clipforai.app](https://clipforai.app/)
+- **Gemini Export Guide**: [Gemini Chat Exporter & Backup Chrome Extension (PDF, Markdown & Bulk JSON)](https://clipforai.app/export-gemini-chat)
+- **Other Export Guides**: [Export ChatGPT to Markdown & PDF](https://clipforai.app/export-chatgpt-chat) · [Export Claude Chats as Markdown & PDF](https://clipforai.app/export-claude-chat) · [Export NotebookLM to PDF & Markdown](https://clipforai.app/export-notebooklm-to-pdf)
 - **Free Online Tool (No Install)**: [HTML to Markdown Converter & Token Estimator](https://clipforai.app/html-to-markdown)
 - **Permission Audit**: [Official Claude Chrome Extension vs. ClipForAI](https://clipforai.app/claude-chrome-extension-privacy)
 - **License**: [MIT](./LICENSE)
@@ -21,7 +23,7 @@ Every permission requested by ClipForAI is visible in [`extension/manifest.json`
 | `activeTab` | **Yes** | Reads ONLY the active tab DOM when you explicitly click **Clip Active Tab**. |
 | `scripting` | **Yes** | Injects the local Markdown clipper (`lib/markdown.js`, `content/clip.js`) on click. |
 | `storage` | **Yes** | Saves your local folders, chat bookmarks, and custom prompt templates in `chrome.storage.local`. |
-| `content_scripts` | **3 AI domains only** | Scoped strictly to `claude.ai`, `chatgpt.com`, and `gemini.google.com` for local save/export and prompt handoff. |
+| `content_scripts` | **Scoped AI hosts only** | Scoped strictly to `claude.ai`, `chatgpt.com`, `gemini.google.com`, `notebook.google.com`, and `notebooklm.google.com` for local save/export and prompt handoff. |
 | `history` | **No** | Never requested. |
 | `<all_urls>` / `webRequest` | **No** | Never requested. Zero background browsing access. |
 | External backend / telemetry | **None** | Zero network requests to any ClipForAI server. |

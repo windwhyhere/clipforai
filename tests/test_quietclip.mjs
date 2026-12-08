@@ -243,6 +243,22 @@ test("worker permanently redirects www, .html suffixes, /index.html, and trailin
       "https://clipforai.app/privacy.HTML",
       "https://clipforai.app/privacy",
     ],
+    [
+      "https://clipforai.app/claude-vs-chatgpt-chrome-extensions.html/",
+      "https://clipforai.app/claude-vs-chatgpt-chrome-extensions",
+    ],
+    [
+      "http://clipforai.app/claude-vs-chatgpt-chrome-extensions.html/?ref=gsc",
+      "https://clipforai.app/claude-vs-chatgpt-chrome-extensions?ref=gsc",
+    ],
+    [
+      "http://www.clipforai.app/export-gemini-chat.html/",
+      "https://clipforai.app/export-gemini-chat",
+    ],
+    [
+      "https://clipforai.app//export-gemini-chat.html",
+      "https://clipforai.app/export-gemini-chat",
+    ],
   ];
 
   for (const [input, expected] of cases) {
@@ -297,6 +313,19 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.match(geminiHtml, /bulk export/i);
   assert.match(geminiHtml, /gemini backup extension/i);
   assert.match(geminiHtml, /gemini chat exporter/i);
+  assert.match(geminiHtml, /gemini share link to pdf/i);
+  assert.match(geminiHtml, /google takeout/i);
+  assert.equal(JSON.parse(jsonLdBlocks[0][1]).softwareVersion, "0.1.3");
+
+  for (const pageFile of [
+    "claude-vs-chatgpt-chrome-extensions.html",
+    "claude-chrome-extension-privacy.html",
+    "html-to-markdown.html",
+    "export-notebooklm-to-pdf.html",
+  ]) {
+    const content = fs.readFileSync(path.join(site, pageFile), "utf8");
+    assert.ok(content.includes('href="/export-gemini-chat"'), `${pageFile} should link to /export-gemini-chat`);
+  }
 
   const claudeHtml = fs.readFileSync(path.join(site, "export-claude-chat.html"), "utf8");
   const claudeJsonLd = [...claudeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];

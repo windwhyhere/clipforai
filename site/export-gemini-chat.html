@@ -22,7 +22,7 @@
     "name": "ClipForAI — Gemini to PDF & Markdown Exporter",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome, Arc, Brave, Edge",
-    "softwareVersion": "0.1.2",
+    "softwareVersion": "0.1.3",
     "fileSize": "26 KB",
     "url": "https://clipforai.app/export-gemini-chat",
     "downloadUrl": "https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei",
@@ -71,10 +71,18 @@
       },
       {
         "@type": "Question",
+        "name": "Can I convert an existing Gemini share link (gemini.google.com/share/...) to PDF locally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because ClipForAI's scoped content script runs on https://gemini.google.com/*, you can open either your own private chat (gemini.google.com/app/...) or a shared conversation (gemini.google.com/share/...) directly in Chrome and click PDF or MD in the local dock—converting any Gemini share link to PDF or Markdown on your own device without uploading it to a third-party converter site."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can I use ClipForAI as a Gemini backup extension to bulk export my Gemini chat history?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. As a lightweight local Gemini backup extension, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (.md) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single portable JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity."
+          "text": "Yes. As a lightweight local Gemini backup extension, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (.md) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single portable JSON backup. If you need a raw archive of your entire Google account history, pair ClipForAI with Google Takeout (Gemini Apps activity)."
         }
       },
       {
@@ -185,17 +193,50 @@
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Convert Gemini Chats to PDF Without Creating a Public Share Link</h3>
-        <p>
-          Most web-based "Gemini chat link to PDF converter" tools ask you to generate a public <code>gemini.google.com/share/...</code> link and paste it into a remote server. ClipForAI skips share links completely: on <code>gemini.google.com</code>, click <strong>PDF</strong> in the bottom-right dock to open a clean, sidebar-free document formatted with headings, code blocks, and tables—ready to save via Chrome's native Save as PDF dialog on your own device.
+        <h3>Gemini Share Link to PDF Converter vs. Direct Local PDF Export</h3>
+        <p style="margin-bottom:12px;">
+          Most web-based <strong>"Gemini chat link to PDF converter"</strong> tools force you to publish a public <code>gemini.google.com/share/...</code> URL and send it to an external server—or produce blurry raster screenshots that break code selection. ClipForAI handles both workflows <strong>100% locally in Chrome</strong> with zero third-party uploads:
         </p>
+        <ul style="margin:0 0 12px;padding-left:20px;color:var(--ink-soft);font-size:15px;display:flex;flex-direction:column;gap:8px;">
+          <li><strong>Private Gemini chats (<code>gemini.google.com/app/...</code>):</strong> Skip public share links entirely. Click <strong>PDF</strong> in the bottom-right ClipForAI dock to open a clean, sidebar-free print view rendered with native <code>@media print</code> CSS—producing a text-selectable vector PDF via Chrome's Save as PDF dialog.</li>
+          <li><strong>Already-shared Gemini links (<code>gemini.google.com/share/...</code>):</strong> Received a Gemini share link from a teammate? Open it directly in Chrome and click <strong>PDF</strong> or <strong>MD</strong> in ClipForAI—no need to paste the URL into an ad-heavy online Gemini share link to PDF site.</li>
+          <li><strong>Clean PDF print tip:</strong> In Chrome's Save as PDF dialog, turn <em>Headers and footers</em> <strong>off</strong> and <em>Background graphics</em> <strong>on</strong> so fenced code blocks keep their clean shaded background across page breaks.</li>
+        </ul>
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Gemini Backup Extension: Bulk Export Gemini Chat History &amp; Local Folders</h3>
-        <p>
-          Need a simple exporter for Gemini or a local <strong>Gemini backup extension</strong> to archive research without wrestling with raw Google Takeout folders? Click <strong>MD</strong> to export Gemini chats to clean Markdown (<code>.md</code>) for Obsidian, Notion, Google Docs, or Word, or click <strong>Save</strong> to organize threads into custom local folders alongside Claude, ChatGPT, and NotebookLM. Whenever you want a bulk export of your Gemini chat history, export your entire saved workspace as a single portable JSON file in one click.
+        <h3>What a ClipForAI Exported Gemini Markdown (<code>.md</code>) File Looks Like</h3>
+        <pre class="manifest-code" style="background:#181715;color:#f4efe6;border-radius:10px;margin-top:12px;"><code># Q4 Architecture Review &amp; Benchmark Notes
+
+- **Platform**: Gemini
+- **URL**: https://gemini.google.com/app/example
+- **Exported**: 2026-12-08 21:00
+- **Messages**: 10
+
+---
+
+## User
+Compare local activeTab Chrome extensions vs share-link PDF converters for Gemini chats.
+
+---
+
+## Gemini
+| Approach | Privacy &amp; Permissions | Output Quality |
+| --- | --- | --- |
+| ClipForAI (`activeTab`-only) | 100% local · no public share link | Vector PDF + Obsidian `.md` |
+| Web share-link converter | Requires public URL + remote server | Varies; often strips tables |</code></pre>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h3>Gemini Backup Extension: Bulk Export Gemini Chat History (Folders + JSON vs. Google Takeout)</h3>
+        <p style="margin-bottom:12px;">
+          If you are looking for a reliable <strong>Gemini backup extension</strong> or a clean way to <strong>bulk export Gemini</strong> research without digging through raw account dumps, pair ClipForAI's daily workflow with Google Takeout depending on what you need:
         </p>
+        <ol class="steps-list" style="margin-top:8px;margin-bottom:12px;">
+          <li><strong>Readable single-thread archive (<code>PDF</code> / <code>MD</code>):</strong> Export any active Gemini conversation to Obsidian, Notion, Google Docs, or Word in one click. <em>Long-thread tip:</em> scroll up once so Gemini loads earlier turns into the page before clicking <strong>MD</strong> or <strong>PDF</strong>.</li>
+          <li><strong>Curated multi-thread bulk backup (Local Folders + Bulk JSON):</strong> Click <strong>Save</strong> on key threads across Gemini, NotebookLM, Claude, and ChatGPT to file them into custom local folders inside <code>chrome.storage.local</code>, then open the ClipForAI popup and click <strong>Export JSON</strong> to bulk-export your entire saved workspace as one portable backup file.</li>
+          <li><strong>Full-account compliance dump (Google Takeout):</strong> When you need a raw archive of every historical prompt across your Google account, use <code>takeout.google.com</code> (<em>Gemini Apps</em>) for cold storage and ClipForAI for clean daily Markdown/PDF exports.</li>
+        </ol>
       </div>
 
       <section id="permissions" class="feature-card" style="margin-bottom:20px;">
@@ -243,8 +284,12 @@
           <p>No. Web-based Gemini share link to PDF converters require turning your private chat into a public URL and sending it to a third-party server. ClipForAI runs 100% locally inside your active Chrome tab on <code>gemini.google.com</code>, converting your private conversation straight to PDF or Markdown with zero share links and zero external uploads.</p>
         </details>
         <details>
+          <summary>Can I convert an existing Gemini share link (gemini.google.com/share/...) to PDF locally?</summary>
+          <p>Yes. Because ClipForAI's scoped content script runs on <code>https://gemini.google.com/*</code>, you can open either your own private chat (<code>gemini.google.com/app/...</code>) or an already-shared conversation (<code>gemini.google.com/share/...</code>) directly in Chrome and click <strong>PDF</strong> or <strong>MD</strong> in the local dock—converting any <strong>Gemini share link to PDF</strong> or Markdown on your own device without uploading it to a third-party converter site.</p>
+        </details>
+        <details>
           <summary>Can I use ClipForAI as a Gemini backup extension to bulk export my Gemini chat history?</summary>
-          <p>Yes. As a lightweight local <strong>Gemini backup extension</strong>, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (<code>.md</code>) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single portable JSON backup. If you need a raw dump of your entire Google account history, Google Takeout also offers an archive of Gemini Apps activity.</p>
+          <p>Yes. As a lightweight local <strong>Gemini backup extension</strong>, ClipForAI exports full multi-turn Gemini conversations to PDF or Markdown (<code>.md</code>) in one click, lets you bookmark and organize threads into local folders across Gemini, Claude, ChatGPT, and NotebookLM, and exports your entire saved workspace in bulk as a single portable JSON backup. If you need a raw archive of your entire Google account history, pair ClipForAI with Google Takeout (<em>Gemini Apps</em>).</p>
         </details>
         <details>
           <summary>Why do most Gemini exporter Chrome extensions ask for "Read and change all your data on all websites"—and how is ClipForAI different?</summary>
@@ -263,6 +308,7 @@
           <a href="/export-claude-chat" style="color:var(--accent);font-weight:600;">Export Claude Chats to Markdown &amp; PDF</a> ·
           <a href="/export-chatgpt-chat" style="color:var(--accent);font-weight:600;">ChatGPT to Markdown &amp; PDF Extractor</a> ·
           <a href="/claude-chrome-extension-privacy" style="color:var(--accent);font-weight:600;">AI Extension Permission Audit</a> ·
+          <a href="/claude-vs-chatgpt-chrome-extensions" style="color:var(--accent);font-weight:600;">Best AI Chrome Extensions Compared</a> ·
           <a href="/html-to-markdown" style="color:var(--accent);font-weight:600;">Online HTML → Markdown Converter</a>.
         </p>
       </div>
