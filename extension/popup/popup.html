@@ -15,9 +15,12 @@
         <div class="sub" id="active-context">Zero-tracking local workspace</div>
       </div>
     </div>
-    <span class="privacy-pill" title="No history permission, no all-sites access, 100% local storage">
-      <span class="dot"></span>Local
-    </span>
+    <div class="top-badges">
+      <button type="button" class="pro-pill" id="btn-pro-badge" title="Unlock Bulk Obsidian Vault .zip &amp; Merged Briefs">Pro $12</button>
+      <span class="privacy-pill" title="No history permission, no all-sites access, 100% local storage">
+        <span class="dot"></span>Local
+      </span>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -102,6 +105,35 @@
 
       <div class="chat-list" id="chat-list"></div>
 
+      <div class="pro-export-bar">
+        <button type="button" class="btn sm primary" id="btn-export-obsidian-zip" title="Export filtered chats as an Obsidian-ready .zip vault with INDEX.md and YAML frontmatter">📦 Obsidian Vault (.zip) <span class="pro-tag" id="tag-zip-pro">PRO</span></button>
+        <button type="button" class="btn sm" id="btn-export-merged-brief" title="Merge filtered chats into one study/research Markdown brief">📄 Merged Brief <span class="pro-tag" id="tag-brief-pro">PRO</span></button>
+      </div>
+
+      <div class="card pro-panel" id="pro-license-card" style="display:none;">
+        <div class="card-head">
+          <span class="pill accent" id="pro-card-title">ClipForAI Pro · One-Time $12</span>
+          <button type="button" class="btn sm ghost" id="btn-close-pro-card">Close</button>
+        </div>
+        <div id="pro-locked-view">
+          <div class="muted" style="margin-bottom:8px;">
+            One-time lifetime license (no subscription): unlock 1-click <b>Obsidian Vault (.zip)</b> with YAML frontmatter + <code>INDEX.md</code> and <b>Merged Multi-Chat Briefs</b>.
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <a class="btn sm primary" id="link-buy-pro" href="https://clipforai.app/#pricing" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;">Get Pro Lifetime ($12) ↗</a>
+          </div>
+          <form class="inline-form" id="pro-activate-form" style="margin:0;">
+            <input id="pro-license-input" type="text" placeholder="Paste license key..." autocomplete="off" required />
+            <button type="submit" class="btn sm" id="btn-activate-pro">Activate</button>
+          </form>
+          <div class="muted" id="pro-activate-msg" style="margin-top:6px;"></div>
+        </div>
+        <div id="pro-unlocked-view" style="display:none;">
+          <div class="muted" id="pro-unlocked-info" style="margin-bottom:8px;">Pro license active on this browser.</div>
+          <button type="button" class="btn sm ghost" id="btn-deactivate-pro">Deactivate key</button>
+        </div>
+      </div>
+
       <div class="backup-row">
         <button type="button" class="btn sm ghost" id="btn-backup-json">Export JSON Backup</button>
         <label class="btn sm ghost" style="cursor:pointer;">
@@ -143,6 +175,14 @@
     </section>
   </main>
 
+  <div class="upgrade-nudge" id="upgrade-nudge" hidden>
+    <span>Exporting chats one by one? Unlock <b>Obsidian Vault .zip</b></span>
+    <div class="rating-actions">
+      <button type="button" class="rate-link" id="btn-nudge-upgrade">Pro $12</button>
+      <button type="button" class="rate-dismiss" id="btn-nudge-dismiss" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
   <div class="rating-nudge" id="rating-nudge" hidden>
     <span>Enjoying ClipForAI?</span>
     <div class="rating-actions">
@@ -162,6 +202,7 @@
   <script src="../lib/prompts.js"></script>
   <script src="../lib/markdown.js"></script>
   <script src="../lib/store.js"></script>
+  <script src="../lib/pro.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

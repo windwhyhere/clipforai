@@ -270,29 +270,32 @@
         </div>
 
         <div class="pricing-grid">
-          <div class="price-card featured">
-            <div class="tier">Early Access · v0.1</div>
-            <div class="price">$0 <span>all features unlocked</span></div>
-            <p class="price-desc">Everything is 100% free during Early Access—no account, no credit card, zero tracking.</p>
+          <div class="price-card">
+            <div class="tier">Free · Forever Local</div>
+            <div class="price">$0 <span>no account required</span></div>
+            <p class="price-desc">Everything you need for daily clipping and single-chat export—zero tracking, zero telemetry.</p>
             <ul>
               <li>Unlimited on-click Markdown page &amp; selection clipping</li>
               <li>Send cleanly to Claude, ChatGPT &amp; Gemini</li>
-              <li>Clean local Markdown &amp; PDF chat export</li>
+              <li>Clean single-chat local Markdown &amp; PDF export</li>
               <li>Unlimited local folders, custom prompts &amp; JSON backup</li>
             </ul>
-            <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-accent full">Add to Chrome — Free ↗</a>
+            <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-outline full">Add to Chrome — Free ↗</a>
           </div>
-          <div class="price-card">
-            <div class="tier">Pro · Planned One-Time License</div>
-            <div class="price">$19 <span>once · coming soon</span></div>
-            <p class="price-desc">Optional power-user upgrades we are building next based on early user feedback.</p>
+          <div class="price-card featured">
+            <div class="tier">Pro · Early Bird One-Time License</div>
+            <div class="price">$12 <span class="price-strike">$19</span> <span>once · lifetime updates</span></div>
+            <p class="price-desc">Built for Obsidian, Notion &amp; heavy researchers. Pay once, activate locally with a license key—no subscription.</p>
             <ul>
-              <li>Encrypted optional cross-device sync &amp; Obsidian vault export</li>
-              <li>Batch multi-tab clipping for deep research sessions</li>
-              <li>Scheduled workspace snapshots &amp; Notion sync</li>
-              <li>One-time payment—no recurring subscription lock-in</li>
+              <li><strong>1-Click Obsidian Vault (.zip)</strong> export with YAML frontmatter, tags &amp; clickable <code>INDEX.md</code></li>
+              <li><strong>Merged Multi-Chat Research Briefs</strong> — combine any folder into one structured Markdown doc</li>
+              <li><strong>Full local transcript archival</strong> when saving Claude, ChatGPT, Gemini &amp; NotebookLM threads</li>
+              <li><strong>10-second offline/local activation</strong> — zero account, zero cloud lock-in, lifetime updates</li>
             </ul>
-            <a href="https://chromewebstore.google.com/detail/egagdpdjhdcgpmkbmchgeaadeildojei" target="_blank" rel="noopener noreferrer" class="btn btn-outline full">Start Free on Chrome Web Store ↗</a>
+            <a href="#pricing" data-pro-checkout class="btn btn-accent full">Get Pro Lifetime — $12 ↗</a>
+            <p class="price-note" id="pro-checkout-notice" hidden>
+              Direct checkout link is being finalized—email <code>support@clipforai.app</code> (just opened) or paste your license key inside the extension Workspace tab to unlock immediately.
+            </p>
           </div>
         </div>
       </div>
@@ -382,6 +385,7 @@
   </footer>
 
   <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+  <script src="pro-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

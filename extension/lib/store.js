@@ -51,6 +51,7 @@
             folderId: String(c.folderId || folders[0].id),
             note: String(c.note || "").trim().slice(0, 500),
             excerpt: String(c.excerpt || "").trim().slice(0, 1200),
+            transcript: String(c.transcript || "").trim().slice(0, 60000),
             savedAt: String(c.savedAt || new Date().toISOString()),
           }))
       : [];
@@ -92,6 +93,7 @@
       folderId,
       note: String(entry.note || "").trim().slice(0, 500),
       excerpt: String(entry.excerpt || "").trim().slice(0, 1200),
+      transcript: String(entry.transcript || "").trim().slice(0, 60000),
       savedAt: new Date().toISOString(),
     };
     const idx = ws.chats.findIndex((c) => c.url === url);

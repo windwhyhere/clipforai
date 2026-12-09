@@ -5,6 +5,7 @@
   const store = globalThis.ClipForAIStore;
   const promptsMod = globalThis.ClipForAIPrompts;
   const md = globalThis.ClipForAIMarkdown;
+  const proMod = globalThis.ClipForAIPro;
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) =>
@@ -16,15 +17,80 @@
 
   let workspace = store.createEmptyWorkspace();
   let ratingState = store.normalizeRatingState(null);
+  let proState = proMod ? proMod.normalizeProState(null) : { isPro: false };
   let activeTab = null;
   let activeAiState = null;
   let clippedResult = null;
   let selectedFolder = "all";
 
+  function syncProUI() {
+    if (!proMod) return;
+    const isPro = Boolean(proState.isPro);
+    const badge = $("#btn-pro-badge");
+    if (badge) {
+      badge.textContent = isPro ? "PRO ✓" : `Pro ${proMod.PRO_CONFIG.earlyBirdPrice}`;
+      badge.classList.toggle("active", isPro);
+    }
+    const zipTag = $("#tag-zip-pro");
+    const briefTag = $("#tag-brief-pro");
+    if (zipTag) zipTag.hidden = isPro;
+    if (briefTag) briefTag.hidden = isPro;
+
+    const locked = $("#pro-locked-view");
+    const unlocked = $("#pro-unlocked-view");
+    const title = $("#pro-card-title");
+    if (locked) locked.style.display = isPro ? "none" : "block";
+    if (unlocked) unlocked.style.display = isPro ? "block" : "none";
+    if (title) {
+      title.textContent = isPro
+        ? "ClipForAI Pro · Active"
+        : `ClipForAI Pro · One-Time ${proMod.PRO_CONFIG.earlyBirdPrice}`;
+    }
+    if (isPro && $("#pro-unlocked-info")) {
+      const masked = proState.licenseKey
+        ? `${proState.licenseKey.slice(0, 8)}••••${proState.licenseKey.slice(-4)}`
+        : "Active";
+      $("#pro-unlocked-info").textContent = `License active (${masked})${proState.customerEmail ? ` · ${proState.customerEmail}` : ""}`;
+    }
+    const buyLink = $("#link-buy-pro");
+    if (buyLink && proMod.PRO_CONFIG.checkoutUrl) {
+      buyLink.href = proMod.PRO_CONFIG.checkoutUrl;
+      buyLink.textContent = `Get Pro Lifetime (${proMod.PRO_CONFIG.earlyBirdPrice}) ↗`;
+    }
+    const upNudge = $("#upgrade-nudge");
+    if (upNudge) {
+      // Never stack both nudges at once; show upgrade nudge when rating nudge isn't visible
+      const showRating = store.shouldShowRatingPrompt(ratingState);
+      upNudge.hidden = showRating || !proMod.shouldShowUpgradeNudge(proState, ratingState);
+    }
+  }
+
+  function openProCard() {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "workspace"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-workspace"));
+    const card = $("#pro-license-card");
+    if (card) {
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    syncProUI();
+  }
+
+  function downloadBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function syncRatingNudge() {
     const bar = $("#rating-nudge");
     if (!bar) return;
     bar.hidden = !store.shouldShowRatingPrompt(ratingState);
+    syncProUI();
   }
 
   async function noteSuccessfulExport() {
@@ -281,6 +347,7 @@
         folderId: $("#ai-chat-folder").value,
         note: $("#ai-chat-note").value,
         excerpt: activeAiState.excerpt,
+        transcript: activeAiState.transcript || "",
       });
       await store.saveWorkspace(workspace);
       renderWorkspace();
@@ -375,6 +442,97 @@
       }
     });
 
+    $("#btn-pro-badge")?.addEventListener("click", openProCard);
+    $("#btn-nudge-upgrade")?.addEventListener("click", openProCard);
+    $("#btn-nudge-dismiss")?.addEventListener("click", async () => {
+      if (!proMod) return;
+      proState = await proMod.dismissUpgradeNudge().catch(() => proState);
+      syncProUI();
+    });
+    $("#btn-close-pro-card")?.addEventListener("click", () => {
+      const card = $("#pro-license-card");
+      if (card) card.style.display = "none";
+    });
+
+    $("#pro-activate-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!proMod) return;
+      const input = $("#pro-license-input");
+      const msg = $("#pro-activate-msg");
+      const btn = $("#btn-activate-pro");
+      const key = (input?.value || "").trim();
+      if (!key) return;
+      if (btn) btn.disabled = true;
+      if (msg) msg.textContent = "Verifying license key…";
+      try {
+        const res = await proMod.activateLicense(key);
+        if (res.ok) {
+          proState = res.state;
+          if (input) input.value = "";
+          if (msg) msg.textContent = "";
+          syncProUI();
+          setStatus("Pro unlocked!");
+        } else if (msg) {
+          msg.textContent = res.error || "Invalid license key.";
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    $("#btn-deactivate-pro")?.addEventListener("click", async () => {
+      if (!proMod) return;
+      proState = await proMod.deactivateLicense();
+      syncProUI();
+      setStatus("Pro key removed");
+    });
+
+    $("#btn-export-obsidian-zip")?.addEventListener("click", () => {
+      if (!proMod) return;
+      if (!proState.isPro) {
+        openProCard();
+        setStatus("Unlock Pro ($12) for bulk Obsidian .zip");
+        return;
+      }
+      const hits = store.filterChats(workspace, {
+        search: $("#ws-search").value,
+        folderId: selectedFolder,
+        platform: $("#ws-platform").value,
+      });
+      if (!hits.length) {
+        setStatus("Save at least 1 chat first");
+        return;
+      }
+      const bundle = proMod.buildObsidianVaultBundle(workspace, { chats: hits });
+      downloadBlob(bundle.filename, bundle.bytes, "application/zip");
+      setStatus(`Exported ${bundle.chatCount} chats (.zip)`);
+    });
+
+    $("#btn-export-merged-brief")?.addEventListener("click", () => {
+      if (!proMod) return;
+      if (!proState.isPro) {
+        openProCard();
+        setStatus("Unlock Pro ($12) for Merged Briefs");
+        return;
+      }
+      const hits = store.filterChats(workspace, {
+        search: $("#ws-search").value,
+        folderId: selectedFolder,
+        platform: $("#ws-platform").value,
+      });
+      if (!hits.length) {
+        setStatus("Save at least 1 chat first");
+        return;
+      }
+      const folderObj = workspace.folders.find((f) => f.id === selectedFolder);
+      const brief = proMod.buildMergedBrief(workspace, {
+        chats: hits,
+        scopeName: folderObj ? folderObj.name : "All Saved Chats",
+      });
+      downloadBlob(brief.filename, brief.markdown, "text/markdown;charset=utf-8");
+      setStatus(`Exported merged brief (${brief.chatCount} chats)`);
+    });
+
     $("#btn-backup-json").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(workspace, null, 2)], {
         type: "application/json",
@@ -461,12 +619,14 @@
   async function boot() {
     workspace = await store.loadWorkspace();
     ratingState = await store.loadRatingState();
+    proState = proMod ? await proMod.loadProState() : { isPro: false };
     renderPromptOptions();
     renderFolderSelects();
     await initActiveTab();
     renderWorkspace();
     renderPromptsList();
     syncRatingNudge();
+    syncProUI();
     bindEvents();
   }
 

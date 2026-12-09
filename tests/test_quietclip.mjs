@@ -11,6 +11,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const promptsMod = require(path.join(ROOT, "extension/lib/prompts.js"));
 const md = require(path.join(ROOT, "extension/lib/markdown.js"));
 const store = require(path.join(ROOT, "extension/lib/store.js"));
+const pro = require(path.join(ROOT, "extension/lib/pro.js"));
 
 test("manifest.json enforces strict minimal-privacy permissions", () => {
   const manifest = JSON.parse(
@@ -411,4 +412,103 @@ print(json.dumps([
     users_count: 1200,
     ratings: ["4.9 out of 5", "18 ratings"],
   });
+});
+
+test("ClipForAI Pro builds a valid unzippable Obsidian Vault .zip and merged research brief locally", () => {
+  let ws = store.createEmptyWorkspace();
+  ws = store.upsertChat(ws, {
+    url: "https://claude.ai/chat/pro-1",
+    title: "Q4 Pricing Audit",
+    platform: "Claude",
+    folderId: "product",
+    note: "Ship $12 early bird lifetime license",
+    excerpt: "Short excerpt",
+    transcript: "## User\n\nAudit pricing.\n\n## Claude\n\nOffer one-time Pro.",
+  });
+  ws = store.upsertChat(ws, {
+    url: "https://notebooklm.google.com/notebook/pro-2",
+    title: "NotebookLM Synthesis",
+    platform: "NotebookLM",
+    folderId: "research",
+    excerpt: "Key citations [1].",
+  });
+
+  const bundle = pro.buildObsidianVaultBundle(ws, { exportedDate: "2026-12-09" });
+  assert.equal(bundle.filename, "clipforai-obsidian-vault-2026-12-09.zip");
+  assert.equal(bundle.chatCount, 2);
+  assert.equal(bundle.fileCount, 3); // INDEX.md + 2 notes
+  assert.equal(bundle.bytes[0], 0x50); // 'P'
+  assert.equal(bundle.bytes[1], 0x4b); // 'K'
+
+  // Verify the generated ZIP bytes parse cleanly with Python's standard zipfile module
+  const pyCheck = `
+import base64, io, json, zipfile
+raw = base64.b64decode(${JSON.stringify(Buffer.from(bundle.bytes).toString("base64"))})
+with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+    assert zf.testzip() is None
+    names = zf.namelist()
+    index_md = zf.read("INDEX.md").decode("utf-8")
+    note_md = zf.read("product-seo/q4-pricing-audit.md").decode("utf-8")
+print(json.dumps({"names": names, "index_md": index_md, "note_md": note_md}))
+`;
+  const parsed = JSON.parse(execFileSync("python3", ["-c", pyCheck], { encoding: "utf8" }));
+  assert.deepEqual(parsed.names, [
+    "INDEX.md",
+    "research/notebooklm-synthesis.md",
+    "product-seo/q4-pricing-audit.md",
+  ]);
+  assert.match(parsed.index_md, /\[\[product-seo\/q4-pricing-audit\|Q4 Pricing Audit\]\]/);
+  assert.match(parsed.note_md, /tags: \[clipforai, ai-chat, claude, product-seo\]/);
+  assert.match(parsed.note_md, /Offer one-time Pro\./);
+
+  const brief = pro.buildMergedBrief(ws, {
+    scopeName: "Product & SEO",
+    exportedDate: "2026-12-09",
+  });
+  assert.equal(brief.filename, "clipforai-brief-product-seo-2026-12-09.md");
+  assert.match(brief.markdown, /# Research Brief: Product & SEO/);
+  assert.match(brief.markdown, /Offer one-time Pro\./);
+});
+
+test("ClipForAI Pro license validation supports offline keys, online MoR verification, and checkout wiring", async () => {
+  const validKey = pro.generateOfflineLicenseKey("EARLY001");
+  assert.equal(pro.isValidOfflineLicenseKey(validKey), true);
+  assert.equal(pro.isValidOfflineLicenseKey("CFAI-PRO-EARLY-0001-0000"), false);
+
+  const offRes = await pro.activateLicense(validKey);
+  assert.equal(offRes.ok, true);
+  assert.equal(offRes.state.isPro, true);
+  assert.equal(offRes.state.provider, "offline");
+
+  const lsRes = await pro.activateLicense("LS-TEST-KEY-9999", {
+    config: { provider: "lemonsqueezy", lemonSqueezyProductId: "42" },
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({
+        activated: true,
+        meta: { product_id: 42, customer_email: "buyer@example.com" },
+      }),
+    }),
+  });
+  assert.equal(lsRes.ok, true);
+  assert.equal(lsRes.state.provider, "lemonsqueezy");
+  assert.equal(lsRes.state.customerEmail, "buyer@example.com");
+
+  const wrongProduct = await pro.activateLicense("LS-TEST-KEY-9999", {
+    config: { provider: "lemonsqueezy", lemonSqueezyProductId: "99" },
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({ activated: true, meta: { product_id: 42 } }),
+    }),
+  });
+  assert.equal(wrongProduct.ok, false);
+
+  assert.equal(pro.shouldShowUpgradeNudge({ isPro: false, nudgeDismissed: false }, { exportCount: 2 }), false);
+  assert.equal(pro.shouldShowUpgradeNudge({ isPro: false, nudgeDismissed: false }, { exportCount: 3 }), true);
+  assert.equal(pro.shouldShowUpgradeNudge({ isPro: true, nudgeDismissed: false }, { exportCount: 5 }), false);
+
+  const indexHtml = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
+  assert.ok(indexHtml.includes("data-pro-checkout"));
+  assert.ok(indexHtml.includes("pro-config.js"));
+  assert.ok(!indexHtml.includes("coming soon"));
 });

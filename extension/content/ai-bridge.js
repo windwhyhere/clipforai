@@ -540,12 +540,14 @@
         .join(" ")
         .replace(/\s+/g, " ")
         .slice(0, 320);
+      const payload = buildExportPayload();
       const next = store.upsertChat(ws, {
         url: location.href,
         title: extractConversationTitle(),
         platform,
         folderId: ws.folders[0].id,
         excerpt,
+        transcript: payload.messageCount ? payload.markdown : "",
       });
       await store.saveWorkspace(next);
       await refreshSavedState();
@@ -589,6 +591,7 @@
     if (!message || typeof message !== "object") return;
     if (message.type === "GET_AI_CHAT_STATE") {
       const msgs = extractMessages();
+      const payload = buildExportPayload();
       sendResponse({
         ok: true,
         platform,
@@ -601,6 +604,7 @@
           .join(" ")
           .replace(/\s+/g, " ")
           .slice(0, 320),
+        transcript: payload.messageCount ? payload.markdown : "",
       });
       return;
     }
