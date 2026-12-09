@@ -306,7 +306,8 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.equal(jsonLdBlocks.length, 3, "export-gemini-chat should have SoftwareApplication, HowTo, and FAQPage schemas");
   const schemaTypes = jsonLdBlocks.map((m) => JSON.parse(m[1])["@type"]);
   assert.deepEqual(schemaTypes, ["SoftwareApplication", "HowTo", "FAQPage"]);
-  assert.match(geminiHtml, /<title>[^<]*Gemini Exporter[^<]*activeTab-Only<\/title>/i);
+  assert.match(geminiHtml, /<title>[^<]*Gemini Exporter Extension[^<]*activeTab-Only<\/title>/i);
+  assert.ok((geminiHtml.match(/<h2\b/g) || []).length >= 6, "export-gemini-chat should use semantic H2 headings for core sections");
   assert.match(geminiHtml, /class="hero-cta"[\s\S]*?Add Gemini Exporter to Chrome/i);
   assert.match(geminiHtml, /class="trust-strip"/);
   assert.match(geminiHtml, /26 KB/i);
@@ -342,6 +343,9 @@ test("core export landing pages include visible FAQ, FAQPage schema, and target 
   assert.equal(chatgptJsonLd.length, 3, "export-chatgpt-chat should have SoftwareApplication, HowTo, and FAQPage schemas");
   assert.deepEqual(chatgptJsonLd.map((m) => JSON.parse(m[1])["@type"]), ["SoftwareApplication", "HowTo", "FAQPage"]);
   assert.match(chatgptHtml, /<title>[^<]*ChatGPT to Markdown[^<]*activeTab-Only[^<]*<\/title>/i);
+  assert.ok((chatgptHtml.match(/<h2\b/g) || []).length >= 6, "export-chatgpt-chat should use semantic H2 headings for core sections");
+  assert.match(chatgptHtml, /chatgpt\.com\/share\//i);
+  assert.match(chatgptHtml, /CREATE INDEX CONCURRENTLY/);
   assert.match(chatgptHtml, /class="hero-cta"[\s\S]*?Add ChatGPT Exporter to Chrome/i);
   assert.match(chatgptHtml, /class="trust-strip"/);
   assert.match(chatgptHtml, /id="permissions"/);

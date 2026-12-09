@@ -71,6 +71,14 @@
       },
       {
         "@type": "Question",
+        "name": "Can I convert an existing ChatGPT share link (chatgpt.com/share/...) to Markdown or PDF locally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because ClipForAI's scoped content script runs on https://chatgpt.com/*, you can open either a private thread (chatgpt.com/c/...) or an already-shared ChatGPT link (chatgpt.com/share/...) in Chrome and click MD or PDF in the local dock—converting any ChatGPT link to Markdown (.md) or PDF on your own device without pasting it into an external converter website."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Does this ChatGPT extractor preserve Markdown tables, headings, and fenced code blocks?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -128,47 +136,50 @@
         <li><strong>1-click</strong> <code>.md</code>, PDF &amp; bulk JSON backup</li>
       </ul>
 
-      <div class="table-wrap" style="margin-bottom:24px;">
-        <table class="audit-table">
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>PDF &amp; Markdown Fidelity</th>
-              <th>Privacy / Share-Link Risk</th>
-              <th>Best For</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>ChatGPT Share Link / Web Converters</strong></td>
-              <td>Requires public URL to convert ChatGPT link to MD/PDF</td>
-              <td><span class="tag warn">Publishes chat + third-party server</span></td>
-              <td>Public demos only</td>
-            </tr>
-            <tr>
-              <td><strong>Settings → Export Data</strong></td>
-              <td>Raw account dump in <code>conversations.json</code></td>
-              <td><span class="tag ok">Official email ZIP</span></td>
-              <td>Quarterly compliance backup</td>
-            </tr>
-            <tr>
-              <td><strong>Browser Ctrl+P / Copy-Paste</strong></td>
-              <td>Captures sidebars, breaks tables &amp; long threads</td>
-              <td><span class="tag ok">Local</span></td>
-              <td>Single short snippet</td>
-            </tr>
-            <tr>
-              <td class="col-qc"><strong>ClipForAI ChatGPT Extractor</strong></td>
-              <td class="col-qc"><span class="tag ok">1-click <code>.md</code> + Clean PDF</span> (tables &amp; code kept)</td>
-              <td class="col-qc"><span class="tag ok">100% in-browser · no share link</span></td>
-              <td class="col-qc">Obsidian, Notion, GitHub, client PDFs &amp; bulk JSON backup</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <section id="comparison" style="margin-bottom:24px;">
+        <h2 style="font-size:clamp(22px,2.8vw,28px);margin-bottom:14px;">Export ChatGPT to Markdown, HTML &amp; PDF: Method Comparison</h2>
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>PDF &amp; Markdown Fidelity</th>
+                <th>Privacy / Share-Link Risk</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ChatGPT Share Link / Web Converters</strong></td>
+                <td>Requires public URL to convert ChatGPT link to MD/PDF</td>
+                <td><span class="tag warn">Publishes chat + third-party server</span></td>
+                <td>Public demos only</td>
+              </tr>
+              <tr>
+                <td><strong>Settings → Export Data</strong></td>
+                <td>Raw account dump in <code>conversations.json</code></td>
+                <td><span class="tag ok">Official email ZIP</span></td>
+                <td>Quarterly compliance backup</td>
+              </tr>
+              <tr>
+                <td><strong>Browser Ctrl+P / Copy-Paste</strong></td>
+                <td>Captures sidebars, breaks tables &amp; long threads</td>
+                <td><span class="tag ok">Local</span></td>
+                <td>Single short snippet</td>
+              </tr>
+              <tr>
+                <td class="col-qc"><strong>ClipForAI ChatGPT Extractor</strong></td>
+                <td class="col-qc"><span class="tag ok">1-click <code>.md</code> + Clean PDF</span> (tables &amp; code kept)</td>
+                <td class="col-qc"><span class="tag ok">100% in-browser · no share link</span></td>
+                <td class="col-qc">Obsidian, Notion, GitHub, client PDFs &amp; bulk JSON backup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>How to Export ChatGPT to Markdown or PDF in 3 Steps</h3>
+        <h2>How to Export ChatGPT to Markdown (.md) or PDF in 3 Steps</h2>
         <ol class="steps-list" style="margin-top:12px;">
           <li><strong>Open your conversation on <code>chatgpt.com</code></strong> — Works on Free, Plus, Projects, and Deep Research threads without generating a public share link.</li>
           <li><strong>Click <code>MD</code> or <code>PDF</code> in the bottom-right ClipForAI dock</strong> — Runs our local <strong>ChatGPT extractor</strong> inside your active Chrome tab, converting DOM turns into clean Obsidian Markdown (<code>.md</code>) or a clean standalone HTML print view for Chrome's Save as PDF.</li>
@@ -177,28 +188,62 @@
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Export ChatGPT to Markdown, Clean HTML Print View, or PDF Without Share Links</h3>
-        <p>
-          Many web-based "ChatGPT to Markdown", "ChatGPT to HTML", and "export ChatGPT to PDF" tools require generating a public <code>chatgpt.com/share/...</code> URL and sending it to an external server. ClipForAI runs directly inside your active Chrome tab on <code>chatgpt.com</code>: click <strong>MD</strong> to download a structured Markdown (<code>.md</code>) file for Obsidian, Notion, or GitHub, or click <strong>PDF</strong> to open a clean, sidebar-free HTML document ready for Chrome's Save as PDF dialog on your own device.
+        <h2>Export ChatGPT to PDF, Markdown (.md), or Clean HTML Without Share Links</h2>
+        <p style="margin-bottom:12px;">
+          Many web-based <strong>"ChatGPT to Markdown"</strong>, <strong>"ChatGPT to HTML"</strong>, and <strong>"export ChatGPT to PDF"</strong> tools require generating a public <code>chatgpt.com/share/...</code> URL and sending it to an external server. ClipForAI handles both private threads and shared links <strong>100% locally in Chrome</strong>:
         </p>
+        <ul style="margin:0;padding-left:20px;color:var(--ink-soft);font-size:15px;display:flex;flex-direction:column;gap:8px;">
+          <li><strong>Private chats (<code>chatgpt.com/c/...</code>):</strong> Click <strong>MD</strong> to download a structured Markdown (<code>.md</code>) file for Obsidian, Notion, or GitHub, or click <strong>PDF</strong> to render a clean, sidebar-free HTML print view for Chrome's Save as PDF dialog—zero public share links created.</li>
+          <li><strong>Already-shared ChatGPT links (<code>chatgpt.com/share/...</code>):</strong> Received a share link from a colleague? Open it directly in Chrome and click <strong>MD</strong> or <strong>PDF</strong> in ClipForAI to convert the ChatGPT link to Markdown or vector PDF locally without third-party servers.</li>
+          <li><strong>Clean PDF print tip:</strong> In Chrome's Save as PDF dialog, turn <em>Headers and footers</em> <strong>off</strong> and <em>Background graphics</em> <strong>on</strong> so code blocks and tables keep clean borders and shading across page breaks.</li>
+        </ul>
       </div>
 
       <div class="feature-card" style="margin-bottom:20px;">
-        <h3>Why Most ChatGPT Extractor Extensions Break (and How ClipForAI Stays Resilient)</h3>
+        <h2>Sample Output: What a ClipForAI ChatGPT-to-Markdown (<code>.md</code>) Export Looks Like</h2>
+        <pre class="manifest-code" style="background:#181715;color:#f4efe6;border-radius:10px;margin-top:12px;"><code># Postgres Index Strategy &amp; Migration Notes
+
+- **Platform**: ChatGPT
+- **URL**: https://chatgpt.com/c/example
+- **Exported**: 2026-12-09 21:00
+- **Messages**: 8
+
+---
+
+## User
+Show the safest way to add a composite index without locking writes.
+
+---
+
+## ChatGPT
+Use `CREATE INDEX CONCURRENTLY` so production writes stay unblocked:
+
+```sql
+CREATE INDEX CONCURRENTLY idx_events_org_created
+  ON events (org_id, created_at DESC);
+```
+
+| Step | Lock Impact | Rollback |
+| --- | --- | --- |
+| `CREATE INDEX CONCURRENTLY` | No write lock | `DROP INDEX CONCURRENTLY` |</code></pre>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:20px;">
+        <h2>Why Most ChatGPT Extractor Chrome Extensions Break (and How ClipForAI Stays Resilient)</h2>
         <p>
           OpenAI updates ChatGPT's DOM classes frequently across Projects, Deep Research, and standard chats. ClipForAI uses a <strong>4-layer local DOM extractor</strong> (explicit author attributes → turn containers → semantic Markdown blocks → clean main-thread fallback) while stripping copy buttons, hidden labels, and input boxes—so your exported <code>.md</code> and PDF files stay clean even after ChatGPT UI refreshes.
         </p>
       </div>
 
       <div class="feature-card" style="margin-bottom:24px;">
-        <h3>Bulk Workspace Backup &amp; Local Folders Across ChatGPT, Claude, Gemini &amp; NotebookLM</h3>
+        <h2>Bulk Workspace Backup &amp; Local Folders Across ChatGPT, Claude, Gemini &amp; NotebookLM</h2>
         <p>
           Need a clean way to organize and bulk back up important threads instead of digging through massive raw JSON exports? Click <strong>Save</strong> on any thread across ChatGPT, Claude, Gemini, or NotebookLM to file it into local folders, search notes and excerpts instantly, and bulk-export your entire saved workspace as one portable JSON file anytime—all inside <code>chrome.storage.local</code> with zero tracking.
         </p>
       </div>
 
       <section id="permissions" class="feature-card" style="margin-bottom:24px;">
-        <h3>Why ~26 KB &amp; <code>activeTab</code>-Only Matters for ChatGPT Exporters</h3>
+        <h2>Why ~26 KB &amp; <code>activeTab</code>-Only Matters for ChatGPT Exporters</h2>
         <p style="margin-bottom:16px;">
           Many ChatGPT exporter extensions ask Chrome for <em>"Read and change all your data on all websites"</em> (<code>&lt;all_urls&gt;</code>) or send conversations to a remote SaaS backend. ClipForAI is MIT open-source (<strong>~26 KB</strong>, zero dependencies) and declares only <code>activeTab</code>, <code>scripting</code>, and <code>storage</code> in Manifest V3.
         </p>
@@ -233,6 +278,10 @@
         <details>
           <summary>Do I need a ChatGPT share link to convert a ChatGPT conversation to MD or PDF?</summary>
           <p>No. Online ChatGPT link to MD or share-link to PDF converters require turning your private chat into a public URL hosted by OpenAI and sending it to a third-party server. ClipForAI extracts the conversation directly inside your active <code>chatgpt.com</code> tab with zero public links and zero server uploads.</p>
+        </details>
+        <details>
+          <summary>Can I convert an existing ChatGPT share link (chatgpt.com/share/...) to Markdown or PDF locally?</summary>
+          <p>Yes. Because ClipForAI's scoped content script runs on <code>https://chatgpt.com/*</code>, you can open either a private thread (<code>chatgpt.com/c/...</code>) or an already-shared ChatGPT link (<code>chatgpt.com/share/...</code>) in Chrome and click <strong>MD</strong> or <strong>PDF</strong> in the local dock—converting any <strong>ChatGPT link to Markdown</strong> (<code>.md</code>) or PDF on your own device without pasting it into an external converter website.</p>
         </details>
         <details>
           <summary>Does this ChatGPT extractor preserve Markdown tables, headings, and fenced code blocks?</summary>
