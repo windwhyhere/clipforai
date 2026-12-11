@@ -7,18 +7,19 @@
   const PRO_STATE_KEY = "clipforai_pro_v1";
   const UPGRADE_NUDGE_THRESHOLD = 3;
 
-  // Replace checkoutUrl & store/product IDs after creating your LemonSqueezy or Gumroad product.
+  // Live Creem checkout & Worker license activation endpoint
   const PRO_CONFIG = {
-    provider: "lemonsqueezy", // "lemonsqueezy" | "gumroad"
-    checkoutUrl: "https://clipforai.app/#pricing",
+    provider: "creem", // "creem" | "lemonsqueezy" | "gumroad"
+    checkoutUrl: "https://www.creem.io/product/prod_5t86Nlu4MOl4UnlegsCPlG",
     earlyBirdPrice: "$12",
     regularPrice: "$19",
-    // LemonSqueezy optional check (leave empty to accept any valid LS key for your product)
+    // Creem activation proxy hosted on clipforai.app Worker (keeps CREEM_API_KEY server-side)
+    creemVerifyEndpoint: "https://clipforai.app/api/license/activate",
+    // Optional LemonSqueezy / Gumroad fallback settings
     lemonSqueezyStoreId: "",
     lemonSqueezyProductId: "",
-    // Gumroad product permalink / product_id if provider === "gumroad"
     gumroadProductId: "",
-    supportEmail: "support@clipforai.app",
+    supportEmail: "goodabear6@gmail.com",
   };
 
   /* ---- Pure-JS Zero-Dependency PKZIP (STORE + CRC32) Builder ---- */
@@ -393,6 +394,33 @@
     const doFetch = fetchImpl || (typeof fetch === "function" ? fetch : null);
     if (!doFetch) {
       return { ok: false, error: "Network verification is unavailable in this environment." };
+    }
+
+    if (cfg.provider === "creem") {
+      const endpoint = String(cfg.creemVerifyEndpoint || "https://clipforai.app/api/license/activate");
+      const resp = await doFetch(endpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          key,
+          instance_name: "ClipForAI Chrome",
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data && (data.ok || data.activated || data.status === "active")) {
+        return {
+          ok: true,
+          provider: "creem",
+          customerEmail: String(data.customer_email || ""),
+        };
+      }
+      return {
+        ok: false,
+        error: String(data?.error || data?.message || "Invalid or inactive Creem license key."),
+      };
     }
 
     if (cfg.provider === "gumroad") {

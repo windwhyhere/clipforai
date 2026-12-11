@@ -176,6 +176,8 @@ test("all sitemap pages use extensionless public URLs and matching canonical tag
     "export-gemini-chat",
     "export-notebooklm-to-pdf",
     "privacy",
+    "terms",
+    "refund",
   ];
 
   for (const slug of slugs) {
@@ -192,7 +194,7 @@ test("all sitemap pages use extensionless public URLs and matching canonical tag
     const content = fs.readFileSync(path.join(site, file), "utf8");
     assert.doesNotMatch(
       content,
-      /\/(index|privacy|html-to-markdown|claude-chrome-extension-privacy|claude-vs-chatgpt-chrome-extensions|export-claude-chat|export-chatgpt-chat|export-gemini-chat|export-notebooklm-to-pdf)\.html\b/,
+      /\/(index|privacy|terms|refund|html-to-markdown|claude-chrome-extension-privacy|claude-vs-chatgpt-chrome-extensions|export-claude-chat|export-chatgpt-chat|export-gemini-chat|export-notebooklm-to-pdf)\.html\b/,
       file
     );
   }
@@ -510,5 +512,60 @@ test("ClipForAI Pro license validation supports offline keys, online MoR verific
   const indexHtml = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
   assert.ok(indexHtml.includes("data-pro-checkout"));
   assert.ok(indexHtml.includes("pro-config.js"));
+  assert.ok(indexHtml.includes("goodabear6@gmail.com"));
   assert.ok(!indexHtml.includes("coming soon"));
+  assert.ok(!indexHtml.includes("being finalized"));
+
+  const creemRes = await pro.activateLicense("CREEM-LIVE-KEY-1234", {
+    config: { provider: "creem", creemVerifyEndpoint: "https://clipforai.app/api/license/activate" },
+    fetchImpl: async (url, opts) => {
+      assert.equal(url, "https://clipforai.app/api/license/activate");
+      assert.equal(JSON.parse(opts.body).key, "CREEM-LIVE-KEY-1234");
+      return {
+        ok: true,
+        json: async () => ({ ok: true, activated: true, provider: "creem" }),
+      };
+    },
+  });
+  assert.equal(creemRes.ok, true);
+  assert.equal(creemRes.state.provider, "creem");
+});
+
+test("worker handles Creem /api/license/activate proxy cleanly and protects missing API key", async () => {
+  const { default: worker } = await import("../worker.js");
+  const unconfigured = await worker.fetch(
+    new Request("https://clipforai.app/api/license/activate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: "creem_test_key_123" }),
+    }),
+    {}
+  );
+  assert.equal(unconfigured.status, 503);
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    assert.equal(url, "https://api.creem.io/v1/licenses/activate");
+    assert.equal(opts.headers["x-api-key"], "secret_test_key");
+    return new Response(
+      JSON.stringify({ status: "active", instance: { id: "inst_001" } }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  };
+  try {
+    const okResp = await worker.fetch(
+      new Request("https://clipforai.app/api/license/activate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: "creem_live_123456", instance_name: "ClipForAI Chrome" }),
+      }),
+      { CREEM_API_KEY: "secret_test_key" }
+    );
+    assert.equal(okResp.status, 200);
+    const body = await okResp.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.instance_id, "inst_001");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

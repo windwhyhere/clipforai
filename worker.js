@@ -1,6 +1,87 @@
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept",
+};
+
+function jsonResponse(payload, status = 200) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...CORS_HEADERS,
+    },
+  });
+}
+
+async function handleCreemLicenseActivate(request, env) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
+  if (request.method !== "POST") {
+    return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+  }
+  const apiKey = String((env && env.CREEM_API_KEY) || "").trim();
+  if (!apiKey) {
+    return jsonResponse(
+      { ok: false, error: "License server is not configured yet. Please contact goodabear6@gmail.com." },
+      503
+    );
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400);
+  }
+
+  const key = String((body && body.key) || "").trim();
+  const instanceName = String((body && body.instance_name) || "ClipForAI Chrome").trim().slice(0, 80);
+  if (!key || key.length < 6) {
+    return jsonResponse({ ok: false, error: "Missing or invalid license key." }, 400);
+  }
+
+  const apiBase = String((env && env.CREEM_API_BASE) || "https://api.creem.io").replace(/\/+$/, "");
+  const resp = await fetch(`${apiBase}/v1/licenses/activate`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "x-api-key": apiKey,
+    },
+    body: JSON.stringify({
+      key,
+      instance_name: instanceName,
+    }),
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || data.status === "disabled" || data.status === "expired") {
+    return jsonResponse(
+      {
+        ok: false,
+        error: String(data.message || data.error || "License key could not be activated."),
+      },
+      resp.status >= 400 && resp.status < 500 ? 400 : 502
+    );
+  }
+
+  return jsonResponse({
+    ok: true,
+    activated: true,
+    provider: "creem",
+    instance_id: String((data.instance && data.instance.id) || data.instance_id || ""),
+    status: String(data.status || "active"),
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/license/activate") {
+      return handleCreemLicenseActivate(request, env);
+    }
     let needsRedirect = false;
 
     if (url.hostname === "www.clipforai.app") {

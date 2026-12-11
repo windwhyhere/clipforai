@@ -3,11 +3,11 @@
   "use strict";
 
   const PRO_SITE_CONFIG = {
-    // Paste your LemonSqueezy / Gumroad / Creem checkout URL here to start accepting live card/PayPal payments:
-    checkoutUrl: "",
+    // Live Creem checkout URL for ClipForAI Pro ($12 Early Bird Lifetime License)
+    checkoutUrl: "https://www.creem.io/product/prod_5t86Nlu4MOl4UnlegsCPlG",
     earlyBirdPrice: "$12",
     regularPrice: "$19",
-    supportEmail: "support@clipforai.app",
+    supportEmail: "goodabear6@gmail.com",
   };
 
   window.CLIPFORAI_PRO_SITE = PRO_SITE_CONFIG;
